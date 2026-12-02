@@ -1,5 +1,8 @@
+import { unknownTarget } from "./targetIdentity.js";
 import { describe, expect, it } from "vitest";
 
+import { AnalysisInputError } from "./analysisErrorCore.js";
+import { EvidenceIntegrityError } from "./evidenceErrors.js";
 import {
   createEvidence,
   parseEvidence,
@@ -9,7 +12,7 @@ import {
   type EvidenceSubjectTarget,
 } from "./evidence.js";
 import { createEvidenceBundle, parseEvidenceBundle } from "./evidenceBundle.js";
-import { functionDossierSchema } from "./hopperValues.js";
+import { functionDossierSchema } from "./native/functionDossier.js";
 import {
   jsonObjectSchema,
   jsonValueSchema,
@@ -18,12 +21,20 @@ import {
 import { createResidualUnknown } from "./residualUnknown.js";
 
 import { compareFunctions } from "./functionComparison.js";
+import { functionSnapshotFixture } from "./functionDossierEvidence.fixture.js";
 import { verifyReconstruction } from "./reconstructionVerification.js";
 const dossier = jsonValueSchema.parse(
   functionDossierSchema.parse({
     procedure: {
       address: "0x1000",
       name: "main",
+      symbol: {
+        primary: true,
+        dynamic: false,
+        external: false,
+        type: "function",
+        source: "imported",
+      },
       classification: null,
       body: {
         available: false,
@@ -44,6 +55,16 @@ const dossier = jsonValueSchema.parse(
     referenced_names: [],
     native_api: null,
     native_value_flow: null,
+    facet_availability: {
+      pseudocode: { available: true },
+      assembly: { available: true },
+      comments: { available: true },
+      callers: { available: true },
+      callees: { available: true },
+      references: { available: true },
+      strings_names: { available: true },
+      cfg: { available: true },
+    },
     basic_blocks: [{ start: "0x1000", end: "0x1001", successors: [] }],
     limitations: [],
   }),
@@ -53,6 +74,7 @@ const source = (
   digit: string,
   observation: Partial<EvidenceObservation> = {},
   hasSubject = true,
+  hasCoverage = true,
 ): Evidence =>
   createEvidence(
     hasSubject
@@ -61,7 +83,7 @@ const source = (
           sha256: digit.repeat(64),
           format: "file",
         }
-      : undefined,
+      : unknownTarget("not-observed"),
     { id: "fixture", name: "Fixture function analysis", version: "1" },
     {
       operation: "analyze_function",
@@ -69,6 +91,17 @@ const source = (
       result: dossier,
       confidence: "derived",
       authority: "shipped-artifact",
+      ...(hasCoverage
+        ? {
+            relationshipCoverage: {
+              status: "complete" as const,
+              discovery: {
+                callers: { status: "complete" as const },
+                callees: { status: "complete" as const },
+              },
+            },
+          }
+        : {}),
       ...observation,
     },
   );
@@ -89,7 +122,10 @@ const provider = {
   name: "REA function comparison",
   version: "1",
 };
-const baselineResult = compareFunctions(left, right);
+const baselineResult = compareFunctions(
+  functionSnapshotFixture(left),
+  functionSnapshotFixture(right),
+);
 
 const comparison = (
   parameters: Record<string, JsonValue>,
@@ -99,23 +135,32 @@ const comparison = (
     provider?: EvidenceProvider;
     target?: EvidenceSubjectTarget;
   } = {},
-): Evidence =>
-  createEvidence(identity.target, identity.provider ?? provider, {
-    predicateType: "rea.function-comparison",
-    operation: "compare_functions",
-    parameters,
-    result: jsonValueSchema.parse({
-      ...baselineResult,
-      dimensions: baselineResult.dimensions.map((dimension) => ({
-        ...dimension,
-        evidence_links: sources.map(({ evidence_id: id }) => id),
-      })),
-    }),
-    confidence: "derived",
-    authority: "analyst-inference",
-    evidenceLinks: sources.map(({ evidence_id: id }) => id),
-    ...observation,
-  });
+  resultInput = baselineResult,
+): Evidence => {
+  const links = sources.map(({ evidence_id: id }) => id);
+  const dimensions = resultInput.dimensions.map((dimension) => ({
+    ...dimension,
+    evidence_links: links,
+  }));
+  return createEvidence(
+    identity.target ?? unknownTarget("derived-from-linked-evidence"),
+    identity.provider ?? provider,
+    {
+      predicateType: "rea.function-comparison",
+      operation: "compare_functions",
+      parameters,
+      result: jsonValueSchema.parse({
+        ...resultInput,
+        dimensions,
+        changes: dimensions.filter(({ status }) => status !== "unchanged"),
+      }),
+      confidence: "derived",
+      authority: "analyst-inference",
+      evidenceLinks: links,
+      ...observation,
+    },
+  );
+};
 
 const specification = (evidence: Evidence, dimension = "pseudocode") => ({
   name: "Function reconstruction",
@@ -195,6 +240,305 @@ describe("function reconstruction source parameters", () => {
   });
 });
 
+describe("historical calls-only reconstruction changes", () => {
+  it.each(["missing", "unknown", "partial", "unresolved"] as const)(
+    "keeps historical calls-only changes unknown with %s call coverage",
+    (coverage) => {
+      const changedDossier = functionDossierSchema.parse({
+        ...functionDossierSchema.parse(dossier),
+        callees: [
+          {
+            address: "0x2000",
+            name: "puts",
+            symbol: {
+              primary: true,
+              dynamic: false,
+              external: true,
+              type: "function",
+              source: "imported",
+            },
+            classification: null,
+            body: { available: false, reason: "External function." },
+          },
+        ],
+      });
+      const complete = source("8", {
+        result: jsonValueSchema.parse(changedDossier),
+      });
+      const incomplete = source(
+        "9",
+        {
+          result: jsonValueSchema.parse({
+            ...changedDossier,
+            ...(coverage === "unresolved"
+              ? {
+                  unresolved_calls: [
+                    {
+                      address: "0x1004",
+                      reason: "Computed target unresolved.",
+                    },
+                  ],
+                }
+              : {}),
+          }),
+          ...(coverage === "missing"
+            ? {}
+            : {
+                relationshipCoverage:
+                  coverage === "unknown"
+                    ? {
+                        status: "unknown",
+                        reason: "Call graph unavailable.",
+                        limited_directions: ["callers", "callees"],
+                      }
+                    : coverage === "partial"
+                      ? {
+                          status: "partial",
+                          limitations: ["Additional edges omitted."],
+                          limited_directions: ["callers", "callees"],
+                        }
+                      : { status: "complete" },
+              }),
+        },
+        true,
+        coverage !== "missing",
+      );
+      const historicalResult = compareFunctions(
+        functionSnapshotFixture(left),
+        functionSnapshotFixture(complete),
+      );
+      expect(historicalResult).toMatchObject({
+        status: "changed",
+        function_match: { status: "matched", method: "symbol" },
+        summary: { changed: 1 },
+      });
+      expect(historicalResult.changes).toMatchObject([
+        { dimension: "calls", status: "changed" },
+      ]);
+      const completeComparison = comparison(
+        {
+          left_evidence_id: left.evidence_id,
+          right_evidence_id: complete.evidence_id,
+        },
+        {},
+        [left, complete],
+        {},
+        historicalResult,
+      );
+      expect(
+        admittedVerification(completeComparison, [left, complete], "overall")()
+          .status,
+      ).toBe("fail");
+      const evidence = comparison(
+        {
+          left_evidence_id: left.evidence_id,
+          right_evidence_id: incomplete.evidence_id,
+        },
+        {},
+        [left, incomplete],
+        {},
+        historicalResult,
+      );
+      const before = JSON.stringify(evidence);
+      for (const dimension of ["calls", "overall"] as const) {
+        expect(
+          admittedVerification(evidence, [left, incomplete], dimension)(),
+        ).toMatchObject({
+          status: "unknown",
+          summary: { total: 1, passed: 0, failed: 0, unknown: 1 },
+          claims: {
+            items: [
+              expect.objectContaining({
+                status: "unknown",
+                observed_status: "changed",
+                limitations: expect.arrayContaining([
+                  expect.stringContaining(`Source ${incomplete.evidence_id}:`),
+                ]),
+              }),
+            ],
+          },
+        });
+      }
+      expect(
+        admittedVerification(evidence, [left, incomplete], "pseudocode")()
+          .status,
+      ).toBe("pass");
+      expect(JSON.stringify(evidence)).toBe(before);
+    },
+  );
+});
+
+describe("function reconstruction call coverage", () => {
+  it("preserves complete call diagnostics while passing equal call claims", () => {
+    const diagnostic = "Indirect calls remain unresolved.";
+    const leftWithDiagnostic = source("a", {
+      relationshipCoverage: {
+        status: "complete",
+        diagnostics: [diagnostic],
+        discovery: {
+          callers: { status: "complete" },
+          callees: { status: "complete" },
+        },
+      },
+    });
+    const rightWithDiagnostic = source("b", {
+      relationshipCoverage: {
+        status: "complete",
+        diagnostics: [diagnostic],
+        discovery: {
+          callers: { status: "complete" },
+          callees: { status: "complete" },
+        },
+      },
+    });
+    const observed = compareFunctions(
+      functionSnapshotFixture(leftWithDiagnostic),
+      functionSnapshotFixture(rightWithDiagnostic),
+    );
+    expect(
+      observed.dimensions.find(({ dimension }) => dimension === "calls"),
+    ).toMatchObject({
+      status: "unchanged",
+      limitations: [`Left: ${diagnostic}`, `Right: ${diagnostic}`],
+    });
+    const evidence = comparison(
+      {
+        left_evidence_id: leftWithDiagnostic.evidence_id,
+        right_evidence_id: rightWithDiagnostic.evidence_id,
+      },
+      {},
+      [leftWithDiagnostic, rightWithDiagnostic],
+      {},
+      observed,
+    );
+    expect(
+      admittedVerification(
+        evidence,
+        [leftWithDiagnostic, rightWithDiagnostic],
+        "calls",
+      )(),
+    ).toMatchObject({
+      status: "pass",
+      claims: {
+        items: [
+          expect.objectContaining({
+            status: "pass",
+            observed_status: "unchanged",
+            limitations: expect.arrayContaining([
+              `Source ${leftWithDiagnostic.evidence_id}: ${diagnostic}`,
+              `Source ${rightWithDiagnostic.evidence_id}: ${diagnostic}`,
+            ]),
+          }),
+        ],
+      },
+    });
+  });
+
+  it("rechecks old unchanged comparisons without affecting unrelated finite dimensions", () => {
+    const incomplete = source("7", {
+      relationshipCoverage: {
+        status: "unknown",
+        reason: "Call graph unavailable.",
+        limited_directions: ["callers", "callees"],
+        diagnostics: ["Indirect calls remain unresolved."],
+      },
+    });
+    const incompleteSides = {
+      left_evidence_id: left.evidence_id,
+      right_evidence_id: incomplete.evidence_id,
+    };
+    const oldUnchanged = comparison(incompleteSides, {}, [left, incomplete]);
+    for (const dimension of ["calls", "overall"] as const) {
+      const result = admittedVerification(
+        oldUnchanged,
+        [left, incomplete],
+        dimension,
+      )();
+      expect(result).toMatchObject({
+        status: "unknown",
+        summary: { total: 1, passed: 0, failed: 0, unknown: 1 },
+        claims: {
+          items: [
+            expect.objectContaining({
+              dimension,
+              status: "unknown",
+              observed_status: "unchanged",
+              limitations: expect.arrayContaining([
+                `Source ${incomplete.evidence_id}: Call graph unavailable.`,
+                `Source ${incomplete.evidence_id}: Indirect calls remain unresolved.`,
+              ]),
+            }),
+          ],
+        },
+      });
+    }
+    expect(
+      admittedVerification(oldUnchanged, [left, incomplete], "pseudocode")(),
+    ).toMatchObject({
+      status: "pass",
+      claims: {
+        items: [
+          expect.objectContaining({
+            dimension: "pseudocode",
+            status: "pass",
+            observed_status: "unchanged",
+          }),
+        ],
+      },
+    });
+  });
+});
+
+describe("function reconstruction with independent changes", () => {
+  it("keeps a confirmed historical overall change as a failure despite unknown calls", () => {
+    const changedDossier = jsonValueSchema.parse({
+      ...functionDossierSchema.parse(dossier),
+      pseudocode: "return 1;",
+    });
+    const changedComplete = source("8", { result: changedDossier });
+    const incomplete = source("9", {
+      result: changedDossier,
+      relationshipCoverage: {
+        status: "unknown",
+        reason: "Call graph unavailable.",
+        limited_directions: ["callers", "callees"],
+      },
+    });
+    const changedResult = compareFunctions(
+      functionSnapshotFixture(left),
+      functionSnapshotFixture(changedComplete),
+    );
+    const oldChanged = comparison(
+      {
+        left_evidence_id: left.evidence_id,
+        right_evidence_id: incomplete.evidence_id,
+      },
+      {},
+      [left, incomplete],
+      {},
+      changedResult,
+    );
+    expect(oldChanged.normalized_result).toMatchObject({
+      status: "changed",
+      function_match: { status: "matched", method: "symbol" },
+    });
+    expect(
+      admittedVerification(oldChanged, [left, incomplete], "overall")(),
+    ).toMatchObject({
+      status: "fail",
+      summary: { total: 1, passed: 0, failed: 1, unknown: 0 },
+      claims: {
+        items: [
+          expect.objectContaining({
+            status: "fail",
+            observed_status: "changed",
+          }),
+        ],
+      },
+    });
+  });
+});
+
 describe("function reconstruction source aliases", () => {
   it.each([
     ["no source declarations", {}],
@@ -267,7 +611,9 @@ describe("function reconstruction source aliases", () => {
   ] satisfies [string, Record<string, JsonValue>][])(
     "rejects %s after valid digest admission",
     (_name, parameters) => {
-      expect(admittedVerification(comparison(parameters))).toThrow();
+      expect(admittedVerification(comparison(parameters))).toThrow(
+        EvidenceIntegrityError,
+      );
     },
   );
 });
@@ -295,7 +641,7 @@ describe("function reconstruction malformed source IDs", () => {
             admittedVerification(
               comparison({ ...singular, ...aliases, [field]: invalid }),
             ),
-          ).toThrow();
+          ).toThrow(EvidenceIntegrityError);
         }
       }
     },
@@ -324,7 +670,7 @@ describe("function reconstruction malformed source IDs", () => {
             admittedVerification(
               comparison({ ...plural, ...aliases, [field]: invalid }),
             ),
-          ).toThrow();
+          ).toThrow(EvidenceIntegrityError);
         }
       }
     },
@@ -341,7 +687,7 @@ describe("function reconstruction malformed source IDs", () => {
     ],
   ])("rejects %s", (_name, parameters) => {
     expect(admittedVerification(comparison(parameters))).toThrow(
-      /repeats a source within one side/u,
+      EvidenceIntegrityError,
     );
   });
 });
@@ -354,7 +700,7 @@ describe("function reconstruction admission controls", () => {
         admittedVerification(
           comparison(parameters, { evidenceLinks: [left.evidence_id] }),
         ),
-      ).toThrow(/closure disagrees/u);
+      ).toThrow(EvidenceIntegrityError);
       expect(
         admittedVerification(
           comparison(parameters, {
@@ -366,10 +712,23 @@ describe("function reconstruction admission controls", () => {
           }),
           [left, right, extra],
         ),
-      ).toThrow(/closure disagrees/u);
-      expect(admittedVerification(comparison(parameters), [left])).toThrow(
-        /Missing source Evidence/u,
-      );
+      ).toThrow(EvidenceIntegrityError);
+      try {
+        admittedVerification(comparison(parameters), [left])();
+        throw new Error("Expected a missing source to be rejected");
+      } catch (error: unknown) {
+        expect(error).toBeInstanceOf(AnalysisInputError);
+        expect(error).toMatchObject({
+          userMessage: expect.stringMatching(/Missing source Evidence/u),
+          issues: [
+            {
+              path: ["claims", 0, "comparison_evidence_id"],
+              reason: "invalid_value",
+              message: expect.stringMatching(/Missing source Evidence/u),
+            },
+          ],
+        });
+      }
     },
   );
 
@@ -384,7 +743,7 @@ describe("function reconstruction admission controls", () => {
       [wrong, right],
     );
     expect(admittedVerification(evidence, [wrong, right])).toThrow(
-      /unexpected observation type/u,
+      EvidenceIntegrityError,
     );
   });
 
@@ -399,7 +758,9 @@ describe("function reconstruction admission controls", () => {
         {},
         [wrong, right],
       );
-      expect(admittedVerification(evidence, [wrong, right])).toThrow();
+      expect(admittedVerification(evidence, [wrong, right])).toThrow(
+        EvidenceIntegrityError,
+      );
     },
   );
 
@@ -441,7 +802,7 @@ describe("function reconstruction admission controls", () => {
     ]);
   });
 
-  it("rejects selected-dimension citations outside comparison closure", () => {
+  it("rejects any comparison finding link outside the top-level closure", () => {
     const evidence = comparison(singular, {
       result: jsonValueSchema.parse({
         ...baselineResult,
@@ -456,7 +817,7 @@ describe("function reconstruction admission controls", () => {
       }),
     });
     expect(admittedVerification(evidence, [left, right, extra])).toThrow(
-      /dimension cites Evidence outside comparison closure/u,
+      EvidenceIntegrityError,
     );
   });
 });
@@ -469,7 +830,7 @@ describe("function reconstruction evidence integrity", () => {
     { authority: "shipped-artifact" as const },
   ])("rejects changed comparison identity or authority %j", (observation) => {
     expect(admittedVerification(comparison(singular, observation))).toThrow(
-      /identity or authority disagrees/u,
+      "operation" in observation ? AnalysisInputError : EvidenceIntegrityError,
     );
   });
 
@@ -482,7 +843,7 @@ describe("function reconstruction evidence integrity", () => {
       admittedVerification(
         comparison(singular, {}, [left, right], { provider: identity }),
       ),
-    ).toThrow(/identity or authority disagrees/u);
+    ).toThrow(EvidenceIntegrityError);
   });
 
   it("rejects an artifact-bound comparison", () => {
@@ -493,14 +854,12 @@ describe("function reconstruction evidence integrity", () => {
         format: "file",
       },
     });
-    expect(admittedVerification(evidence)).toThrow(
-      /identity or authority disagrees/u,
-    );
+    expect(admittedVerification(evidence)).toThrow(EvidenceIntegrityError);
   });
 
   it("retains active source unknowns as a gating result", () => {
     const evidence = comparison(singular);
-    const mutation = createEvidence(undefined, provider, {
+    const mutation = createEvidence(unknownTarget("not-observed"), provider, {
       predicateType: "rea.residual-unknown-mutation",
       operation: "record_unknown",
       parameters: {},
@@ -546,6 +905,6 @@ describe("function reconstruction evidence integrity", () => {
         specification(evidence),
         createEvidenceBundle([left, right, tampered]),
       ),
-    ).toThrow(/semantic identifier does not match/u);
+    ).toThrow(EvidenceIntegrityError);
   });
 });

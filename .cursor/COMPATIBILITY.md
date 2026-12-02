@@ -18,13 +18,13 @@ For backward compatibility, aliases are maintained.
 |----------|----------|--------|
 | landing-page-pro | ui_landing-page-pro | Alias maintained |
 | dashboard-ui | ui_dashboard-ui | Alias maintained |
-| rontend-taste | ui_frontend-taste | Alias maintained |
+| frontend-taste | ui_frontend-taste | Alias maintained |
 | hallmark | ui_hallmark | Alias maintained |
-| rontend-redesign | ui_frontend-redesign | Alias maintained |
-| rontend-review | ui_frontend-review | Alias maintained |
+| frontend-redesign | ui_frontend-redesign | Alias maintained |
+| frontend-review | ui_frontend-review | Alias maintained |
 | karpathy-coding | code_karpathy | Alias maintained |
 | ponytail | code_ponytail | Alias maintained |
-| ull-output | code_full-output | Alias maintained |
+| full-output | code_full-output | Alias maintained |
 | security-review | sec_security-review | Alias maintained |
 | ietnam-payment-review | sec_vietnam-payment-review | Alias maintained |
 | weknora-kb | i_weknora-kb | Alias maintained |

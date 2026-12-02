@@ -6,7 +6,7 @@ description: "UI/UX Pro Max skill"
 # UI/UX Pro Max
 
 > **Source:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (117k stars)
-> **Version:** 2.13.0 | **License:** MIT
+> **Version:** 2.15.0 | **Catalog verified:** 2026-11-26 | **License:** MIT
 
 AI-powered design intelligence for building professional UI/UX across multiple platforms.
 
@@ -14,19 +14,20 @@ AI-powered design intelligence for building professional UI/UX across multiple p
 
 | Category | Count | Description |
 |----------|------:|-------------|
-| **UI Styles** | 79 | Glassmorphism, Claymorphism, Minimalism, Brutalism, Neumorphism, Bento Grid, Dark Mode, AI-Native UI |
-| **Color Palettes** | 192 | Industry-specific palettes aligned 1:1 with product types |
+| **UI Styles** | 80 searchable (89 total) | Glassmorphism, Claymorphism, Minimalism, Brutalism, Neumorphism, Bento Grid, Dark Mode, AI-Native UI |
+| **Color Palettes** | 194 | Industry-specific palettes aligned 1:1 with product types |
 | **Font Pairings** | 74 | Curated typography combinations with Google Fonts imports |
 | **Chart Types** | 25 | Dashboard and analytics recommendations |
-| **UX Guidelines** | 119 | Best practices, anti-patterns, accessibility rules |
-| **Reasoning Rules** | 192 | Industry-specific design system generation |
+| **UX Guidelines** | 141 | Best practices, anti-patterns, accessibility rules |
+| **Motion Presets** | 20 | Reusable motion patterns for transitions and feedback |
+| **Reasoning Rules** | 194 | Industry-specific design system generation |
 
 ## Design System Generator
 
 Automatically generates a complete, tailored design system for your project:
 
 ```bash
-python .cursor/skills/ui-ux-pro-max/scripts/search.py "beauty spa wellness" --design-system -p "Serenity Spa"
+python .agents/skills/ui-ux-pro-max/scripts/search.py "beauty spa wellness" --design-system -p "Serenity Spa"
 ```
 
 Output includes:
@@ -38,7 +39,9 @@ Output includes:
 - **Anti-Patterns** - What NOT to do for the industry
 - **Pre-Delivery Checklist** - Validation before delivery
 
-## Supported Stacks
+## Supported Stacks (23)
+
+> Counts follow `data/catalog-summary.json` (verified 2026-11-26). Upstream `skill.json` may temporarily report an older stack count.
 
 | Category | Stacks |
 |----------|--------|
@@ -48,7 +51,7 @@ Output includes:
 | **Angular** | Angular |
 | **PHP** | Laravel (Blade, Livewire, Inertia.js) |
 | **Other Web** | Svelte, Astro, Three.js |
-| **Desktop** | JavaFX, WPF, WinUI 3, Avalonia, Uno Platform, UWP |
+| **Desktop** | JavaFX, WPF, WinUI 3, Avalonia, Uno Platform, UWP, PySide6/Qt (QSS) |
 | **iOS** | SwiftUI |
 | **Android** | Jetpack Compose |
 | **Cross-Platform** | React Native, Flutter |
@@ -67,16 +70,16 @@ Make a mobile app UI for e-commerce
 ### Design System with Project Name
 
 ```bash
-python .cursor/skills/ui-ux-pro-max/scripts/search.py "fintech banking" --design-system -p "MyBank" --persist
+python .agents/skills/ui-ux-pro-max/scripts/search.py "fintech banking" --design-system -p "MyBank" --persist
 ```
 
 ### Stack-Specific Search
 
 ```bash
-python .cursor/skills/ui-ux-pro-max/scripts/search.py "form validation" --stack react
-python .cursor/skills/ui-ux-pro-max/scripts/search.py "responsive layout" --stack html-tailwind
-python .cursor/skills/ui-ux-pro-max/scripts/search.py "glassmorphism" --domain style
-python .cursor/skills/ui-ux-pro-max/scripts/search.py "elegant serif" --domain typography
+python .agents/skills/ui-ux-pro-max/scripts/search.py "form validation" --stack react
+python .agents/skills/ui-ux-pro-max/scripts/search.py "responsive layout" --stack html-tailwind
+python .agents/skills/ui-ux-pro-max/scripts/search.py "glassmorphism" --domain style
+python .agents/skills/ui-ux-pro-max/scripts/search.py "elegant serif" --domain typography
 ```
 
 ### Domain Search
@@ -87,7 +90,7 @@ python .cursor/skills/ui-ux-pro-max/scripts/search.py "elegant serif" --domain t
 | `color` | Color palettes |
 | `chart` | Chart types |
 | `landing` | Landing page patterns |
-| `product` | Product types (192 categories) |
+| `product` | Product types (194 categories) |
 | `ux` | UX guidelines |
 | `typography` | Typography |
 | `google-fonts` | Google Fonts |
@@ -101,7 +104,7 @@ python .cursor/skills/ui-ux-pro-max/scripts/search.py "elegant serif" --domain t
 Customize design output:
 
 ```bash
-python .cursor/skills/ui-ux-pro-max/scripts/search.py "SaaS dashboard" \
+python .agents/skills/ui-ux-pro-max/scripts/search.py "SaaS dashboard" \
   --design-system \
   --variance 8 \
   --motion 9 \
@@ -120,10 +123,10 @@ Save design system for hierarchical retrieval across sessions:
 
 ```bash
 # Generate and persist to design-system/MASTER.md
-python .cursor/skills/ui-ux-pro-max/scripts/search.py "SaaS dashboard" --design-system --persist -p "MyApp"
+python .agents/skills/ui-ux-pro-max/scripts/search.py "SaaS dashboard" --design-system --persist -p "MyApp"
 
 # Also create page-specific override
-python .cursor/skills/ui-ux-pro-max/scripts/search.py "checkout page" --design-system --persist -p "MyApp" --page "checkout"
+python .agents/skills/ui-ux-pro-max/scripts/search.py "checkout page" --design-system --persist -p "MyApp" --page "checkout"
 ```
 
 This creates:

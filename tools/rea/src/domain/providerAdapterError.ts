@@ -1,4 +1,3 @@
-import type { JsonValue } from "./jsonValue.js";
 import {
   AnalysisError,
   type AnalysisErrorOptions,
@@ -7,14 +6,14 @@ import {
 /** A provider adapter failed outside its more precise typed variants. */
 export interface ProviderAdapterErrorOptions extends AnalysisErrorOptions {
   readonly userMessage?: string;
-  readonly diagnostics?: Readonly<Record<string, JsonValue>>;
+  readonly remediationAction?: string;
 }
 
 /** A provider adapter failed outside its more precise typed variants. */
 export class ProviderAdapterError extends AnalysisError {
   readonly _tag = "ProviderAdapterError";
   override readonly userMessage: string | undefined;
-  readonly diagnostics: Readonly<Record<string, JsonValue>> | undefined;
+  readonly remediationAction: string | undefined;
 
   constructor(
     readonly providerId: string,
@@ -23,9 +22,22 @@ export class ProviderAdapterError extends AnalysisError {
   ) {
     super(`Provider ${providerId} adapter failed during ${operation}`, options);
     this.userMessage = options.userMessage;
-    this.diagnostics =
-      options.diagnostics === undefined
-        ? undefined
-        : structuredClone(options.diagnostics);
+    this.remediationAction = options.remediationAction;
+  }
+
+  override get providerWide(): boolean {
+    return true;
   }
 }
+
+/** A request reached an analysis client after its session closed that client. */
+export const closedAnalysisClientError = (
+  providerId: string,
+  operation: string,
+): ProviderAdapterError =>
+  new ProviderAdapterError(providerId, operation, {
+    userMessage: `The ${providerId} analysis client for this session was closed before ${operation} ran.`,
+    remediationAction:
+      "Open the target again with open_binary, or rerun the CLI command, then send the request to the new session.",
+    diagnostics: { reason: "client_closed" },
+  });

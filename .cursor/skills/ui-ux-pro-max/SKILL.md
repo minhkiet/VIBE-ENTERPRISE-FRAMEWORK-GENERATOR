@@ -6,7 +6,7 @@ description: "UI/UX Pro Max skill"
 # UI/UX Pro Max
 
 > **Source:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (117k stars)
-> **Version:** 2.13.0 | **License:** MIT
+> **Version:** 2.15.0 | **Catalog verified:** 2026-11-26 | **License:** MIT
 
 AI-powered design intelligence for building professional UI/UX across multiple platforms.
 
@@ -14,12 +14,13 @@ AI-powered design intelligence for building professional UI/UX across multiple p
 
 | Category | Count | Description |
 |----------|------:|-------------|
-| **UI Styles** | 79 | Glassmorphism, Claymorphism, Minimalism, Brutalism, Neumorphism, Bento Grid, Dark Mode, AI-Native UI |
-| **Color Palettes** | 192 | Industry-specific palettes aligned 1:1 with product types |
+| **UI Styles** | 80 searchable (89 total) | Glassmorphism, Claymorphism, Minimalism, Brutalism, Neumorphism, Bento Grid, Dark Mode, AI-Native UI |
+| **Color Palettes** | 194 | Industry-specific palettes aligned 1:1 with product types |
 | **Font Pairings** | 74 | Curated typography combinations with Google Fonts imports |
 | **Chart Types** | 25 | Dashboard and analytics recommendations |
-| **UX Guidelines** | 119 | Best practices, anti-patterns, accessibility rules |
-| **Reasoning Rules** | 192 | Industry-specific design system generation |
+| **UX Guidelines** | 141 | Best practices, anti-patterns, accessibility rules |
+| **Motion Presets** | 20 | Reusable motion patterns for transitions and feedback |
+| **Reasoning Rules** | 194 | Industry-specific design system generation |
 
 ## Design System Generator
 
@@ -38,7 +39,9 @@ Output includes:
 - **Anti-Patterns** - What NOT to do for the industry
 - **Pre-Delivery Checklist** - Validation before delivery
 
-## Supported Stacks
+## Supported Stacks (23)
+
+> Counts follow `data/catalog-summary.json` (verified 2026-11-26). Upstream `skill.json` may temporarily report an older stack count.
 
 | Category | Stacks |
 |----------|--------|
@@ -48,7 +51,7 @@ Output includes:
 | **Angular** | Angular |
 | **PHP** | Laravel (Blade, Livewire, Inertia.js) |
 | **Other Web** | Svelte, Astro, Three.js |
-| **Desktop** | JavaFX, WPF, WinUI 3, Avalonia, Uno Platform, UWP |
+| **Desktop** | JavaFX, WPF, WinUI 3, Avalonia, Uno Platform, UWP, PySide6/Qt (QSS) |
 | **iOS** | SwiftUI |
 | **Android** | Jetpack Compose |
 | **Cross-Platform** | React Native, Flutter |
@@ -87,7 +90,7 @@ python .cursor/skills/ui-ux-pro-max/scripts/search.py "elegant serif" --domain t
 | `color` | Color palettes |
 | `chart` | Chart types |
 | `landing` | Landing page patterns |
-| `product` | Product types (192 categories) |
+| `product` | Product types (194 categories) |
 | `ux` | UX guidelines |
 | `typography` | Typography |
 | `google-fonts` | Google Fonts |

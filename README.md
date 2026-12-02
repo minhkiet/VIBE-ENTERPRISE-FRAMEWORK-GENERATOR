@@ -20,7 +20,7 @@ Instead of starting every coding session from zero and falling into generic "AI 
 1. **Routes requests** to the right domain knowledge via a fast `ContextRouter`.
 2. **Stores architectural decisions and bug history** in a SQLite-backed memory layer (`~/.cursor/memory/decisions.sqlite`).
 3. **Reuses 50+ curated skills and 43 strict rules** (`.mdc`), enforcing surgical code edits and YAGNI discipline.
-4. **Integrates ECC Universal v2.2.2** (68 agents, 292 skills, 94 commands) and **REA v6.4.0** (Reverse Engineer Anything).
+4. **Integrates ECC Universal v2.2.2** (68 agents, 292 skills, 94 commands) and **REA v7.0.0** (Reverse Engineer Anything).
 5. **Provides 22 production-grade landing & SaaS templates** with zero dependencies, rich interactive logic, and human-crafted aesthetics.
 6. **Supports 6 distinctive design themes** with an instant theme switcher and a secure CMS Dashboard (`admin` / `admin@123`).
 
@@ -37,7 +37,7 @@ Instead of starting every coding session from zero and falling into generic "AI 
 | **Themes** | 6 custom visual themes | `vibe_framework_web/src/styles/main.css` |
 | **Agent Personas** | 18 specialized roles | `.cursor/AGENTS.md` |
 | **ECC Integration** | 68 agents, 292 skills, 94 commands | [ECC v2.2.2](https://github.com/affaan-m/ECC) |
-| **REA Integration** | Universal reverse engineering & decompilation | [morluto/rea v6.4.0](https://github.com/morluto/rea) |
+| **REA Integration** | Universal reverse engineering & decompilation | [morluto/rea v7.0.0](https://github.com/morluto/rea) |
 | **gflow-cli MCP** | Optional Google Flow image/video tools (Nano Banana 2.1, Imagen 4, Veo 3.1) | `python tools/mcp_config_generator.py --add gflow` |
 | **VBS Security Scanner** | 21 cross-language vulnerability rules + SCA | `.cursor/skills/sec_reverse-engineer-anything/` |
 | **Python Library** | 14 modules + 6 utility suites | `vibe_framework/` |
@@ -440,4 +440,4 @@ Hệ thống tích hợp trang quản trị CMS Dashboard chuyên nghiệp tại
   - Repo Releases: `v1.7.0`
   - Framework Payload: `4.2.0`
   - ECC Universal: `2.2.2`
-  - REA Engine: `6.4.0`
+  - REA Engine: `7.0.0`

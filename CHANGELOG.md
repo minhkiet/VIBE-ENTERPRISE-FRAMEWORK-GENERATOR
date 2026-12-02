@@ -4,6 +4,16 @@
 
 ---
 
+## Unreleased — 2026-11-30
+
+### REA Upstream Sync (v7.0.0)
+
+Cập nhật tích hợp [morluto/rea](https://github.com/morluto/rea) từ bản vendored cũ lên `rea-agents-7.0.0` (skill `63`, commit `fc6867c`). Overlay nguồn từ tag chính thức, giữ lại các file custome của framework (`SYNC.md`, `setup-rea.ps1`, build/cache). Bổ sung capability matrix và ghi chú breaking changes của v7: compact/summary-first result delivery, Evidence `evidence_format: 2`, `subject.identity`, error shape `details.failure_kind`/`retry`, và Node tối thiểu `22.23.4`.
+
+Skill `reverse-engineer-anything` v63 được mirror sang `.cursor`, `.agents`, `tools/rea` và `vibe-code-framework`; test tích hợp được cập nhật để khóa metadata `7.0.0`/`63`.
+
+---
+
 ## v4.10.0 — 2026-11-25
 
 ### Setup GUI & Packaging Refresh

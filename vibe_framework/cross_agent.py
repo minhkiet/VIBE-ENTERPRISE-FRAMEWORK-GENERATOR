@@ -181,6 +181,7 @@ UNIVERSAL_SKILLS = [
     
     # Performance
     "code-graph-analysis",
+    "fast-anything",
 ]
 
 # Agent-specific skills (not available on all agents)
@@ -188,6 +189,7 @@ AGENT_SPECIFIC_SKILLS = {
     "cursor": [
         "vietnam-payment-review",
         "vietnam-address",
+        "ho-so-tmdt",
         "bazi",
         "document-ocr",
         "weknora-kb",
@@ -203,9 +205,11 @@ AGENT_SPECIFIC_SKILLS = {
     ],
     "codex": [
         "vietnam-payment-review",
+        "ho-so-tmdt",
     ],
     "claude-code": [
         "vietnam-payment-review",
+        "ho-so-tmdt",
     ],
     "grok": [
         # Limited agent-specific skills for Grok
@@ -352,6 +356,16 @@ ALL_SKILLS: dict[str, SkillDefinition] = {
         role="primary",
         dependencies=["security-review"],
     ),
+    "ho-so-tmdt": SkillDefinition(
+        name="ho-so-tmdt",
+        category="Domain",
+        description="Vietnam e-commerce dossier & policy drafting (Thông báo/Đăng ký TMĐT, Mẫu số 01/02, Online.gov.vn)",
+        tags=["vietnam", "tmdt", "ecommerce", "legal", "compliance"],
+        triggers=["ho-so-tmdt", "hồ sơ thương mại điện tử", "online.gov.vn", "mẫu số 01", "tmdt"],
+        pre_gates=["U.1", "U.2", "U.3", "U.4"],
+        post_gates=["U.5", "U.6", "U.7", "§X"],
+        role="primary",
+    ),
     "reverse-engineer-anything": SkillDefinition(
         name="reverse-engineer-anything",
         category="Security",
@@ -384,6 +398,17 @@ ALL_SKILLS: dict[str, SkillDefinition] = {
         pre_gates=["U.1", "U.2", "U.3", "U.4"],
         post_gates=["U.5", "U.6", "U.7", "§X"],
         role="mandatory",
+    ),
+    "fast-anything": SkillDefinition(
+        name="fast-anything",
+        category="Performance",
+        description="Profile apps and port hottest pure functions to Rust with recorded-call verification",
+        tags=["performance", "rust", "profiling", "hotspot", "port", "ffi"],
+        triggers=["fast-anything", "port to rust", "rewrite in rust", "hot path", "hotspot"],
+        pre_gates=["U.1", "U.2", "U.3", "U.4"],
+        post_gates=["U.5", "U.6", "U.7", "§X"],
+        role="primary",
+        dependencies=["perf-optimization"],
     ),
     "stability": SkillDefinition(
         name="stability",

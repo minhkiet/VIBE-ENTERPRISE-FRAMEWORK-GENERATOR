@@ -1,0 +1,79 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/skills/planning-with-files/scripts/workspace-hook.py\" codex SessionStart",
+            "commandWindows": "powershell -NoProfile -NonInteractive -Command \"uv run --offline --no-project python (Join-Path (git rev-parse --show-toplevel) '.agents/skills/planning-with-files/scripts/workspace-hook.py') codex SessionStart\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/skills/planning-with-files/scripts/workspace-hook.py\" codex UserPromptSubmit",
+            "commandWindows": "powershell -NoProfile -NonInteractive -Command \"uv run --offline --no-project python (Join-Path (git rev-parse --show-toplevel) '.agents/skills/planning-with-files/scripts/workspace-hook.py') codex UserPromptSubmit\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch|Edit|Write|exec_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/skills/planning-with-files/scripts/workspace-hook.py\" codex PreToolUse",
+            "commandWindows": "powershell -NoProfile -NonInteractive -Command \"uv run --offline --no-project python (Join-Path (git rev-parse --show-toplevel) '.agents/skills/planning-with-files/scripts/workspace-hook.py') codex PreToolUse\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "apply_patch|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/skills/planning-with-files/scripts/workspace-hook.py\" codex PostToolUse",
+            "commandWindows": "powershell -NoProfile -NonInteractive -Command \"uv run --offline --no-project python (Join-Path (git rev-parse --show-toplevel) '.agents/skills/planning-with-files/scripts/workspace-hook.py') codex PostToolUse\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/skills/planning-with-files/scripts/workspace-hook.py\" codex PreCompact",
+            "commandWindows": "powershell -NoProfile -NonInteractive -Command \"uv run --offline --no-project python (Join-Path (git rev-parse --show-toplevel) '.agents/skills/planning-with-files/scripts/workspace-hook.py') codex PreCompact\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/skills/planning-with-files/scripts/workspace-hook.py\" codex Stop",
+            "commandWindows": "powershell -NoProfile -NonInteractive -Command \"uv run --offline --no-project python (Join-Path (git rev-parse --show-toplevel) '.agents/skills/planning-with-files/scripts/workspace-hook.py') codex Stop\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -177,7 +177,12 @@ Chạy từ thư mục gốc của dự án để khởi tạo bộ tệp cho m�
 & ./.agents/skills/planning-with-files/scripts/init-session.ps1 -PlanDir
 ```
 
-Workspace dùng bản v3.29.4 theo giấy phép MIT, kèm script PowerShell và shell. Các hook vòng đời tự động cần được cấu hình riêng theo trình hỗ trợ. [Commit upstream](https://github.com/OthmanAdi/planning-with-files/tree/d2ad4277f0adc69f4b69444e53411e989ee4f997)
+Workspace dùng bản v3.29.4 theo giấy phép MIT. [Commit upstream](https://github.com/OthmanAdi/planning-with-files/tree/d2ad4277f0adc69f4b69444e53411e989ee4f997)
+
+- **Codex** tự nạp kế hoạch khi bắt đầu phiên và khi nhận prompt, nhắc cập nhật tiến độ quanh thao tác sửa tệp và trước khi nén ngữ cảnh. Mở phiên mới từ workspace đã tin cậy và duyệt hook mới qua `/hooks` hoặc **Settings → Hooks**. [Cấu hình Codex](.codex/hooks.json)
+- **Cursor** tự nạp kế hoạch khi bắt đầu phiên Agent và nhắc cập nhật tiến độ sau thao tác sửa tệp. Mở lại workspace để Cursor nạp cấu hình hook. [Cấu hình Cursor](.cursor/hooks.json)
+
+Hook dùng Python 3 và shell POSIX. Trên Windows, cần `uv` và Git for Windows trong `PATH`. Cursor cũng dùng `uv` trên macOS và Linux. Đặt `PLANNING_DISABLED=1` trước khi mở ứng dụng để tắt hook cho phiên đó. Nếu khởi tạo kế hoạch với chế độ `-Gated`, hook kết thúc phiên có thể yêu cầu tiếp tục khi còn công việc.
 
 ### 1.1 Image & Video Workflow (gflow-cli)
 

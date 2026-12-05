@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "command": "uv run --offline --no-project python .agents/skills/planning-with-files/scripts/workspace-hook.py cursor sessionStart",
+        "timeout": 15
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "uv run --offline --no-project python .agents/skills/planning-with-files/scripts/workspace-hook.py cursor postToolUse",
+        "matcher": "Write|Edit",
+        "timeout": 15
+      }
+    ],
+    "stop": [
+      {
+        "command": "uv run --offline --no-project python .agents/skills/planning-with-files/scripts/workspace-hook.py cursor stop",
+        "loop_limit": 3,
+        "timeout": 15
+      }
+    ]
+  }
+}

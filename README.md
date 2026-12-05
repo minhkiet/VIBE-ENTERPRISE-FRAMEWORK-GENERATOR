@@ -167,6 +167,18 @@ DEFINE          PLAN           BUILD          VERIFY         SHIP
   /spec          /plan          /build        /test         /ship
 ```
 
+### Lập kế hoạch bằng tệp Markdown
+
+Gọi `$planning-with-files` trong Codex hoặc chọn skill `planning-with-files` trong trình hỗ trợ `.agents/skills`. Skill lưu kế hoạch, phát hiện và tiến độ vào `task_plan.md`, `findings.md` và `progress.md` để có thể đọc lại khi tiếp tục công việc ở phiên mới.
+
+Chạy từ thư mục gốc của dự án để khởi tạo bộ tệp cho một tác vụ riêng trên PowerShell. Dùng `PLAN_ID` mà script in ra khi tiếp tục tác vụ.
+
+```powershell
+& ./.agents/skills/planning-with-files/scripts/init-session.ps1 -PlanDir
+```
+
+Workspace dùng bản v3.29.4 theo giấy phép MIT, kèm script PowerShell và shell. Các hook vòng đời tự động cần được cấu hình riêng theo trình hỗ trợ. [Commit upstream](https://github.com/OthmanAdi/planning-with-files/tree/d2ad4277f0adc69f4b69444e53411e989ee4f997)
+
 ### 1.1 Image & Video Workflow (gflow-cli)
 
 Framework hỗ trợ hai lớp tạo ảnh/video qua Google Flow:

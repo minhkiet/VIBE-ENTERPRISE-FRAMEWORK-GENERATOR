@@ -43,6 +43,14 @@ class VibeTool(str, Enum):
     COPILOT = "copilot"
     AIDER = "aider"
     CODEX = "codex"
+    TRAE = "trae"
+    OPENCODE = "opencode"
+    CONTINUE = "continue"
+    ZED = "zed"
+    KIRO = "kiro"
+    OPENHANDS = "openhands"
+    AUGMENT = "augment"
+    JUNIE = "junie"
 
 
 @dataclass
@@ -58,6 +66,7 @@ class ToolSpec:
     dir_markers: list[str] = field(default_factory=list)
     plugins_dir: Optional[str] = None
     global_plugins_dir: Optional[str] = None
+    agents_dir: Optional[str] = None
     supports_vscode_plugins: bool = False
 
 
@@ -87,6 +96,7 @@ TOOL_SPECS: dict[VibeTool, ToolSpec] = {
         dir_markers=[".cursor"],
         plugins_dir=".cursor/plugins",
         global_plugins_dir=".cursor/extensions",
+        agents_dir=".cursor/agents",
         supports_vscode_plugins=True,
     ),
     VibeTool.WINDSURF: ToolSpec(
@@ -113,18 +123,20 @@ TOOL_SPECS: dict[VibeTool, ToolSpec] = {
         dir_markers=[".claude"],
         plugins_dir=".claude/plugins",
         global_plugins_dir=".claude/plugins",
+        agents_dir=".claude/agents",
     ),
     VibeTool.ANTIGRAVITY: ToolSpec(
         tool=VibeTool.ANTIGRAVITY,
         display_name="Google Antigravity / Gemini CLI",
-        primary_config=".gemini/config.json",
+        primary_config="GEMINI.md",
         rules_dir=".gemini/rules",
         skills_dir=".agents/skills",
         gate_prefix="AG",
         env_vars=["ANTIGRAVITY_APP_DATA", "ANTIGRAVITY_WORKSPACE_ROOT", "ANTIGRAVITY_CLI", "GEMINI_CLI"],
-        dir_markers=[".gemini", ".agents"],
+        dir_markers=[".gemini", ".agents", ".antigravity-plugin"],
         plugins_dir=".agents/plugins",
         global_plugins_dir=".gemini/antigravity/plugins",
+        agents_dir=".agents/agents",
     ),
     VibeTool.CLINE: ToolSpec(
         tool=VibeTool.CLINE,
@@ -184,9 +196,111 @@ TOOL_SPECS: dict[VibeTool, ToolSpec] = {
         skills_dir=".codex/skills",
         gate_prefix="CX",
         env_vars=["CODEX_ENABLED", "ORIGIN_HOST", "CODEX_WORKSPACE_ROOT"],
-        dir_markers=[".codex"],
+        dir_markers=[".codex", ".codex-plugin"],
         plugins_dir=".codex/plugins",
         global_plugins_dir=".codex/plugins",
+        agents_dir=".codex/agents",
+    ),
+    VibeTool.TRAE: ToolSpec(
+        tool=VibeTool.TRAE,
+        display_name="Trae (ByteDance)",
+        primary_config=".trae/rules/project-rules.md",
+        rules_dir=".trae/rules",
+        skills_dir=".trae/skills",
+        gate_prefix="TR",
+        env_vars=["TRAE_IDE", "TRAE_WORKSPACE_ROOT"],
+        dir_markers=[".trae"],
+        plugins_dir=".trae/plugins",
+        global_plugins_dir=".trae/extensions",
+        supports_vscode_plugins=True,
+    ),
+    VibeTool.OPENCODE: ToolSpec(
+        tool=VibeTool.OPENCODE,
+        display_name="OpenCode",
+        primary_config=".opencode/instructions.md",
+        rules_dir=".opencode/rules",
+        skills_dir=".opencode/skills",
+        gate_prefix="OC",
+        env_vars=["OPENCODE", "OPENCODE_WORKSPACE"],
+        dir_markers=[".opencode", "opencode.json"],
+        plugins_dir=".opencode/plugins",
+        global_plugins_dir=".opencode/plugins",
+        agents_dir=".opencode/agents",
+    ),
+    VibeTool.CONTINUE: ToolSpec(
+        tool=VibeTool.CONTINUE,
+        display_name="Continue.dev",
+        primary_config=".continuerules",
+        rules_dir=".continue/rules",
+        skills_dir=".continue/skills",
+        gate_prefix="CN",
+        env_vars=["CONTINUE_GLOBAL_DIR"],
+        dir_markers=[".continue", ".continuerules"],
+        plugins_dir=".continue/plugins",
+        global_plugins_dir=".continue/extensions",
+        supports_vscode_plugins=True,
+    ),
+    VibeTool.ZED: ToolSpec(
+        tool=VibeTool.ZED,
+        display_name="Zed AI",
+        primary_config=".rules",
+        rules_dir=".zed/rules",
+        skills_dir=None,
+        gate_prefix="ZD",
+        env_vars=["ZED_SERVER", "ZEDAI_API_KEY"],
+        dir_markers=[".zed", ".rules"],
+        plugins_dir=".zed/extensions",
+        global_plugins_dir=".zed/extensions",
+    ),
+    VibeTool.KIRO: ToolSpec(
+        tool=VibeTool.KIRO,
+        display_name="Kiro / Amazon Q",
+        primary_config=".kiro/steering/vibe-enterprise.md",
+        rules_dir=".kiro/steering",
+        skills_dir=".kiro/skills",
+        gate_prefix="KR",
+        env_vars=["KIRO_IDE", "AMAZON_Q_WORKSPACE"],
+        dir_markers=[".kiro", ".amazonq"],
+        plugins_dir=".kiro/plugins",
+        global_plugins_dir=".kiro/extensions",
+        supports_vscode_plugins=True,
+    ),
+    VibeTool.OPENHANDS: ToolSpec(
+        tool=VibeTool.OPENHANDS,
+        display_name="OpenHands / Devin",
+        primary_config=".openhands/instructions.md",
+        rules_dir=".openhands/microagents",
+        skills_dir=".openhands/skills",
+        gate_prefix="OH",
+        env_vars=["OPENHANDS_WORKSPACE", "DEVIN_WORKSPACE"],
+        dir_markers=[".openhands"],
+        plugins_dir=".openhands/plugins",
+        global_plugins_dir=".openhands/plugins",
+    ),
+    VibeTool.AUGMENT: ToolSpec(
+        tool=VibeTool.AUGMENT,
+        display_name="Augment Code",
+        primary_config=".augment-guidelines",
+        rules_dir=".augment/rules",
+        skills_dir=".augment/skills",
+        gate_prefix="AU",
+        env_vars=["AUGMENT_IDE", "AUGMENT_API_KEY"],
+        dir_markers=[".augment", ".augment-guidelines"],
+        plugins_dir=".augment/plugins",
+        global_plugins_dir=".augment/extensions",
+        supports_vscode_plugins=True,
+    ),
+    VibeTool.JUNIE: ToolSpec(
+        tool=VibeTool.JUNIE,
+        display_name="JetBrains Junie",
+        primary_config=".junie/guidelines.md",
+        rules_dir=".junie/rules",
+        skills_dir=".junie/skills",
+        gate_prefix="JN",
+        env_vars=["JETBRAINS_JUNIE", "IDEA_INITIAL_DIRECTORY"],
+        dir_markers=[".junie", ".aiassistant"],
+        plugins_dir=".junie/plugins",
+        global_plugins_dir=".junie/plugins",
     ),
 }
 
@@ -406,8 +520,8 @@ class VibeSyncEngine:
             ])
         elif tool == VibeTool.ANTIGRAVITY:
             lines.extend([
-                "- Antigravity coordinates multi-agent subagent workflows.",
-                "- Skills are loaded from `.agents/skills/` and `.gemini/skills/`.",
+                "- Antigravity coordinates multi-agent subagent workflows via `GEMINI.md` and `.gemini/config.json`.",
+                "- Skills are loaded from `.agents/skills/`, agents from `.agents/agents/`, and plugins from `.agents/plugins/`.",
                 "- Store persistent task context and structured plans in markdown artifacts.",
             ])
         elif tool in (VibeTool.CLINE, VibeTool.ROO_CODE):
@@ -432,8 +546,42 @@ class VibeSyncEngine:
         elif tool == VibeTool.CODEX:
             lines.extend([
                 "- Treat `AGENTS.md` as the repository-wide source of truth for agent instructions.",
-                "- Keep `.codex/` configuration minimal and prefer native workspace permissions.",
+                "- Configure MCP servers in `.codex/config.toml`, skills in `.codex/skills/` (or `.agents/skills/`), and agents in `.codex/agents/*.toml`.",
                 "- Use `python -m vibe_framework warm` when the context index needs a refresh.",
+            ])
+        elif tool == VibeTool.TRAE:
+            lines.extend([
+                "- Keep Trae project rules in `.trae/rules/` and reusable skills in `.trae/skills/`.",
+                "- Builder mode should verify changes with unit tests before concluding.",
+            ])
+        elif tool == VibeTool.OPENCODE:
+            lines.extend([
+                "- Load instructions from `.opencode/instructions.md` and `AGENTS.md`.",
+                "- Store custom skills in `.opencode/skills/` and agents in `.opencode/agents/`.",
+            ])
+        elif tool == VibeTool.CONTINUE:
+            lines.extend([
+                "- Keep workspace rules in `.continuerules` and modular rules in `.continue/rules/`.",
+            ])
+        elif tool == VibeTool.ZED:
+            lines.extend([
+                "- Keep Zed AI workspace rules in `.rules` and `.zed/rules/`.",
+            ])
+        elif tool == VibeTool.KIRO:
+            lines.extend([
+                "- Store steering guidelines in `.kiro/steering/` and specs alongside `.specify/`.",
+            ])
+        elif tool == VibeTool.OPENHANDS:
+            lines.extend([
+                "- Store microagents in `.openhands/microagents/` and treat `AGENTS.md` as shared contract.",
+            ])
+        elif tool == VibeTool.AUGMENT:
+            lines.extend([
+                "- Keep workspace guidelines in `.augment-guidelines` and `.augment/rules/`.",
+            ])
+        elif tool == VibeTool.JUNIE:
+            lines.extend([
+                "- Keep JetBrains Junie project guidelines in `.junie/guidelines.md`.",
             ])
         else:
             lines.extend([
@@ -511,6 +659,10 @@ class VibeSyncEngine:
                                     description=f"Rules directory for {spec.display_name}",
                                 )
                             )
+
+                # Ensure agents directory exists on live sync if defined
+                if spec.agents_dir and not dry_run:
+                    (self.workspace_root / spec.agents_dir).mkdir(parents=True, exist_ok=True)
 
             except Exception as exc:
                 logger.error("Failed to sync tool %s: %s", tool.value, exc)

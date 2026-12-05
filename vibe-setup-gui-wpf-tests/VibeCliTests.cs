@@ -49,7 +49,6 @@ public sealed class VibeCliTests
 
     [DataTestMethod]
     [DataRow("grok")]
-    [DataRow("zed")]
     [DataRow("kimi")]
     [DataRow("")]
     public void MapTool_RejectsUnsupportedIds(string input)
@@ -58,13 +57,15 @@ public sealed class VibeCliTests
     }
 
     [TestMethod]
-    public void SupportedTools_ContainAllNineCliTools()
+    public void SupportedTools_ContainAllCliTools()
     {
         CollectionAssert.AreEqual(
             new[]
             {
                 "cursor", "windsurf", "claude-code", "antigravity", "cline",
                 "roo", "copilot", "aider", "codex",
+                "trae", "opencode", "continue", "zed", "kiro",
+                "openhands", "augment", "junie",
             },
             VibeCli.SupportedTools);
     }

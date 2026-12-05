@@ -1,0 +1,15 @@
+{
+  "name": "vibe-framework-vibe-sync",
+  "version": "1.0.0",
+  "description": "Universal Multi-Tool Vibe Sync & Diagnostics plugin for Antigravity, Codex, Cursor, Windsurf, Claude Code, Trae, OpenCode, Kiro, Continue, Zed, and more.",
+  "author": "Vibe Enterprise Framework Team",
+  "format": "universal",
+  "platforms": ["antigravity", "codex", "claude-code", "cursor", "windsurf", "trae", "opencode", "continue", "zed", "kiro", "openhands", "augment", "junie", "cline", "roo"],
+  "commands": [
+    "python -m vibe_framework vibe status --json",
+    "python -m vibe_framework vibe detect --json",
+    "python -m vibe_framework vibe sync --tool all --dry-run",
+    "python -m vibe_framework vibe sync --tool all",
+    "python -m vibe_framework vibe install-plugins --tool all"
+  ]
+}

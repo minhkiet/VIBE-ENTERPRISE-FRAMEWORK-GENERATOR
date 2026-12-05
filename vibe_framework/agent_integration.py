@@ -43,6 +43,14 @@ class AgentType(Enum):
     GROK = "grok"
     AIDER = "aider"
     ZED = "zed"
+    COPILOT = "copilot"
+    TRAE = "trae"
+    OPENCODE = "opencode"
+    CONTINUE = "continue"
+    KIRO = "kiro"
+    OPENHANDS = "openhands"
+    AUGMENT = "augment"
+    JUNIE = "junie"
     UNKNOWN = "unknown"
 
 
@@ -99,18 +107,34 @@ class AgentDetector:
         AgentType.GROK: ["GROK_API_KEY"],
         AgentType.ZED: ["ZED_SERVER", "ZEDAI_API_KEY"],
         AgentType.AIDER: ["AIDER_ENV"],
+        AgentType.COPILOT: ["COPILOT_AGENT", "GITHUB_COPILOT"],
+        AgentType.TRAE: ["TRAE_IDE", "TRAE_WORKSPACE_ROOT"],
+        AgentType.OPENCODE: ["OPENCODE", "OPENCODE_WORKSPACE"],
+        AgentType.CONTINUE: ["CONTINUE_GLOBAL_DIR"],
+        AgentType.KIRO: ["KIRO_IDE", "AMAZON_Q_WORKSPACE"],
+        AgentType.OPENHANDS: ["OPENHANDS_WORKSPACE", "DEVIN_WORKSPACE"],
+        AgentType.AUGMENT: ["AUGMENT_IDE", "AUGMENT_API_KEY"],
+        AgentType.JUNIE: ["JETBRAINS_JUNIE", "IDEA_INITIAL_DIRECTORY"],
     }
 
     # Directory marker mappings
     DIR_MARKERS: dict[AgentType, list[str]] = {
-        AgentType.ANTIGRAVITY: [".gemini", ".agents"],
+        AgentType.ANTIGRAVITY: [".gemini", ".agents", ".antigravity-plugin"],
         AgentType.CURSOR: [".cursor"],
         AgentType.CLAUDE_CODE: [".claude"],
-        AgentType.CODEX: [".codex"],
+        AgentType.CODEX: [".codex", ".codex-plugin"],
         AgentType.WINDSURF: [".windsurf"],
         AgentType.CLINE: [".cline"],
         AgentType.ROO_CODE: [".roo"],
         AgentType.ZED: [".zed"],
+        AgentType.COPILOT: [".github"],
+        AgentType.TRAE: [".trae"],
+        AgentType.OPENCODE: [".opencode"],
+        AgentType.CONTINUE: [".continue"],
+        AgentType.KIRO: [".kiro", ".amazonq"],
+        AgentType.OPENHANDS: [".openhands"],
+        AgentType.AUGMENT: [".augment"],
+        AgentType.JUNIE: [".junie"],
     }
 
     # Agent metadata
@@ -129,9 +153,9 @@ class AgentDetector:
             "gate_prefix": "AG",
             "supports_mcp": True,
             "supports_rules": True,
-            "skills_path": ".gemini/skills",
+            "skills_path": ".agents/skills",
             "rules_path": ".gemini/rules",
-            "agents_path": ".gemini/agents",
+            "agents_path": ".agents/agents",
         },
         AgentType.CODEX: {
             "name": "OpenAI Codex",
@@ -204,6 +228,78 @@ class AgentDetector:
             "skills_path": ".aider",
             "rules_path": ".aider",
             "agents_path": ".aider",
+        },
+        AgentType.COPILOT: {
+            "name": "GitHub Copilot",
+            "gate_prefix": "CP",
+            "supports_mcp": True,
+            "supports_rules": True,
+            "skills_path": ".github/prompts",
+            "rules_path": ".github/rules",
+            "agents_path": ".github/agents",
+        },
+        AgentType.TRAE: {
+            "name": "Trae (ByteDance)",
+            "gate_prefix": "TR",
+            "supports_mcp": True,
+            "supports_rules": True,
+            "skills_path": ".trae/skills",
+            "rules_path": ".trae/rules",
+            "agents_path": ".trae/agents",
+        },
+        AgentType.OPENCODE: {
+            "name": "OpenCode",
+            "gate_prefix": "OC",
+            "supports_mcp": True,
+            "supports_rules": True,
+            "skills_path": ".opencode/skills",
+            "rules_path": ".opencode/rules",
+            "agents_path": ".opencode/agents",
+        },
+        AgentType.CONTINUE: {
+            "name": "Continue.dev",
+            "gate_prefix": "CN",
+            "supports_mcp": True,
+            "supports_rules": True,
+            "skills_path": ".continue/skills",
+            "rules_path": ".continue/rules",
+            "agents_path": ".continue/agents",
+        },
+        AgentType.KIRO: {
+            "name": "Kiro / Amazon Q",
+            "gate_prefix": "KR",
+            "supports_mcp": True,
+            "supports_rules": True,
+            "skills_path": ".kiro/skills",
+            "rules_path": ".kiro/steering",
+            "agents_path": ".kiro/agents",
+        },
+        AgentType.OPENHANDS: {
+            "name": "OpenHands / Devin",
+            "gate_prefix": "OH",
+            "supports_mcp": True,
+            "supports_rules": True,
+            "skills_path": ".openhands/skills",
+            "rules_path": ".openhands/microagents",
+            "agents_path": ".openhands/agents",
+        },
+        AgentType.AUGMENT: {
+            "name": "Augment Code",
+            "gate_prefix": "AU",
+            "supports_mcp": True,
+            "supports_rules": True,
+            "skills_path": ".augment/skills",
+            "rules_path": ".augment/rules",
+            "agents_path": ".augment/agents",
+        },
+        AgentType.JUNIE: {
+            "name": "JetBrains Junie",
+            "gate_prefix": "JN",
+            "supports_mcp": False,
+            "supports_rules": True,
+            "skills_path": ".junie/skills",
+            "rules_path": ".junie/rules",
+            "agents_path": ".junie/agents",
         },
     }
 

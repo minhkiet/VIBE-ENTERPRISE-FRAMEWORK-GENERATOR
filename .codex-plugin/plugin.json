@@ -20,7 +20,8 @@
     "code-review",
     "workflow"
   ],
-  "skills": "./skills/",
+  "skills": "./.codex/skills/",
+  "agents": "./.codex/agents/",
   "hooks": {},
   "interface": {
     "displayName": "Superpowers",

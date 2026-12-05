@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "dgSpecHash": "DLasIVlM+/o=",
+  "success": false,
+  "projectFilePath": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\vibe-setup-gui-wpf-tests\\CursorSetupWpf.Tests.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1301",
+      "level": "Error",
+      "message": "Unable to load the service index for source https://api.nuget.org/v3/index.json.\r\n  The SSL connection could not be established, see inner exception.\r\n  The remote certificate is invalid because of errors in the certificate chain: PartialChain",
+      "projectPath": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\vibe-setup-gui-wpf-tests\\CursorSetupWpf.Tests.csproj",
+      "filePath": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\vibe-setup-gui-wpf-tests\\CursorSetupWpf.Tests.csproj",
+      "targetGraphs": []
+    }
+  ]
+}

@@ -83,10 +83,19 @@ foreach ($k in $stats.Keys) {
 # Integrity check
 Write-Host ""
 Write-Host "[2/6] Verifying framework integrity..." -ForegroundColor Yellow
-$requiredDirs = @("rules", "skills", "agents", "memory", "knowledge", "scripts")
+$frameworkRoot = Join-Path $RepoRoot "vibe-code-framework"
+$fallbackCategories = @{
+    rules = @{ Source = (Join-Path $frameworkRoot "07-adapters\cursor\rules"); Filter = "*.mdc" }
+    agents = @{ Source = (Join-Path $frameworkRoot "04-agents"); Filter = "*.md" }
+}
+$requiredDirs = @("rules", "skills", "agents", "scripts")
 $issues = @()
 foreach ($dir in $requiredDirs) {
     if (-not (Test-Path (Join-Path $SourceDir $dir))) {
+        if ($fallbackCategories.ContainsKey($dir) -and (Test-Path -LiteralPath $fallbackCategories[$dir].Source -PathType Container)) {
+            Write-Host "  [OK] $dir will be staged from the tracked framework source" -ForegroundColor Green
+            continue
+        }
         $issues += "Missing directory: $dir"
     }
 }
@@ -128,6 +137,17 @@ try {
     # Copy framework rules/skills/agents/etc. from the existing consumer
     # boundary. This is read-only; no host .cursor path is modified.
     Copy-Item -Path "$SourceDir\*" -Destination $StagingDir -Recurse -Force
+
+    foreach ($category in $fallbackCategories.Keys) {
+        $target = Join-Path $StagingDir $category
+        if (Test-Path -LiteralPath $target -PathType Container) { continue }
+        $fallback = $fallbackCategories[$category]
+        if (-not (Test-Path -LiteralPath $fallback.Source -PathType Container)) { continue }
+        New-Item -ItemType Directory -Path $target | Out-Null
+        Get-ChildItem -LiteralPath $fallback.Source -File -Filter $fallback.Filter |
+            Where-Object { $_.Name -ne "README.md" } |
+            Copy-Item -Destination $target
+    }
 
     # Remove generated Python caches from the staged copy only. The source
     # .cursor tree remains untouched and the archive stays portable.

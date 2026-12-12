@@ -20,6 +20,8 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- WPF-specific bilingual resources contain the complete UI key set. -->
+    <EmbeddedResource Include="Resources\en.txt" LogicalName="CursorSetupWpf.Resources.en.txt" />
+    <EmbeddedResource Include="Resources\vi.txt" LogicalName="CursorSetupWpf.Resources.vi.txt" />
     <Content Include="Resources\en.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>Always</CopyToPublishDirectory>

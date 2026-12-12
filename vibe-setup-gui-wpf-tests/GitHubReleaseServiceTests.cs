@@ -17,6 +17,19 @@ public class GitHubReleaseServiceTests
     private const string PayloadName = "vibe-setup.zip";
 
     [TestMethod]
+    public void UpdateLabels_AreAvailableWithoutResourceSidecars()
+    {
+        try
+        {
+            LocalizationService.SetCulture("vi");
+            Assert.AreEqual("Kiểm tra cập nhật", LocalizationService.T("updates.check"));
+            LocalizationService.SetCulture("en");
+            Assert.AreEqual("Check for updates", LocalizationService.T("updates.check"));
+        }
+        finally { LocalizationService.SetCulture(LocalizationService.DefaultCulture); }
+    }
+
+    [TestMethod]
     public async Task LatestRelease_ComparesNumericVersionsAndSelectsBothAssets()
     {
         using var http = Client(request =>

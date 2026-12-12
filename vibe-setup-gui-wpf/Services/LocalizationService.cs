@@ -8,7 +8,7 @@ namespace CursorSetupWpf.Services
 {
     /// <summary>
     /// Thin WPF wrapper around the existing Lang.cs logic.
-    /// Reads key=value pairs from Resources/{culture}.txt.
+    /// Reads key=value pairs from Resources/{culture}.txt or the bundled translations.
     /// Default culture is Vietnamese ("vi").
     /// </summary>
     public static class LocalizationService
@@ -62,8 +62,12 @@ namespace CursorSetupWpf.Services
                     if (File.Exists(alt1)) path = alt1;
                     else if (File.Exists(alt2)) path = alt2;
                 }
-                if (!File.Exists(path)) return dict;
-                foreach (string raw in File.ReadAllLines(path, System.Text.Encoding.UTF8))
+                using var stream = File.Exists(path)
+                    ? File.OpenRead(path)
+                    : typeof(LocalizationService).Assembly.GetManifestResourceStream($"CursorSetupWpf.Resources.{culture}.txt");
+                if (stream == null) return dict;
+                using var reader = new StreamReader(stream, System.Text.Encoding.UTF8);
+                while (reader.ReadLine() is { } raw)
                 {
                     string line = raw.Trim();
                     if (line.Length == 0 || line.StartsWith("#")) continue;

@@ -11,6 +11,9 @@
     <Compile Include="../vibe-setup-gui-wpf/Services/FrameworkRunner.cs" Link="FrameworkRunner.cs" />
     <Compile Include="../vibe-setup-gui-wpf/Services/GitHubSkillService.cs" Link="GitHubSkillService.cs" />
     <Compile Include="../vibe-setup-gui-wpf/Services/GitHubReleaseService.cs" Link="GitHubReleaseService.cs" />
+    <Compile Include="../vibe-setup-gui-wpf/Services/LocalizationService.cs" Link="LocalizationService.cs" />
+    <EmbeddedResource Include="../vibe-setup-gui-wpf/Resources/en.txt" LogicalName="CursorSetupWpf.Resources.en.txt" />
+    <EmbeddedResource Include="../vibe-setup-gui-wpf/Resources/vi.txt" LogicalName="CursorSetupWpf.Resources.vi.txt" />
     <Compile Include="../vibe-setup-gui-wpf/Services/Installer.cs" Link="Installer.cs" />
     <Compile Include="../vibe-setup-gui-wpf/Services/BackupService.cs" Link="BackupService.cs" />
     <Compile Include="../vibe-setup-gui-wpf/Services/ZipScanner.cs" Link="ZipScanner.cs" />

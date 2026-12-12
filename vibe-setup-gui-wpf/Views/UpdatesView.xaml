@@ -67,7 +67,7 @@
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                             <TextBlock Text="{Binding UpdateStatusText}"
                                        FontFamily="{StaticResource UIFont}" FontSize="18" FontWeight="SemiBold"
-                                       Foreground="White"/>
+                                       Foreground="White" TextWrapping="Wrap"/>
                             <TextBlock Text="{Binding LastCheckedLabel}"
                                        FontFamily="{StaticResource UIFont}" FontSize="12"
                                        Foreground="#E0E7FF" Margin="0,4,0,0"/>

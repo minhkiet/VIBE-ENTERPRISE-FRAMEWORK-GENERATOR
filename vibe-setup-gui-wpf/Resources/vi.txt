@@ -275,17 +275,26 @@ mcp.opening_config=Đang mở file cấu hình...
 # Updates tab
 updates.title=Cập nhật
 updates.subtitle=Kiểm tra phiên bản mới của VibeCode Enterprise Framework.
-updates.current_version=Phiên bản đang cài
+updates.current_version=Phiên bản đang chạy
 updates.latest_version=Phiên bản mới nhất
 updates.check=Kiểm tra cập nhật
 updates.download=Tải bản cập nhật
 updates.last_checked=Lần kiểm tra cuối: {0}
 updates.last_checked_never=Chưa kiểm tra
-updates.up_to_date=Bạn đang dùng phiên bản mới nhất.
+updates.up_to_date=Không có bản phát hành ổn định mới hơn.
 updates.update_available=Có bản cập nhật
 updates.changelog=Nhật ký thay đổi
 updates.check_failed=Kiểm tra cập nhật thất bại: {0}
-updates.download_started=Đã bắt đầu tải
+updates.checking=Đang kiểm tra GitHub Releases…
+updates.no_release=Chưa có bản phát hành ổn định trên GitHub.
+updates.check_error=Không thể kiểm tra GitHub Releases.
+updates.missing_assets=Có phiên bản mới hơn, nhưng bản phát hành thiếu trình cài Windows hoặc tệp ZIP đi kèm.
+updates.download_folder=Chọn thư mục lưu bản cập nhật
+updates.downloading=Đang tải trình cài và tệp ZIP từ GitHub…
+updates.download_complete=Đã tải xong.
+updates.download_saved=Đã lưu trình cài và tệp ZIP vào {0}
+updates.download_error=Tải thất bại. Bạn có thể thử lại.
+updates.download_failed=Tải thất bại: {0}
 
 # Backup & Restore tab
 backup.title=Sao lưu & Khôi phục
@@ -303,7 +312,8 @@ backup.restored=Khôi phục thành công
 backup.delete_confirm_title=Xoá bản sao lưu?
 backup.delete_confirm_msg=Xoá vĩnh viễn file sao lưu này?
 backup.restore_confirm_title=Khôi phục bản sao lưu?
-backup.restore_confirm_msg=Thao tác này sẽ thay thế các file framework hiện tại. Tiếp tục?
+backup.restore_confirm_msg=Ghi đè các tệp trùng tên trong {0} bằng bản sao lưu? Các tệp khác sẽ được giữ lại.
+backup.restore_failed=Không thể khôi phục bản sao lưu. Xem nhật ký để biết chi tiết.
 
 # Settings tab
 settings.title=Cài đặt

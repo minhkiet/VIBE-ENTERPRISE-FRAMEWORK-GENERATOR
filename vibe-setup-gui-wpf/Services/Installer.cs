@@ -615,18 +615,20 @@ namespace CursorSetupWpf.Services
         /// "&lt;profile&gt;\.gemini\antigravity" — the folder Antigravity actually
         /// reads its mcp.json, hooks.json and mcp packages from.
         /// </summary>
-        public static string GetAgentRoot(TargetAgent agent, string basePath)
+        public static string GetAgentRoot(TargetAgent agent, string basePath) =>
+            ResolveAgentRoot(basePath, GetAgentConfig(agent)?.GlobalRoot ?? "");
+
+        static string ResolveAgentRoot(string basePath, string root)
         {
-            var config = GetAgentConfig(agent);
-            string root = config?.GlobalRoot ?? "";
-            string full = Path.GetFullPath(basePath);
+            string full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(basePath));
             if (string.IsNullOrEmpty(root)) return full;
 
             string rootNative = root.Replace('/', Path.DirectorySeparatorChar);
-            if (full.EndsWith(rootNative, StringComparison.OrdinalIgnoreCase)) return full;
+            if (full.EndsWith(Path.DirectorySeparatorChar + rootNative, StringComparison.OrdinalIgnoreCase))
+                return full;
 
             string firstSegment = rootNative.Split(Path.DirectorySeparatorChar)[0];
-            if (full.EndsWith(firstSegment, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(Path.GetFileName(full), firstSegment, StringComparison.OrdinalIgnoreCase))
             {
                 string remainder = rootNative[(firstSegment.Length)..].TrimStart(Path.DirectorySeparatorChar);
                 if (remainder.Length == 0) return full;
@@ -641,28 +643,30 @@ namespace CursorSetupWpf.Services
         /// base. Agents may read the same category from more than one place; the
         /// shared agents.md tree is installed additively next to the agent root.
         /// </summary>
-        static List<string> ResolveCategoryTargets(AgentInstallConfig config, string installBase, string category, bool isCategory)
+        internal static List<string> ResolveCategoryTargets(AgentInstallConfig config, string installBase, string category, bool isCategory)
         {
+            string agentRoot = ResolveAgentRoot(installBase, config.GlobalRoot);
             var targets = new List<string>();
             if (!isCategory)
             {
                 // Root-level archive entries (AGENTS.md, cursor.json, vibe_framework\...)
-                targets.Add(Path.Combine(installBase, config.GlobalRoot));
+                targets.Add(agentRoot);
                 return targets;
             }
 
-            string[] relatives;
-            if (!config.CategoryTargets.TryGetValue(category, out relatives!)
-                || relatives.Length == 0)
+            if (!config.CategoryTargets.TryGetValue(category, out var relatives) || relatives.Length == 0)
             {
-                relatives = new[]
-                {
-                    string.IsNullOrEmpty(config.GlobalRoot) ? category : config.GlobalRoot + "/" + category
-                };
+                targets.Add(Path.Combine(agentRoot, category));
+                return targets;
             }
 
+            // Explicit category destinations are relative to the workspace containing the agent root.
+            string workspace = agentRoot;
+            foreach (var _ in config.GlobalRoot.Split('/', StringSplitOptions.RemoveEmptyEntries))
+                workspace = Path.GetDirectoryName(workspace)!;
+
             foreach (var relative in relatives)
-                targets.Add(Path.Combine(installBase, relative.Replace('/', Path.DirectorySeparatorChar)));
+                targets.Add(Path.Combine(workspace, relative.Replace('/', Path.DirectorySeparatorChar)));
             return targets;
         }
 
@@ -732,7 +736,7 @@ namespace CursorSetupWpf.Services
                             }
                             catch (Exception ex)
                             {
-                                LogAppended?.Invoke($"[ERROR] {normalized}: {ex.Message}");
+                                throw new IOException($"Could not install {normalized}: {ex.Message}", ex);
                             }
                         }
                     }

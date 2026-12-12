@@ -54,19 +54,27 @@ namespace CursorSetupWpf.Services
         {
             return await Task.Run(() =>
             {
-                Directory.CreateDirectory(directory);
-                string name = $"cursor-setup-{DateTime.Now:yyyyMMdd-HHmmss}.zip";
-                string dest = Path.Combine(directory, name);
-                if (File.Exists(dest)) File.Delete(dest);
+                string source = Installer.GetAgentRoot(TargetAgent.Cursor, installPath);
+                if (!Directory.Exists(source))
+                    throw new DirectoryNotFoundException(source);
 
-                if (Directory.Exists(installPath))
+                string backupLocation = Path.GetRelativePath(source, directory);
+                if (!Path.IsPathRooted(backupLocation) && backupLocation != ".."
+                    && !backupLocation.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+                    throw new IOException("Choose a backup directory outside the Cursor configuration directory.");
+
+                Directory.CreateDirectory(directory);
+                string name = $"cursor-setup-{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.zip";
+                string dest = Path.Combine(directory, name);
+                string partial = dest + ".tmp";
+                try
                 {
-                    ZipFile.CreateFromDirectory(installPath, dest, CompressionLevel.Optimal, false);
+                    ZipFile.CreateFromDirectory(source, partial, CompressionLevel.Optimal, true);
+                    File.Move(partial, dest);
                 }
-                else
+                finally
                 {
-                    // Create an empty marker so the user can see the backup ran.
-                    using var fs = File.Create(dest);
+                    File.Delete(partial);
                 }
 
                 LogAppended?.Invoke($"[BACKUP] created {dest}");
@@ -93,11 +101,43 @@ namespace CursorSetupWpf.Services
                         LogAppended?.Invoke($"[BACKUP] restore failed: backup not found");
                         return false;
                     }
-                    if (Directory.Exists(installPath))
-                        Directory.Delete(installPath, true);
-                    Directory.CreateDirectory(installPath);
-                    ZipFile.ExtractToDirectory(snapshot.Path, installPath, true);
-                    LogAppended?.Invoke($"[BACKUP] restored {snapshot.Path} → {installPath}");
+                    string target = Installer.GetAgentRoot(TargetAgent.Cursor, installPath);
+                    var staging = Directory.CreateTempSubdirectory("vibe-restore-");
+                    try
+                    {
+                        ZipFile.ExtractToDirectory(snapshot.Path, staging.FullName);
+                        string source = Path.Combine(staging.FullName, ".cursor");
+                        if (!Directory.Exists(source))
+                        {
+                            // Older snapshots made with an explicit .cursor target have no enclosing directory.
+                            if (!string.Equals(target, Path.TrimEndingDirectorySeparator(Path.GetFullPath(installPath)),
+                                StringComparison.OrdinalIgnoreCase))
+                                throw new InvalidDataException("The archive has no .cursor folder. For an older Cursor-only backup, select the .cursor folder directly.");
+                            source = staging.FullName;
+                        }
+
+                        RejectReparsePoint(target);
+                        var entries = Directory.EnumerateFileSystemEntries(source, "*", SearchOption.AllDirectories)
+                            .Select(path => (Source: path, Target: Path.Combine(target, Path.GetRelativePath(source, path)),
+                                IsDirectory: Directory.Exists(path))).ToArray();
+                        foreach (var entry in entries)
+                        {
+                            RejectReparsePoint(entry.Target);
+                            if (entry.IsDirectory ? File.Exists(entry.Target) : Directory.Exists(entry.Target))
+                                throw new IOException($"Restore conflicts with an existing path: {entry.Target}");
+                        }
+
+                        Directory.CreateDirectory(target);
+                        foreach (var entry in entries.Where(entry => entry.IsDirectory))
+                            Directory.CreateDirectory(entry.Target);
+                        foreach (var entry in entries.Where(entry => !entry.IsDirectory))
+                            File.Copy(entry.Source, entry.Target, overwrite: true);
+                    }
+                    finally
+                    {
+                        staging.Delete(recursive: true);
+                    }
+                    LogAppended?.Invoke($"[BACKUP] restored {snapshot.Path} → {target}");
                     return true;
                 }
                 catch (Exception ex)
@@ -106,6 +146,17 @@ namespace CursorSetupWpf.Services
                     return false;
                 }
             });
+        }
+
+        static void RejectReparsePoint(string path)
+        {
+            try
+            {
+                if ((File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
+                    throw new IOException($"Restore would write through a filesystem link: {path}");
+            }
+            catch (FileNotFoundException) { }
+            catch (DirectoryNotFoundException) { }
         }
 
         public bool DeleteBackup(BackupSnapshot snapshot)

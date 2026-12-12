@@ -385,17 +385,26 @@ mcp.opening_config=Opening config file...
 # Updates tab
 updates.title=Updates
 updates.subtitle=Check for new versions of the VibeCode Enterprise Framework.
-updates.current_version=Installed version
+updates.current_version=Running version
 updates.latest_version=Latest version
 updates.check=Check for updates
 updates.download=Download update
 updates.last_checked=Last checked: {0}
 updates.last_checked_never=Never checked
-updates.up_to_date=You are running the latest version.
+updates.up_to_date=There is no newer stable release.
 updates.update_available=Update available
 updates.changelog=Changelog
 updates.check_failed=Update check failed: {0}
-updates.download_started=Download started
+updates.checking=Checking GitHub Releases…
+updates.no_release=No stable release is published on GitHub yet.
+updates.check_error=Unable to check GitHub Releases.
+updates.missing_assets=A newer release is available, but its Windows installer or payload ZIP is missing.
+updates.download_folder=Choose a folder for the update
+updates.downloading=Downloading the installer and payload from GitHub…
+updates.download_complete=Download complete.
+updates.download_saved=Installer and payload saved to {0}
+updates.download_error=Download failed. You can retry.
+updates.download_failed=Download failed: {0}
 
 # Backup & Restore tab
 backup.title=Backup & Restore
@@ -413,7 +422,8 @@ backup.restored=Backup restored successfully
 backup.delete_confirm_title=Delete backup?
 backup.delete_confirm_msg=Permanently delete this backup file?
 backup.restore_confirm_title=Restore backup?
-backup.restore_confirm_msg=This will replace your current framework files. Continue?
+backup.restore_confirm_msg=Overwrite files in {0} with matching files from this backup? Other files will be kept.
+backup.restore_failed=Could not restore the backup. See the log for details.
 
 # Settings tab
 settings.title=Settings

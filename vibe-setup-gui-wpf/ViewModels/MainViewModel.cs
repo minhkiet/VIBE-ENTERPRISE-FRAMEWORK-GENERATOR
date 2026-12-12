@@ -23,6 +23,7 @@ namespace CursorSetupWpf.ViewModels
         readonly FrameworkRunner _framework = new();
         readonly ProjectRunner _projectRunner = new();
         readonly GitHubSkillService _githubSkills = new();
+        readonly GitHubReleaseService _releases = new();
         readonly Task _categoriesLoadTask;
         readonly ToastService _toast = ToastService.Instance;
 
@@ -548,11 +549,15 @@ namespace CursorSetupWpf.ViewModels
             LocalizationService.T("mcp.config_path", Installer.GetMcpConfigPath(SelectedAgent?.Agent ?? TargetAgent.Cursor));
 
         // ============ Updates-specific computed properties ============
-        public string CurrentVersion { get; } = "v4.11.0";
-        string _latestVersion = "v4.11.0";
-        public string LatestVersion { get => _latestVersion; set => Set(ref _latestVersion, value); }
+        static readonly Version RunningVersion = typeof(MainViewModel).Assembly.GetName().Version!;
+        public string CurrentVersion => "v" + RunningVersion.ToString(RunningVersion.Revision > 0 ? 4 : 3);
+        string _latestVersion = "—";
+        public string LatestVersion { get => _latestVersion; private set => Set(ref _latestVersion, value); }
         bool _hasUpdate;
-        public bool HasUpdate { get => _hasUpdate; set => Set(ref _hasUpdate, value); }
+        public bool HasUpdate { get => _hasUpdate; private set => Set(ref _hasUpdate, value); }
+        GitHubRelease? _downloadableRelease;
+        bool _updateBusy;
+        string _updateStatusKey = "updates.last_checked_never";
         DateTime? _lastChecked;
         public DateTime? LastChecked
         {
@@ -563,9 +568,15 @@ namespace CursorSetupWpf.ViewModels
             LastChecked.HasValue
                 ? LocalizationService.T("updates.last_checked", LastChecked.Value.ToString("yyyy-MM-dd HH:mm"))
                 : LocalizationService.T("updates.last_checked_never");
-        public string UpdateStatusText => HasUpdate
-            ? LocalizationService.T("updates.update_available")
-            : LocalizationService.T("updates.up_to_date");
+        public string UpdateStatusText => LocalizationService.T(_updateStatusKey);
+
+        void SetUpdateStatus(string key) => Set(ref _updateStatusKey, key, nameof(UpdateStatusText));
+
+        void SetUpdateBusy(bool busy)
+        {
+            _updateBusy = busy;
+            CommandManager.InvalidateRequerySuggested();
+        }
 
         // ============ Backup-specific properties ============
         string _backupLocation = "";
@@ -1037,8 +1048,8 @@ namespace CursorSetupWpf.ViewModels
             OpenMcpConfigCommand = new RelayCommand(OpenMcpConfig);
 
             // Updates commands
-            CheckForUpdatesCommand = new AsyncRelayCommand(CheckForUpdatesAsync);
-            DownloadUpdateCommand = new RelayCommand(DownloadUpdate);
+            CheckForUpdatesCommand = new AsyncRelayCommand(CheckForUpdatesAsync, () => !_updateBusy);
+            DownloadUpdateCommand = new AsyncRelayCommand(DownloadUpdateAsync, () => !_updateBusy && _downloadableRelease != null);
 
             // Backup commands
             CreateBackupCommand = new AsyncRelayCommand(CreateBackupAsync);
@@ -1127,13 +1138,15 @@ namespace CursorSetupWpf.ViewModels
             _ = ProbeGithubRuntimeAsync();
 
             // Wire Installer events → log panel & progress
-            _installer.LogAppended += msg => Application.Current?.Dispatcher.Invoke(() =>
+            void AppendOperationLog(string msg) => Application.Current?.Dispatcher.Invoke(() =>
             {
                 if (string.IsNullOrEmpty(msg)) return;
                 LogLines.Add(msg);
                 TrimLogLines();
                 OnPropertyChanged(nameof(LatestLogLine));
             });
+            _installer.LogAppended += AppendOperationLog;
+            _backup.LogAppended += AppendOperationLog;
             _installer.ProgressChanged += (val, status) => Application.Current?.Dispatcher.Invoke(() =>
             {
                 ProgressValue = val;
@@ -1259,32 +1272,33 @@ namespace CursorSetupWpf.ViewModels
                 }
             }
 
-            // Optional pre-install backup
-            if (AutoBackup && Directory.Exists(InstallPath))
-            {
-                try
-                {
-                    LogLines.Add("[BACKUP] pre-install snapshot…");
-                    await _backup.CreateBackupAsync(InstallPath, _backup.GetBackupDirectory(BackupLocation));
-                    if (_settings.Current.NotifyOnComplete)
-                        _toast.Info(LocalizationService.T("backup.title"),
-                            LocalizationService.T("backup.created", DateTime.Now.ToString("HH:mm")));
-                }
-                catch (Exception ex)
-                {
-                    LogLines.Add("[BACKUP] skipped: " + ex.Message);
-                }
-            }
-
             try
             {
                 var selections = BuildSelections();
                 var config = BuildConfig();
+                string target = Installer.GetAgentRoot(TargetAgent.Cursor, config.InstallPath);
+
+                if (AutoBackup && Directory.Exists(target))
+                {
+                    try
+                    {
+                        LogLines.Add("[BACKUP] pre-install snapshot…");
+                        var snapshot = await _backup.CreateBackupAsync(config.InstallPath, _backup.GetBackupDirectory(BackupLocation));
+                        RefreshBackups();
+                        if (_settings.Current.NotifyOnComplete)
+                            _toast.Info(LocalizationService.T("backup.title"),
+                                LocalizationService.T("backup.created", snapshot.Created.ToString("HH:mm")));
+                    }
+                    catch (Exception ex)
+                    {
+                        LogLines.Add("[BACKUP] skipped: " + ex.Message);
+                    }
+                }
 
                 LogLines.Add("===========================================");
                 LogLines.Add(LocalizationService.T("log.install_header"));
                 LogLines.Add("===========================================");
-                LogLines.Add(LocalizationService.T("log.install_to", InstallPath));
+                LogLines.Add(LocalizationService.T("log.install_to", target));
 
                 SetActiveStep(2);
                 await _installer.RunInstallationAsync(config, selections);
@@ -1298,12 +1312,12 @@ namespace CursorSetupWpf.ViewModels
                 if (_settings.Current.NotifyOnComplete)
                     _toast.Success(
                         LocalizationService.T("msgbox.complete_title"),
-                        LocalizationService.T("msgbox.complete_msg", InstallPath));
+                        LocalizationService.T("msgbox.complete_msg", target));
 
                 if (!SuppressDialogs)
                 {
                     MessageBox.Show(
-                        LocalizationService.T("msgbox.complete_msg", InstallPath),
+                        LocalizationService.T("msgbox.complete_msg", target),
                         LocalizationService.T("msgbox.complete_title"),
                         MessageBoxButton.OK, MessageBoxImage.Information);
                 }
@@ -1317,9 +1331,10 @@ namespace CursorSetupWpf.ViewModels
                     _toast.Error(
                         LocalizationService.T("msgbox.error_title"),
                         ex.Message);
-                MessageBox.Show(ex.Message,
-                    LocalizationService.T("msgbox.error_title"),
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                if (!SuppressDialogs)
+                    MessageBox.Show(ex.Message,
+                        LocalizationService.T("msgbox.error_title"),
+                        MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
             {
@@ -1631,14 +1646,50 @@ namespace CursorSetupWpf.ViewModels
         // ============ Updates ============
         async Task CheckForUpdatesAsync()
         {
-            SetStatusKey("scanning");
-            // Simulated update check — wire up to a real feed when available.
-            await Task.Delay(700);
-            LatestVersion = CurrentVersion;
+            if (_updateBusy) return;
+            SetUpdateBusy(true);
+            SetUpdateStatus("updates.checking");
+            _downloadableRelease = null;
             HasUpdate = false;
-            LastChecked = DateTime.Now;
-            _toast.Success(LocalizationService.T("updates.title"),
-                LocalizationService.T("updates.up_to_date"));
+            LatestVersion = "—";
+
+            try
+            {
+                var release = await _releases.GetLatestAsync();
+                LastChecked = DateTime.Now;
+                if (release == null)
+                {
+                    SetUpdateStatus("updates.no_release");
+                    return;
+                }
+
+                LatestVersion = release.Tag;
+                if (!release.IsNewerThan(RunningVersion))
+                {
+                    SetUpdateStatus("updates.up_to_date");
+                    return;
+                }
+
+                if (!release.CanDownload)
+                {
+                    SetUpdateStatus("updates.missing_assets");
+                    return;
+                }
+
+                _downloadableRelease = release;
+                HasUpdate = true;
+                SetUpdateStatus("updates.update_available");
+            }
+            catch (Exception ex)
+            {
+                SetUpdateStatus("updates.check_error");
+                _toast.Error(LocalizationService.T("updates.title"),
+                    LocalizationService.T("updates.check_failed", ex.Message));
+            }
+            finally
+            {
+                SetUpdateBusy(false);
+            }
         }
 
         // ============ Framework Tools ============
@@ -1689,11 +1740,34 @@ namespace CursorSetupWpf.ViewModels
             }
         }
 
-        void DownloadUpdate(object? _)
+        async Task DownloadUpdateAsync()
         {
-            if (!HasUpdate) return;
-            _toast.Info(LocalizationService.T("updates.title"),
-                LocalizationService.T("updates.download_started"));
+            if (_updateBusy || _downloadableRelease is not { } release) return;
+            SetUpdateBusy(true);
+            try
+            {
+                var dialog = new Microsoft.Win32.OpenFolderDialog
+                {
+                    Title = LocalizationService.T("updates.download_folder"),
+                };
+                if (dialog.ShowDialog() != true) return;
+
+                SetUpdateStatus("updates.downloading");
+                string folder = await _releases.DownloadAsync(release, dialog.FolderName);
+                SetUpdateStatus("updates.download_complete");
+                _toast.Success(LocalizationService.T("updates.title"),
+                    LocalizationService.T("updates.download_saved", folder));
+            }
+            catch (Exception ex)
+            {
+                SetUpdateStatus("updates.download_error");
+                _toast.Error(LocalizationService.T("updates.title"),
+                    LocalizationService.T("updates.download_failed", ex.Message));
+            }
+            finally
+            {
+                SetUpdateBusy(false);
+            }
         }
 
         void SeedChangelog()
@@ -1808,18 +1882,24 @@ namespace CursorSetupWpf.ViewModels
         async Task RestoreBackupAsync(BackupSnapshot? snapshot)
         {
             if (snapshot == null) return;
-            var confirm = MessageBox.Show(
-                LocalizationService.T("backup.restore_confirm_msg"),
-                LocalizationService.T("backup.restore_confirm_title"),
-                MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (confirm != MessageBoxResult.Yes) return;
 
             try
             {
-                bool ok = await _backup.RestoreBackupAsync(snapshot, InstallPath);
+                string installPath = InstallPath;
+                string target = Installer.GetAgentRoot(TargetAgent.Cursor, installPath);
+                var confirm = MessageBox.Show(
+                    LocalizationService.T("backup.restore_confirm_msg", target),
+                    LocalizationService.T("backup.restore_confirm_title"),
+                    MessageBoxButton.YesNo, MessageBoxImage.Question);
+                if (confirm != MessageBoxResult.Yes) return;
+
+                bool ok = await _backup.RestoreBackupAsync(snapshot, installPath);
                 if (ok)
                     _toast.Success(LocalizationService.T("backup.title"),
                         LocalizationService.T("backup.restored"));
+                else
+                    _toast.Error(LocalizationService.T("backup.title"),
+                        LocalizationService.T("backup.restore_failed"));
             }
             catch (Exception ex)
             {

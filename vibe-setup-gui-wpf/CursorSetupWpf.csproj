@@ -7,9 +7,7 @@
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <NoWarn>$(NoWarn);CS8632</NoWarn>
     <AssemblyName>VibeCodeEnterpriseFramework</AssemblyName>
-    <Version>4.11.0</Version>
-    <FileVersion>4.11.0</FileVersion>
-    <AssemblyVersion>4.11.0</AssemblyVersion>
+    <Version>4.12.0</Version>
     <Company>VibeCode</Company>
     <Product>VibeCode Enterprise Framework</Product>
     <Description>Setup tool for VibeCode Enterprise Framework with MCP tools integration</Description>

@@ -131,7 +131,7 @@ namespace CursorSetupWpf.ViewModels
 
         // Strings (bound directly, updated when culture changes)
         public string Str(string key) => LocalizationService.T(key);
-        public string VersionChip => "v4.11.0";
+        public string VersionChip => CurrentVersion;
 
         // Backing fields for localized strings (required for OnPropertyChanged to work in WPF)
         // Initialize all at once to reduce code duplication
@@ -625,7 +625,7 @@ namespace CursorSetupWpf.ViewModels
         {
             WindowTitle = LocalizationService.T("app.title");
             AppBrand = LocalizationService.T("app.title_short");
-            AppBrandSubtitle = LocalizationService.T("app.subtitle");
+            AppBrandSubtitle = LocalizationService.T("app.subtitle", CurrentVersion);
             SafetyTitle = LocalizationService.T("safety.title");
             SafetyBody = LocalizationService.T("safety.body");
             SafetyBadge = LocalizationService.T("safety.badge");

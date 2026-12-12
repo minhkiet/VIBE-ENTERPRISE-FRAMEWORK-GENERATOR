@@ -24,8 +24,15 @@ $OutputZip = Join-Path $BuildDir "vibe-setup.zip"
 $LegacyOutputZip = Join-Path $BuildDir "cursor-setup.zip"
 $TempZip = Join-Path $env:TEMP "cursor-setup-build-$([System.Guid]::NewGuid().ToString('N')).zip"
 
+$csprojPath = Join-Path $ScriptDir "CursorSetupWpf.csproj"
+$csproj = [xml](Get-Content -LiteralPath $csprojPath -Raw)
+$version = $csproj.SelectSingleNode("/Project/PropertyGroup/Version").InnerText
+if ([string]::IsNullOrWhiteSpace($version)) {
+    throw "Missing project version in $csprojPath"
+}
+
 Write-Host ""
-Write-Host "VibeCode Enterprise Framework Packager v4.11.0" -ForegroundColor Cyan
+Write-Host "VibeCode Enterprise Framework Packager v$version" -ForegroundColor Cyan
 Write-Host "===========================================" -ForegroundColor Cyan
 Write-Host "Config : $Config" -ForegroundColor Gray
 Write-Host "Source : $SourceDir"
@@ -258,16 +265,6 @@ if ($missingDirs.Count -gt 0) {
 Write-Host ""
 Write-Host "[5/6] Writing build metadata..." -ForegroundColor Yellow
 $metaPath = Join-Path $BuildDir "cursor-setup-build.json"
-
-# Try to read version from .csproj dynamically, fall back to hardcoded
-$csprojPath = Join-Path $ScriptDir "CursorSetupWpf.csproj"
-$version = "4.11.0"
-if (Test-Path $csprojPath) {
-    $csprojContent = Get-Content $csprojPath -Raw
-    if ($csprojContent -match '<Version>(.*?)</Version>') {
-        $version = $matches[1]
-    }
-}
 
 $meta = [ordered]@{
     version     = $version

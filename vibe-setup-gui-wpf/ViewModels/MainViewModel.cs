@@ -24,6 +24,7 @@ namespace CursorSetupWpf.ViewModels
         readonly ProjectRunner _projectRunner = new();
         readonly GitHubSkillService _githubSkills = new();
         readonly GitHubReleaseService _releases = new();
+        readonly ManagedUpdateService _managedUpdates = new();
         readonly Task _categoriesLoadTask;
         readonly ToastService _toast = ToastService.Instance;
 
@@ -1048,7 +1049,7 @@ namespace CursorSetupWpf.ViewModels
             OpenMcpConfigCommand = new RelayCommand(OpenMcpConfig);
 
             // Updates commands
-            CheckForUpdatesCommand = new AsyncRelayCommand(CheckForUpdatesAsync, () => !_updateBusy);
+            CheckForUpdatesCommand = new AsyncRelayCommand(() => CheckForUpdatesAsync(), () => !_updateBusy);
             DownloadUpdateCommand = new AsyncRelayCommand(DownloadUpdateAsync, () => !_updateBusy && _downloadableRelease != null);
 
             // Backup commands
@@ -1644,7 +1645,10 @@ namespace CursorSetupWpf.ViewModels
         }
 
         // ============ Updates ============
-        async Task CheckForUpdatesAsync()
+        internal Task CheckForManagedUpdatesOnStartupAsync() =>
+            _managedUpdates.IsManagedInstall ? CheckForUpdatesAsync(automatic: true) : Task.CompletedTask;
+
+        async Task CheckForUpdatesAsync(bool automatic = false)
         {
             if (_updateBusy) return;
             SetUpdateBusy(true);
@@ -1655,6 +1659,28 @@ namespace CursorSetupWpf.ViewModels
 
             try
             {
+                if (_managedUpdates.IsManagedInstall)
+                {
+                    string? staged = await _managedUpdates.StageUpdateAsync(version =>
+                    {
+                        LatestVersion = "v" + version;
+                        SetUpdateStatus("updates.managed_downloading");
+                    });
+                    LastChecked = DateTime.Now;
+                    if (staged != null)
+                    {
+                        LatestVersion = "v" + staged;
+                        SetUpdateStatus("updates.managed_ready");
+                        App.Log($"UPDATE staged v{staged} for next startup");
+                        _toast.Info(LocalizationService.T("updates.title"), LocalizationService.T("updates.managed_ready"));
+                    }
+                    else
+                    {
+                        SetUpdateStatus("updates.up_to_date");
+                    }
+                    return;
+                }
+
                 var release = await _releases.GetLatestAsync();
                 LastChecked = DateTime.Now;
                 if (release == null)
@@ -1683,8 +1709,10 @@ namespace CursorSetupWpf.ViewModels
             catch (Exception ex)
             {
                 SetUpdateStatus("updates.check_error");
-                _toast.Error(LocalizationService.T("updates.title"),
-                    LocalizationService.T("updates.check_failed", ex.Message));
+                App.Log($"UPDATE check or download failed: {ex.Message}");
+                if (!automatic)
+                    _toast.Error(LocalizationService.T("updates.title"),
+                        LocalizationService.T("updates.check_failed", ex.Message));
             }
             finally
             {

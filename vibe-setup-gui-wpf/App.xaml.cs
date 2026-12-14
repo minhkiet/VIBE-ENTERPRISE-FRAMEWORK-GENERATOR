@@ -7,11 +7,22 @@ using System.Windows;
 using System.Windows.Threading;
 using CursorSetupWpf.Services;
 using CursorSetupWpf.ViewModels;
+using Velopack;
 
 namespace CursorSetupWpf
 {
     public partial class App : Application
     {
+        [STAThread]
+        private static void Main(string[] args)
+        {
+            VelopackApp.Build().Run();
+
+            var app = new App();
+            app.InitializeComponent();
+            app.Run();
+        }
+
         static readonly string LogPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "CursorSetup", "cursor-setup-debug.log");
@@ -62,6 +73,10 @@ namespace CursorSetupWpf
                     {
                         Log("AUTO install requested");
                         _ = vm.RunAutomatedInstallAsync();
+                    }
+                    else
+                    {
+                        _ = vm.CheckForManagedUpdatesOnStartupAsync();
                     }
                 }
                 else

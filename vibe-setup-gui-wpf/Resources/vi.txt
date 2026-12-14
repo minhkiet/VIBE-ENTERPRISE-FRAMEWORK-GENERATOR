@@ -295,6 +295,8 @@ updates.download_complete=Đã tải xong.
 updates.download_saved=Đã lưu trình cài và tệp ZIP vào {0}
 updates.download_error=Tải thất bại. Bạn có thể thử lại.
 updates.download_failed=Tải thất bại: {0}
+updates.managed_downloading=Đang tải phiên bản ứng dụng mới…
+updates.managed_ready=Đã tải bản cập nhật. Bản mới sẽ được cài ở lần mở ứng dụng tiếp theo.
 
 # Backup & Restore tab
 backup.title=Sao lưu & Khôi phục

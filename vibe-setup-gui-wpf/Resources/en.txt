@@ -405,6 +405,8 @@ updates.download_complete=Download complete.
 updates.download_saved=Installer and payload saved to {0}
 updates.download_error=Download failed. You can retry.
 updates.download_failed=Download failed: {0}
+updates.managed_downloading=Downloading the next application version…
+updates.managed_ready=Update downloaded. It will be applied the next time you open the app.
 
 # Backup & Restore tab
 backup.title=Backup & Restore

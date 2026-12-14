@@ -88,12 +88,28 @@ Bạn có thể lựa chọn 1 trong các phương thức cài đặt thuận ti
 
 ### Cách 1: Windows GUI Installer (Khuyến nghị cho người mới)
 
+Nếu release có `VibeCodeEnterpriseFramework-win-Setup.exe`, chạy tệp này để cài ứng dụng Windows x64 cho tài khoản hiện tại. Ứng dụng đã cài sẽ tự kiểm tra GitHub Releases khi mở, tải gói mới ở nền và áp dụng ở lần mở tiếp theo. Sau khi mở ứng dụng, chọn workspace và bấm **Install** để cài framework vào workspace đó.
+
+Để dùng bản portable hoặc một release cũ:
+
 1. Tải 2 file từ [Latest Release](https://github.com/minhkiet/VIBE-ENTERPRISE-FRAMEWORK-GENERATOR/releases):
    - `VibeCodeEnterpriseFramework.exe` (Self-contained, không yêu cầu cài .NET runtime)
    - `vibe-setup.zip` (Bộ payload framework ~32 MB)
 2. Đặt cả 2 file vào cùng một thư mục.
 3. Chạy `VibeCodeEnterpriseFramework.exe`, chọn đường dẫn đích (mặc định `%USERPROFILE%\.cursor`).
 4. Bấm **Install** và đợi 15 giây. Khởi động lại Vibe tool bạn dùng (Cursor, Windsurf, Claude Code, Codex...).
+
+#### Đóng gói bản phát hành Windows
+
+Chạy trên Windows từ checkout sạch. Dùng cùng phiên bản Velopack với `CursorSetupWpf.csproj`.
+
+```powershell
+dotnet tool install --global vpk --version 1.2.161
+dotnet publish .\vibe-setup-gui-wpf\CursorSetupWpf.csproj -c Release -o .\output\wpf-publish
+.\vibe-setup-gui-wpf\pack-windows.ps1 -PublishDirectory .\output\wpf-publish -OutputDirectory .\output\wpf-release
+```
+
+Đính kèm `VibeCodeEnterpriseFramework-win-Setup.exe`, `VibeCodeEnterpriseFramework-<version>-full.nupkg` và `releases.win.json` vào cùng một GitHub Release ổn định với tag `v<version>`. Giữ hai tệp `VibeCodeEnterpriseFramework.exe` và `vibe-setup.zip` từ thư mục publish nếu muốn bản portable tiếp tục nhận bản tải thủ công.
 
 ### Cách 2: PowerShell One-Liner (Windows Tự Động 100%)
 

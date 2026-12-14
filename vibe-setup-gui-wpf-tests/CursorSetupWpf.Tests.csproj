@@ -11,6 +11,7 @@
     <Compile Include="../vibe-setup-gui-wpf/Services/FrameworkRunner.cs" Link="FrameworkRunner.cs" />
     <Compile Include="../vibe-setup-gui-wpf/Services/GitHubSkillService.cs" Link="GitHubSkillService.cs" />
     <Compile Include="../vibe-setup-gui-wpf/Services/GitHubReleaseService.cs" Link="GitHubReleaseService.cs" />
+    <Compile Include="../vibe-setup-gui-wpf/Services/ManagedUpdateService.cs" Link="ManagedUpdateService.cs" />
     <Compile Include="../vibe-setup-gui-wpf/Services/LocalizationService.cs" Link="LocalizationService.cs" />
     <EmbeddedResource Include="../vibe-setup-gui-wpf/Resources/en.txt" LogicalName="CursorSetupWpf.Resources.en.txt" />
     <EmbeddedResource Include="../vibe-setup-gui-wpf/Resources/vi.txt" LogicalName="CursorSetupWpf.Resources.vi.txt" />
@@ -23,5 +24,6 @@
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0" />
     <PackageReference Include="MSTest.TestAdapter" Version="3.2.2" />
     <PackageReference Include="MSTest.TestFramework" Version="3.2.2" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
   </ItemGroup>
 </Project>

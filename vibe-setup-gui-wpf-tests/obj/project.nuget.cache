@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "DLasIVlM+/o=",
+  "dgSpecHash": "tbcDuBdsEeQ=",
   "success": true,
   "projectFilePath": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\vibe-setup-gui-wpf-tests\\CursorSetupWpf.Tests.csproj",
   "expectedPackageFiles": [
@@ -18,7 +18,8 @@
     "C:\\Users\\ADM\\.nuget\\packages\\mstest.testframework\\3.2.2\\mstest.testframework.3.2.2.nupkg.sha512",
     "C:\\Users\\ADM\\.nuget\\packages\\newtonsoft.json\\13.0.1\\newtonsoft.json.13.0.1.nupkg.sha512",
     "C:\\Users\\ADM\\.nuget\\packages\\system.diagnostics.diagnosticsource\\5.0.0\\system.diagnostics.diagnosticsource.5.0.0.nupkg.sha512",
-    "C:\\Users\\ADM\\.nuget\\packages\\system.reflection.metadata\\1.6.0\\system.reflection.metadata.1.6.0.nupkg.sha512"
+    "C:\\Users\\ADM\\.nuget\\packages\\system.reflection.metadata\\1.6.0\\system.reflection.metadata.1.6.0.nupkg.sha512",
+    "C:\\Users\\ADM\\.nuget\\packages\\velopack\\1.2.161\\velopack.1.2.161.nupkg.sha512"
   ],
   "logs": []
 }

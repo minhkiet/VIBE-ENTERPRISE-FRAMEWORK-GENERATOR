@@ -145,6 +145,9 @@ namespace CursorSetupWpf.ViewModels
         string _hooksPageTitle = "", _hooksPageDesc = "", _hooksPrescanTitle = "", _hooksPrescanDesc = "";
         string _hooksPrescanScriptLabel = "", _hooksPostinstallTitle = "", _hooksPostinstallDesc = "";
         string _hooksPostinstallScriptLabel = "", _hooksAboutTitle = "", _hooksAboutDesc = "";
+        string _hooksProjectTitle = "", _hooksProjectDesc = "", _hooksAutoInstallLabel = "";
+        string _hooksCliStatusLabel = "", _hooksInstallCliLabel = "", _hooksTargetProjectLabel = "";
+        string _hooksConfigureProjectLabel = "", _hooksConfigureMultiLabel = "", _hooksOpenConfigLabel = "";
         string _componentsTitle = "", _componentsSubtitle = "", _advancedTitle = "", _advancedSubtitle = "";
         string _btnSelectAll = "", _btnDeselectAll = "";
         string _installLocationLabel = "", _installLocationHint = "", _installBrowseLabel = "", _installNewFolderLabel = "";
@@ -221,6 +224,15 @@ namespace CursorSetupWpf.ViewModels
         public string HooksPostinstallScriptLabel { get => _hooksPostinstallScriptLabel; set => Set(ref _hooksPostinstallScriptLabel, value); }
         public string HooksAboutTitle { get => _hooksAboutTitle; set => Set(ref _hooksAboutTitle, value); }
         public string HooksAboutDesc { get => _hooksAboutDesc; set => Set(ref _hooksAboutDesc, value); }
+        public string HooksProjectTitle { get => _hooksProjectTitle; set => Set(ref _hooksProjectTitle, value); }
+        public string HooksProjectDesc { get => _hooksProjectDesc; set => Set(ref _hooksProjectDesc, value); }
+        public string HooksAutoInstallLabel { get => _hooksAutoInstallLabel; set => Set(ref _hooksAutoInstallLabel, value); }
+        public string HooksCliStatusLabel { get => _hooksCliStatusLabel; set => Set(ref _hooksCliStatusLabel, value); }
+        public string HooksInstallCliLabel { get => _hooksInstallCliLabel; set => Set(ref _hooksInstallCliLabel, value); }
+        public string HooksTargetProjectLabel { get => _hooksTargetProjectLabel; set => Set(ref _hooksTargetProjectLabel, value); }
+        public string HooksConfigureProjectLabel { get => _hooksConfigureProjectLabel; set => Set(ref _hooksConfigureProjectLabel, value); }
+        public string HooksConfigureMultiLabel { get => _hooksConfigureMultiLabel; set => Set(ref _hooksConfigureMultiLabel, value); }
+        public string HooksOpenConfigLabel { get => _hooksOpenConfigLabel; set => Set(ref _hooksOpenConfigLabel, value); }
         public string ComponentsTitle { get => _componentsTitle; set => Set(ref _componentsTitle, value); }
         public string ComponentsSubtitle { get => _componentsSubtitle; set => Set(ref _componentsSubtitle, value); }
         public string AdvancedTitle { get => _advancedTitle; set => Set(ref _advancedTitle, value); }
@@ -372,7 +384,19 @@ namespace CursorSetupWpf.ViewModels
         public string ProjectRunnerOutput { get => _projectRunnerOutput; set => Set(ref _projectRunnerOutput, value); }
 
         string _selectedProjectPath = "";
-        public string SelectedProjectPath { get => _selectedProjectPath; set => Set(ref _selectedProjectPath, value); }
+        public string SelectedProjectPath
+        {
+            get => _selectedProjectPath;
+            set
+            {
+                if (Set(ref _selectedProjectPath, value))
+                {
+                    if (string.IsNullOrWhiteSpace(_hookProjectPath) && !string.IsNullOrWhiteSpace(value))
+                        HookProjectPath = value;
+                    RefreshProjectHooksStatus();
+                }
+            }
+        }
 
         string _projectRunnerAskRequest = "";
         public string ProjectRunnerAskRequest { get => _projectRunnerAskRequest; set => Set(ref _projectRunnerAskRequest, value); }
@@ -475,6 +499,32 @@ namespace CursorSetupWpf.ViewModels
 
         bool _enablePostInstallHook = true;
         public bool EnablePostInstallHook { get => _enablePostInstallHook; set => Set(ref _enablePostInstallHook, value); }
+
+        bool _autoConfigureProjectHooks = true;
+        public bool AutoConfigureProjectHooks { get => _autoConfigureProjectHooks; set => Set(ref _autoConfigureProjectHooks, value); }
+
+        string _hookProjectPath = "";
+        public string HookProjectPath
+        {
+            get => _hookProjectPath;
+            set
+            {
+                if (Set(ref _hookProjectPath, value))
+                    RefreshProjectHooksStatus();
+            }
+        }
+
+        string _vibeCliStatusText = "";
+        public string VibeCliStatusText { get => _vibeCliStatusText; set => Set(ref _vibeCliStatusText, value); }
+
+        string _hookProjectStatusText = "";
+        public string HookProjectStatusText { get => _hookProjectStatusText; set => Set(ref _hookProjectStatusText, value); }
+
+        string _selectedProjectHooksStatusText = "";
+        public string SelectedProjectHooksStatusText { get => _selectedProjectHooksStatusText; set => Set(ref _selectedProjectHooksStatusText, value); }
+
+        bool _isHookBusy;
+        public bool IsHookBusy { get => _isHookBusy; set => Set(ref _isHookBusy, value); }
 
         string _preScanScript = "-m vibe_framework scan";
         public string PreScanScript { get => _preScanScript; set => Set(ref _preScanScript, value); }
@@ -658,6 +708,16 @@ namespace CursorSetupWpf.ViewModels
             HooksPostinstallScriptLabel = LocalizationService.T("hooks.postinstall_script_label");
             HooksAboutTitle = LocalizationService.T("hooks.about_title");
             HooksAboutDesc = LocalizationService.T("hooks.about_desc");
+            HooksProjectTitle = LocalizationService.T("hooks.project_title");
+            HooksProjectDesc = LocalizationService.T("hooks.project_desc");
+            HooksAutoInstallLabel = LocalizationService.T("hooks.auto_install_label");
+            HooksCliStatusLabel = LocalizationService.T("hooks.cli_status_label");
+            HooksInstallCliLabel = LocalizationService.T("hooks.install_cli_label");
+            HooksTargetProjectLabel = LocalizationService.T("hooks.target_project_label");
+            HooksConfigureProjectLabel = LocalizationService.T("hooks.configure_project_label");
+            HooksConfigureMultiLabel = LocalizationService.T("hooks.configure_multi_label");
+            HooksOpenConfigLabel = LocalizationService.T("hooks.open_config_label");
+            RefreshProjectHooksStatus();
             
             // Components
             ComponentsTitle = LocalizationService.T("components.title");
@@ -983,6 +1043,14 @@ namespace CursorSetupWpf.ViewModels
         public ICommand ClearProjectOutputCommand { get; }
         public ICommand RefreshDetectedProjectsCommand { get; }
 
+        // Project Cursor Hooks & CLI commands
+        public ICommand InstallVibeCliCommand { get; }
+        public ICommand BrowseHookProjectCommand { get; }
+        public ICommand ConfigureProjectHooksCommand { get; }
+        public ICommand BatchConfigureProjectHooksCommand { get; }
+        public ICommand OpenProjectHooksConfigCommand { get; }
+        public ICommand ConfigureSelectedProjectHooksCommand { get; }
+
         public MainViewModel()
         {
             // Subscribe to culture changes for automatic UI refresh
@@ -1096,6 +1164,14 @@ namespace CursorSetupWpf.ViewModels
             Action refreshAction = () => { RefreshDetectedProjects(); };
             RefreshDetectedProjectsCommand = new RelayCommand(refreshAction);
 
+            // Project Cursor Hooks & CLI commands
+            InstallVibeCliCommand = new AsyncRelayCommand(_ => InstallVibeCliAsync(forceReinstall: false));
+            BrowseHookProjectCommand = new RelayCommand(BrowseHookProject);
+            ConfigureProjectHooksCommand = new AsyncRelayCommand(_ => ConfigureProjectHooksAsync(HookProjectPath));
+            BatchConfigureProjectHooksCommand = new AsyncRelayCommand(_ => BatchConfigureProjectHooksAsync());
+            OpenProjectHooksConfigCommand = new RelayCommand(_ => OpenProjectHooksConfig(HookProjectPath));
+            ConfigureSelectedProjectHooksCommand = new AsyncRelayCommand(_ => ConfigureProjectHooksAsync(SelectedProjectPath));
+
             // Cross-agent commands
             RefreshAgentStatusCommand = new RelayCommand(_ => RefreshAgentStatus());
             InstallForSelectedAgentCommand = new AsyncRelayCommand(_ => InstallForSelectedAgentAsync());
@@ -1193,6 +1269,7 @@ namespace CursorSetupWpf.ViewModels
             _ = RunGuidePreflightAsync();
             RefreshBackups();
             LoadThemes();
+            RefreshProjectHooksStatus();
         }
 
         void Browse(object? _)
@@ -1368,6 +1445,7 @@ namespace CursorSetupWpf.ViewModels
             PackageFramework = PackageFramework,
             EnablePreScanHook = EnablePreScanHook,
             EnablePostInstallHook = EnablePostInstallHook,
+            AutoConfigureProjectHooks = AutoConfigureProjectHooks,
             PreScanScript = PreScanScript,
             PostInstallScript = PostInstallScript,
         };
@@ -2082,6 +2160,190 @@ namespace CursorSetupWpf.ViewModels
             {
                 SelectedProjectPath = dialog.FolderName;
                 LogLines.Add("[PROJECT] Selected: " + SelectedProjectPath);
+            }
+        }
+
+        // ============ Project Cursor Hooks & CLI Auto-Setup ============
+        void RefreshProjectHooksStatus()
+        {
+            var cli = ProjectHooksService.CheckVibeCliStatus(InstallPath);
+            VibeCliStatusText = cli.IsInstalled
+                ? LocalizationService.T("hooks.cli_installed", cli.ExecutablePath ?? "vibe-framework")
+                : LocalizationService.T("hooks.cli_missing");
+
+            HookProjectStatusText = FormatHooksStatus(HookProjectPath);
+            SelectedProjectHooksStatusText = FormatHooksStatus(SelectedProjectPath);
+        }
+
+        static string FormatHooksStatus(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+                return LocalizationService.T("hooks.status_select_project");
+
+            var status = ProjectHooksService.CheckProjectHooksStatus(path);
+            if (status.IsConfigured)
+                return LocalizationService.T("hooks.status_configured");
+            if (status.Exists && (status.HasAfterAgentResponse || status.HasPreCompact))
+                return LocalizationService.T("hooks.status_partial");
+            return LocalizationService.T("hooks.status_missing");
+        }
+
+        void BrowseHookProject(object? _)
+        {
+            var dialog = new Microsoft.Win32.OpenFolderDialog
+            {
+                Title = LocalizationService.T("hooks.target_project_label"),
+                InitialDirectory = Directory.Exists(HookProjectPath)
+                    ? HookProjectPath
+                    : (Directory.Exists(SelectedProjectPath)
+                        ? SelectedProjectPath
+                        : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile))
+            };
+            if (dialog.ShowDialog() == true)
+            {
+                HookProjectPath = dialog.FolderName;
+                LogLines.Add("[HOOKS] Selected project: " + HookProjectPath);
+            }
+        }
+
+        async Task InstallVibeCliAsync(bool forceReinstall)
+        {
+            if (IsHookBusy) return;
+            IsHookBusy = true;
+            try
+            {
+                var (ok, msg) = await ProjectHooksService.EnsureVibeCliInstalledAsync(
+                    InstallPath,
+                    forceReinstall,
+                    line => Application.Current?.Dispatcher.Invoke(() =>
+                    {
+                        LogLines.Add(line);
+                        TrimLogLines();
+                    }));
+
+                RefreshProjectHooksStatus();
+                if (ok)
+                    _toast.Success(HooksPageTitle, msg);
+                else
+                    _toast.Warning(HooksPageTitle, msg);
+            }
+            finally
+            {
+                IsHookBusy = false;
+            }
+        }
+
+        async Task ConfigureProjectHooksAsync(string? targetPath)
+        {
+            if (IsHookBusy) return;
+            if (string.IsNullOrWhiteSpace(targetPath))
+            {
+                _toast.Warning(HooksPageTitle, LocalizationService.T("hooks.status_select_project"));
+                return;
+            }
+
+            IsHookBusy = true;
+            try
+            {
+                var (cliOk, cliMsg) = await ProjectHooksService.EnsureVibeCliInstalledAsync(
+                    InstallPath,
+                    forceReinstall: false,
+                    line => Application.Current?.Dispatcher.Invoke(() =>
+                    {
+                        LogLines.Add(line);
+                        TrimLogLines();
+                    }));
+                if (!cliOk)
+                    LogLines.Add("[CLI] WARN: " + cliMsg);
+
+                var result = await Task.Run(() => ProjectHooksService.ConfigureProjectHooks(targetPath));
+                LogLines.Add(result.Success ? "[HOOKS] " + result.Message : "[HOOKS] WARN: " + result.Message);
+                RefreshProjectHooksStatus();
+
+                if (result.Success)
+                    _toast.Success(HooksPageTitle, LocalizationService.T("hooks.configure_done", result.ConfigPath));
+                else
+                    _toast.Error(HooksPageTitle, LocalizationService.T("hooks.configure_failed", result.Message));
+            }
+            finally
+            {
+                IsHookBusy = false;
+            }
+        }
+
+        async Task BatchConfigureProjectHooksAsync()
+        {
+            if (IsHookBusy) return;
+
+            var dialog = new Microsoft.Win32.OpenFolderDialog
+            {
+                Title = LocalizationService.T("hooks.batch_title"),
+                Multiselect = true,
+                InitialDirectory = Directory.Exists(HookProjectPath)
+                    ? HookProjectPath
+                    : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
+            };
+            if (dialog.ShowDialog() != true || dialog.FolderNames.Length == 0)
+                return;
+
+            IsHookBusy = true;
+            try
+            {
+                var (cliOk, cliMsg) = await ProjectHooksService.EnsureVibeCliInstalledAsync(
+                    InstallPath,
+                    forceReinstall: false,
+                    line => Application.Current?.Dispatcher.Invoke(() =>
+                    {
+                        LogLines.Add(line);
+                        TrimLogLines();
+                    }));
+                if (!cliOk)
+                    LogLines.Add("[CLI] WARN: " + cliMsg);
+
+                var results = await Task.Run(() => ProjectHooksService.ConfigureProjects(dialog.FolderNames));
+                foreach (var r in results)
+                    LogLines.Add(r.Success ? "[HOOKS] " + r.Message : "[HOOKS] WARN: " + r.Message);
+
+                if (results.Count > 0)
+                    HookProjectPath = results[0].ProjectPath;
+
+                RefreshProjectHooksStatus();
+                int okCount = results.Count(r => r.Success);
+                string summary = LocalizationService.T("hooks.batch_done", okCount, results.Count);
+                if (okCount == results.Count)
+                    _toast.Success(HooksPageTitle, summary);
+                else
+                    _toast.Warning(HooksPageTitle, summary);
+            }
+            finally
+            {
+                IsHookBusy = false;
+            }
+        }
+
+        void OpenProjectHooksConfig(string? targetPath)
+        {
+            if (string.IsNullOrWhiteSpace(targetPath))
+            {
+                _toast.Warning(HooksPageTitle, LocalizationService.T("hooks.status_select_project"));
+                return;
+            }
+
+            string configPath = ProjectHooksService.GetProjectHooksConfigPath(targetPath);
+            try
+            {
+                if (File.Exists(configPath))
+                {
+                    Process.Start(new ProcessStartInfo { FileName = configPath, UseShellExecute = true });
+                }
+                else
+                {
+                    _toast.Info(HooksPageTitle, LocalizationService.T("hooks.status_missing"));
+                }
+            }
+            catch (Exception ex)
+            {
+                _toast.Error(HooksPageTitle, ex.Message);
             }
         }
 

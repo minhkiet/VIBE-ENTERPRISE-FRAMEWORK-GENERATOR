@@ -16,6 +16,7 @@
     <EmbeddedResource Include="../vibe-setup-gui-wpf/Resources/en.txt" LogicalName="CursorSetupWpf.Resources.en.txt" />
     <EmbeddedResource Include="../vibe-setup-gui-wpf/Resources/vi.txt" LogicalName="CursorSetupWpf.Resources.vi.txt" />
     <Compile Include="../vibe-setup-gui-wpf/Services/Installer.cs" Link="Installer.cs" />
+    <Compile Include="../vibe-setup-gui-wpf/Services/ProjectHooksService.cs" Link="ProjectHooksService.cs" />
     <Compile Include="../vibe-setup-gui-wpf/Services/BackupService.cs" Link="BackupService.cs" />
     <Compile Include="../vibe-setup-gui-wpf/Services/ZipScanner.cs" Link="ZipScanner.cs" />
     <Compile Include="../vibe-setup-gui-wpf/Models/SetupModels.cs" Link="SetupModels.cs" />

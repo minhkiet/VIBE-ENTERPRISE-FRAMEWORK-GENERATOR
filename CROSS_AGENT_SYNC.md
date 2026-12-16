@@ -85,6 +85,7 @@ These skills require no modification across agents:
 | sepay | ✅ | ✅ | - | - |
 | payos | ✅ | ✅ | - | - |
 | pay2s | ✅ | ✅ | - | - |
+| bct-compliance | ✅ | ✅ | ✅ | - |
 | claude-specific | - | - | ✅ | - |
 | grok-specific | - | - | - | ✅ |
 

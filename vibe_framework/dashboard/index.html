@@ -56,6 +56,14 @@
       </div>
     </section>
 
+    <section class="section" aria-labelledby="sec-usage">
+      <div class="section__head">
+        <h2 class="section__title" id="sec-usage">Project activity</h2>
+        <span class="section__hint" id="usage-status" role="status">Reading local sessions…</span>
+      </div>
+      <div class="bento" id="usage"></div>
+    </section>
+
     <!-- ASSETS BENTO -->
     <section class="section" aria-labelledby="sec-assets">
       <div class="section__head">
@@ -140,10 +148,10 @@
         <span class="section__hint">Files read, token usage, and cache stats for this session</span>
       </div>
       <div class="bento" id="sessionContext">
-        <div class="bento__card"><div class="bento__label">Files Read</div><div class="bento__value tnum" id="ctx-files">-</div><div class="bento__hint">unique files in session</div></div>
-        <div class="bento__card"><div class="bento__label">Tokens</div><div class="bento__value tnum" id="ctx-tokens">-</div><div class="bento__hint">total tokens tracked</div></div>
-        <div class="bento__card"><div class="bento__label">Cache Hit Rate</div><div class="bento__value tnum" id="ctx-hit-rate">-</div><div class="bento__hint">avoided re-reads</div></div>
-        <div class="bento__card"><div class="bento__label">Recent Lookups</div><div class="bento__value tnum" id="ctx-lookups">-</div><div class="bento__hint">context queries</div></div>
+        <div class="bento__card"><div class="bento__label">Files Read</div><div class="bento__value tnum" data-stat="files">-</div><div class="bento__hint">unique files in session</div></div>
+        <div class="bento__card"><div class="bento__label">File tokens</div><div class="bento__value tnum" data-stat="tokens">-</div><div class="bento__hint">file context only</div></div>
+        <div class="bento__card"><div class="bento__label">Cache Hit Rate</div><div class="bento__value tnum" data-stat="hitRate">-</div><div class="bento__hint">avoided re-reads</div></div>
+        <div class="bento__card"><div class="bento__label">Recent Lookups</div><div class="bento__value tnum" data-stat="lookups">-</div><div class="bento__hint">context queries</div></div>
       </div>
       <div style="margin-top:var(--sp-4);">
         <h3 style="font-size:var(--text-sm);color:var(--fg-2);margin-bottom:var(--sp-2);">Recently Read Files</h3>
@@ -202,22 +210,22 @@
         <div class="bento" id="ctxStats">
           <div class="bento__card">
             <div class="bento__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Files Read</div>
-            <div class="bento__value tnum" id="ctx-files">-</div>
+            <div class="bento__value tnum" data-stat="files">-</div>
             <div class="bento__hint">unique files this session</div>
           </div>
           <div class="bento__card">
-            <div class="bento__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Tokens</div>
-            <div class="bento__value tnum" id="ctx-tokens">-</div>
-            <div class="bento__hint">total tokens tracked</div>
+            <div class="bento__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>File tokens</div>
+            <div class="bento__value tnum" data-stat="tokens">-</div>
+            <div class="bento__hint">file context only</div>
           </div>
           <div class="bento__card">
             <div class="bento__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Cache Hit Rate</div>
-            <div class="bento__value tnum" id="ctx-hit-rate">-</div>
+            <div class="bento__value tnum" data-stat="hitRate">-</div>
             <div class="bento__hint">avoided re-reads</div>
           </div>
           <div class="bento__card">
             <div class="bento__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/></svg>Context Lookups</div>
-            <div class="bento__value tnum" id="ctx-lookups">-</div>
+            <div class="bento__value tnum" data-stat="lookups">-</div>
             <div class="bento__hint">total queries</div>
           </div>
         </div>
@@ -276,12 +284,12 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
             API Endpoints
           </h2>
-          <span class="section__hint">REST API for integration</span>
+          <span class="section__hint">Start with vibe-framework serve-api</span>
         </div>
         <div class="cmds" id="ctxCommands">
-          <div class="cmd" data-cmd="curl http://localhost:8767/api/session" role="button" tabindex="0">
+          <div class="cmd" data-cmd="curl http://localhost:8767/api/stats" role="button" tabindex="0">
             <div class="cmd__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
-            <div class="cmd__name">GET /api/session</div>
+            <div class="cmd__name">GET /api/stats</div>
             <div class="cmd__desc">Get session memory stats</div>
           </div>
           <div class="cmd" data-cmd="curl -X POST http://localhost:8767/api/read -d '{&quot;file_path&quot;:&quot;file.cs&quot;,&quot;tokens&quot;:500}'" role="button" tabindex="0">

@@ -32,6 +32,7 @@ from urllib.parse import urlparse, parse_qs
 from .indexer import Indexer
 from .memory_manager import MemoryManager
 from .memory_store import MemoryStore
+from .project_usage import project_dir, project_usage
 
 if TYPE_CHECKING:
     from .workflow import Workflow
@@ -75,6 +76,8 @@ class Dashboard:
         self.auth_token = auth_token
 
     def _read_index(self) -> dict | None:
+        if self.workflow is not None and self.workflow._index is not None:
+            return self.workflow._index.result.to_dict()
         index_path = self.root / "INDEX.json"
         if not index_path.exists():
             return None
@@ -112,6 +115,7 @@ class Dashboard:
             "assets_indexed": totals.get("grand_total", 0),
             "categories": {k: v for k, v in totals.items() if k != "grand_total"},
             "memory": mem,
+            "usage": project_usage(self.root),
             "index_fresh": idx_data is not None,
         }
         if self.workflow is not None:
@@ -166,7 +170,8 @@ class Dashboard:
                 # or X-Auth-Token header (for API clients).
                 token = (query.get("token", [None])[0]
                          or self.headers.get("X-Auth-Token"))
-                if dashboard.auth_token and token != dashboard.auth_token:
+                if (dashboard.auth_token and token != dashboard.auth_token
+                        and path not in {"/app.js", "/graph.js", "/style.css"}):
                     self._send(401, b'{"error":"unauthorized"}', "application/json")
                     return
 
@@ -223,8 +228,9 @@ class Dashboard:
                     # Return session memory stats
                     try:
                         from .session_memory import SessionMemory
-                        mem = SessionMemory()
+                        mem = SessionMemory(project_dir(dashboard.root) / ".cache/session_memory.json")
                         stats = mem.get_token_summary()
+                        stats["recent_files"] = mem.get_recent_files()
                         self._send(
                             200,
                             json.dumps(stats, ensure_ascii=False).encode("utf-8"),

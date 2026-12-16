@@ -73,7 +73,7 @@ class ContextBuilder:
         )
         # SkillDiscovery reads via base_path + registry paths like
         # ".cursor/skills/<name>/SKILL.md".
-        self.discovery = SkillDiscovery(base_path=str(self.root.parent))
+        self.discovery = SkillDiscovery(base_path=str(self.root.parent), asset_root=self.root)
         self._index: Indexer | None = None
 
     def _ensure_index(self) -> Indexer:

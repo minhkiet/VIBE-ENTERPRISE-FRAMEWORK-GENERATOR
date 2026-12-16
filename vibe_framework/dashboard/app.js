@@ -187,10 +187,30 @@
   }
 
   // -------- Session Context panel --------
-  async function loadSessionContext() {
-    const data = await load("/api/session");
-    if (!data) return null;
-    return data;
+  function renderUsage(u) {
+    const status = document.getElementById("usage-status");
+    status.textContent = !u ? "Usage unavailable" :
+      u.measured_sessions ? "Codex · " + u.measured_sessions + " of " + u.sessions + " sessions with usage" :
+      "No Codex usage reported for this project · check CODEX_HOME";
+    if (u?.read_errors) status.textContent += " · read errors: " + fmt(u.read_errors);
+    document.getElementById("usage").innerHTML = !u ? "" : [
+      ["Total tokens", u.total_tokens, "Codex · input + output"],
+      ["Input", u.input_tokens, "includes cached input"],
+      ["Cached input", u.cached_input_tokens, "already included in input"],
+      ["Output", u.output_tokens, "reported by Codex"],
+      ["Turns", u.turns, "Codex tasks started"],
+      ["Requests", u.requests, "Workflow.ask calls"],
+      ["Context tokens", u.context_tokens, "local estimate · separate from Codex"],
+      ["Cache hits", u.cache_hits, "Workflow requests served from cache"],
+      ["Cursor responses", u.cursor_responses, "afterAgentResponse events"],
+      ["Cursor output", u.cursor_estimated_tokens, "estimated tokens in response text"],
+      ["Cursor context", u.cursor_context_tokens, "last preCompact snapshot"]
+    ].map(([title, value, hint]) => `
+      <div class="bento__card">
+        <div class="bento__label">${title}</div>
+        <div class="bento__value tnum">${value == null ? "—" : fmt(value)}</div>
+        <div class="bento__hint">${hint}</div>
+      </div>`).join("");
   }
 
   function renderSessionContext(sessionData) {
@@ -215,29 +235,14 @@
   function updateSessionContextUI(data) {
     if (!data) return;
 
-    const el = document.getElementById("ctx-files");
-    if (el) el.textContent = fmt(data.files);
-
-    const tokEl = document.getElementById("ctx-tokens");
-    if (tokEl) tokEl.textContent = fmt(data.tokens);
-
-    const rateEl = document.getElementById("ctx-hit-rate");
-    if (rateEl) rateEl.textContent = data.hitRate + "%";
-
-    const lookupsEl = document.getElementById("ctx-lookups");
-    if (lookupsEl) lookupsEl.textContent = fmt(data.lookups);
-
-    const recentEl = document.getElementById("recentFilesList");
-    if (recentEl) {
-      if (data.recentFiles && data.recentFiles.length > 0) {
-        recentEl.innerHTML = data.recentFiles.map(function(f) {
-          return "<div style=\"padding:4px 0;border-bottom:1px solid var(--border-soft);\">" +
-                 "<span style=\"color:var(--fg-1);\">" + escapeHtml(f) + "</span></div>";
-        }).join("");
-      } else {
-        recentEl.innerHTML = "<span style=\"color:var(--fg-2);\">No files read yet</span>";
-      }
-    }
+    document.querySelectorAll("[data-stat]").forEach(el => {
+      const key = el.dataset.stat;
+      el.textContent = fmt(data[key]) + (key === "hitRate" ? "%" : "");
+    });
+    document.querySelectorAll("#recentFilesList, #ctxRecentFiles").forEach(el => {
+      el.textContent = data.recentFiles.join("\n") || "No files read yet";
+      el.style.whiteSpace = "pre-line";
+    });
   }
 
   // -------- Workflow runtime cards --------
@@ -395,6 +400,7 @@
     document.getElementById("workflow").innerHTML = renderWorkflow(stats);
     document.getElementById("cats").innerHTML = renderCategories(idx);
     renderHeroMeta(idx, stats);
+    renderUsage(stats?.usage);
 
     // Update session context panel
     const sessionData = renderSessionContext(session);

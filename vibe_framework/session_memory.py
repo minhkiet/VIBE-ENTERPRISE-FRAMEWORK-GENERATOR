@@ -259,9 +259,12 @@ class SessionMemory:
             # Move to end (most recent)
             self._reads.move_to_end(path_key)
             self._cache_hits += 1
+            if save:
+                self._save()
             return False
 
         # New file read
+        self._cache_misses += 1
         self._reads[path_key] = FileRead(
             path=path_key,
             tokens=tokens,

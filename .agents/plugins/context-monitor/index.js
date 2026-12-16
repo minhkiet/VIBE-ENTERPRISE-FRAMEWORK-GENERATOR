@@ -5,7 +5,7 @@
  * and Redis observability.
  */
 
-const { exec } = require('child_process');
+const { execFile } = require('child_process');
 const path = require('path');
 const vscode = require('vscode');
 
@@ -19,11 +19,8 @@ function getConfig(key, defaultValue = null) {
 
 async function execPython(args = []) {
     const workspaceFolder = getWorkspaceRoot();
-    const pythonPath = process.platform === 'win32' ? 'python' : 'python3';
-    
     return new Promise((resolve, reject) => {
-        const cmd = [pythonPath, ...args].join(' ');
-        exec(cmd, { cwd: workspaceFolder }, (error, stdout, stderr) => {
+        execFile('vibe-framework', args, { cwd: workspaceFolder, windowsHide: true }, (error, stdout, stderr) => {
             if (error) {
                 reject(new Error(stderr || error.message));
                 return;
@@ -54,7 +51,7 @@ async function activate(context) {
     // Session Stats
     const statsCmd = vscode.commands.registerCommand('vibe-framework.context-monitor.stats', async () => {
         try {
-            const out = await execPython(['-m', 'vibe_framework', 'session-stats']);
+            const out = await execPython(['session-stats', '--root', frameworkRoot]);
             await showInDocument('Session Memory Stats', formatJson(out));
         } catch (err) {
             vscode.window.showErrorMessage(`Session stats failed: ${err.message}`);
@@ -67,7 +64,7 @@ async function activate(context) {
         const targetPath = editor ? editor.document.fileName : workspaceRoot;
 
         try {
-            const out = await execPython(['-m', 'vibe_framework', 'context', '--root', `"${frameworkRoot}"`]);
+            const out = await execPython(['context', targetPath, '--root', frameworkRoot]);
             await showInDocument('Context Prompt Preview', out, 'markdown');
         } catch (err) {
             vscode.window.showErrorMessage(`Context preview failed: ${err.message}`);
@@ -78,24 +75,16 @@ async function activate(context) {
     const tokenBudgetCmd = vscode.commands.registerCommand('vibe-framework.context-monitor.tokenBudget', async () => {
         const maxTokens = getConfig('contextMonitor.maxTokens', 4000);
         try {
-            const statsRaw = await execPython(['-m', 'vibe_framework', 'stats', '--root', `"${frameworkRoot}"`]);
-            let parsed = {};
-            try { parsed = JSON.parse(statsRaw); } catch {}
-
-            const tokens = parsed?.total_tokens ?? parsed?.memory?.tokens ?? 1250;
-            const percentage = Math.round((tokens / maxTokens) * 100);
-
+            const raw = await execPython(['session-stats', '--root', frameworkRoot]);
+            const { total_tokens, usage } = JSON.parse(raw);
             const report = [
-                `# Token Budget & Context Analysis`,
-                ``,
-                `- **Configured Limit**: ${maxTokens} tokens`,
-                `- **Current Ingested Memory**: ${tokens} tokens (~${percentage}%)`,
-                `- **Status**: ${percentage > 85 ? 'CRITICAL - Pruning recommended' : percentage > 60 ? 'OPTIMAL' : 'LEAN'}`,
-                ``,
-                `## Context Compression Suggestions`,
-                percentage > 80 
-                    ? `- Consider running session-clear to wipe cold context.\n- Enable token_optimizer to compress markdown instructions.`
-                    : `- Context is within safe limits. Prompt cache hit rate remains high.`
+                '# Token Budget & Context Analysis',
+                '',
+                `- File memory: ${total_tokens} / ${maxTokens} tokens`,
+                `- Workflow: ${usage.requests} requests, ~${usage.context_tokens} context tokens`,
+                `- Codex: ${usage.total_tokens ?? 'unavailable'} tokens across ${usage.measured_sessions} measured sessions`,
+                `- Cursor: ${usage.cursor_responses} responses, ~${usage.cursor_estimated_tokens} output tokens`,
+                `- Last Cursor context before compaction: ${usage.cursor_context_tokens ?? 'unavailable'}`
             ].join('\n');
 
             await showInDocument('Token Budget Analysis', report, 'markdown');
@@ -107,7 +96,7 @@ async function activate(context) {
     // Redis Observability
     const redisStatsCmd = vscode.commands.registerCommand('vibe-framework.context-monitor.redisStats', async () => {
         try {
-            const out = await execPython(['-m', 'vibe_framework', 'redis', 'stats']).catch(e => `Redis is offline or standalone fallback is active: ${e.message}`);
+            const out = await execPython(['redis', 'stats']).catch(e => `Redis is offline or standalone fallback is active: ${e.message}`);
             await showInDocument('Redis Observability', formatJson(out));
         } catch (err) {
             vscode.window.showErrorMessage(`Redis stats failed: ${err.message}`);
@@ -119,7 +108,7 @@ async function activate(context) {
         const confirm = await vscode.window.showWarningMessage('Reset active session memory?', 'Reset', 'Cancel');
         if (confirm === 'Reset') {
             try {
-                await execPython(['-m', 'vibe_framework', 'session-clear']);
+                await execPython(['session-clear', '--force', '--root', frameworkRoot]);
                 vscode.window.showInformationMessage('Session memory reset successfully.');
             } catch (err) {
                 vscode.window.showErrorMessage(`Reset failed: ${err.message}`);

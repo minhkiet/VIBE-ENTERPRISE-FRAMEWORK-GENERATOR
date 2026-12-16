@@ -2071,6 +2071,25 @@
       "approvalStatus": "NOT_GRANTED",
       "verificationStatus": "PENDING_REVIEW",
       "notes": "Additive bulk import from user-provided GitHub bundle; pinned to commit; mirrored to canonical Resource Hub and .cursor/.agents/.claude; no existing skill overwritten."
+    },
+    {
+      "resourceId": "external-skill-bct-compliance",
+      "resourceType": "skill",
+      "canonicalSource": "https://github.com/phannho1232/bct-compliance/tree/main/skills/bct-compliance",
+      "sourceType": "SOT-EXTERNAL",
+      "owner": "EXTERNAL_OWNER_UNCONFIRMED",
+      "maintainer": "PENDING_ASSIGNMENT",
+      "consumers": [
+        "vibe-code-framework Resource Hub"
+      ],
+      "version": "main",
+      "sourceRepository": "phannho1232/bct-compliance",
+      "sourcePath": "skills/bct-compliance",
+      "contentSha256": "305c1ca31db7794515f5c81d66578ecf858a0a796378843ae989fa3554e853a6",
+      "importedAt": "2026-12-16T09:22:05.664419+00:00",
+      "approvalStatus": "NOT_GRANTED",
+      "verificationStatus": "PENDING_REVIEW",
+      "notes": "Additive import only; no .cursor migration or destructive replacement was performed."
     }
   ],
   "notes": "Append-only provenance for additive external skill imports. External ownership and approval are never inferred."

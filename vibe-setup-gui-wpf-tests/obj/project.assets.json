@@ -671,6 +671,19 @@
             "related": ".xml"
           }
         }
+      },
+      "Velopack/1.2.161": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/Velopack.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Velopack.dll": {
+            "related": ".xml"
+          }
+        }
       }
     }
   },
@@ -1676,13 +1689,37 @@
         "useSharedDesignerContext.txt",
         "version.txt"
       ]
+    },
+    "Velopack/1.2.161": {
+      "sha512": "OpHNacIumnkhaaX3ZlQ/TCR4YPOJvud2/PAOoWb6o+mIrLwIVA275I5wAgt4q/1O2VrJeDwR1qFQyqzG4lUArg==",
+      "type": "package",
+      "path": "velopack/1.2.161",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README_NUGET.md",
+        "Velopack_200.png",
+        "lib/net10.0/Velopack.dll",
+        "lib/net10.0/Velopack.xml",
+        "lib/net472/Velopack.dll",
+        "lib/net472/Velopack.xml",
+        "lib/net8.0/Velopack.dll",
+        "lib/net8.0/Velopack.xml",
+        "lib/net9.0/Velopack.dll",
+        "lib/net9.0/Velopack.xml",
+        "lib/netstandard2.0/Velopack.dll",
+        "lib/netstandard2.0/Velopack.xml",
+        "velopack.1.2.161.nupkg.sha512",
+        "velopack.nuspec"
+      ]
     }
   },
   "projectFileDependencyGroups": {
     "net8.0-windows7.0": [
       "MSTest.TestAdapter >= 3.2.2",
       "MSTest.TestFramework >= 3.2.2",
-      "Microsoft.NET.Test.Sdk >= 17.9.0"
+      "Microsoft.NET.Test.Sdk >= 17.9.0",
+      "Velopack >= 1.2.161"
     ]
   },
   "packageFolders": {
@@ -1749,6 +1786,10 @@
           "Microsoft.NET.Test.Sdk": {
             "target": "Package",
             "version": "[17.9.0, )"
+          },
+          "Velopack": {
+            "target": "Package",
+            "version": "[1.2.161, )"
           }
         },
         "imports": [

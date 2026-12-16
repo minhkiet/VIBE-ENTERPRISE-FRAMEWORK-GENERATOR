@@ -24,10 +24,11 @@ from __future__ import annotations
 
 import hashlib
 import time
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Optional
 
+from .project_usage import record_request
 from .context_builder import ContextBuilder, ContextResult
 from .indexer import Indexer
 from .memory_manager import MemoryManager, MemoryTier
@@ -214,6 +215,9 @@ class Workflow:
                 truncated=cached.get("truncated", False),
                 skills_used=cached.get("skills_used", []),
                 skipped=cached.get("skipped", []),
+                memories=cached.get("memories", []),
+                persona=cached.get("persona"),
+                canvas=cached.get("canvas"),
             )
         return None
 
@@ -230,11 +234,8 @@ class Workflow:
             5. Persist memory to disk (only if dirty — hit path may skip)
 
         Note on `from_cache`:
-            True only when the cached value round-trips as a real
-            ContextResult (in-process case). After process restart the
-            JSON-serialized dataclass comes back as a plain dict, so
-            Workflow gracefully rebuilds — `from_cache=False` but
-            `memory_hits` still increments (the key lookup hit).
+            True when a context can be restored, including after a restart.
+            Legacy string entries are rebuilt on the next request.
 
         Note on ETag:
             Cache is invalidated when skill files change (based on mtime).
@@ -253,7 +254,9 @@ class Workflow:
         phase_ms["etag_ms"] = (time.perf_counter() - etag_start) * 1000
 
         # Create cache key with ETag for proper invalidation
-        base_key = self._request_key(request)
+        base_key = self._request_key(
+            f"{self.root}:{self.builder.optimizer.max_tokens}:{self.max_skills}:{request}"
+        )
         cache_key = f"{base_key}:{current_etag}"
 
         cached = self.memory.retrieve(cache_key)
@@ -275,6 +278,7 @@ class Workflow:
                 else 0
             )
             phase_ms["total_ms"] = (time.perf_counter() - started) * 1000
+            record_request(self.root, cached.tokens, True)
             return WorkflowResult(
                 context=cached,
                 from_cache=True,
@@ -301,13 +305,14 @@ class Workflow:
 
         # Store in HOT tier so rapid follow-ups hit cache
         # Include ETag in key for proper invalidation
-        self.memory.store(cache_key, context, tier=MemoryTier.HOT, priority=8)
+        self.memory.store(cache_key, asdict(context), tier=MemoryTier.HOT, priority=8)
 
         # Persist after every successful build so we never lose state.
         # store() marks the manager dirty, so save_if_dirty does the work.
         self.store.save_if_dirty(self.memory)
 
         phase_ms["total_ms"] = (time.perf_counter() - started) * 1000
+        record_request(self.root, context.tokens, False)
         return WorkflowResult(
             context=context,
             from_cache=False,

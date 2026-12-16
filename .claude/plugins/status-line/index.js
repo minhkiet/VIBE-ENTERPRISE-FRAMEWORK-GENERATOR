@@ -4,7 +4,7 @@
  * Provides real-time status bar telemetry for Vibe Enterprise Framework.
  */
 
-const { exec } = require('child_process');
+const { execFile } = require('child_process');
 const path = require('path');
 const vscode = require('vscode');
 
@@ -21,11 +21,8 @@ function getConfig(key, defaultValue = null) {
 
 async function execPython(args = []) {
     const workspaceFolder = getWorkspaceRoot();
-    const pythonPath = process.platform === 'win32' ? 'python' : 'python3';
-    
     return new Promise((resolve, reject) => {
-        const cmd = [pythonPath, ...args].join(' ');
-        exec(cmd, { cwd: workspaceFolder }, (error, stdout, stderr) => {
+        execFile('vibe-framework', args, { cwd: workspaceFolder, windowsHide: true }, (error, stdout, stderr) => {
             if (error) {
                 reject(new Error(stderr || error.message));
                 return;
@@ -51,37 +48,23 @@ async function updateStatusBar() {
     const showSkills = getConfig('statusLine.showSkills', true);
 
     try {
-        const rawOutput = await execPython(['-m', 'vibe_framework', 'stats', '--root', `"${frameworkRoot}"`]);
-        let parsed = null;
-        try {
-            parsed = JSON.parse(rawOutput);
-        } catch {
-            parsed = null;
+        const rawOutput = await execPython(['stats', '--root', frameworkRoot]);
+        const { categories, usage } = JSON.parse(rawOutput);
+        const details = [];
+        if (showSkills) details.push(`${categories.skills ?? 0} skills`);
+        if (showTokens) {
+            if (usage.total_tokens != null) details.push(`${usage.total_tokens} Codex tokens`);
+            if (usage.cursor_responses) details.push(`~${usage.cursor_estimated_tokens} Cursor output tokens`);
+            if (usage.requests) details.push(`~${usage.context_tokens} context tokens`);
+            if (!usage.measured_sessions && !usage.cursor_responses && !usage.requests) details.push('No usage yet');
         }
-
-        const skillsCount = parsed?.skills_count ?? parsed?.total_skills ?? parsed?.indexer?.total_skills ?? 'OK';
-        const rulesCount = parsed?.rules_count ?? parsed?.total_rules ?? parsed?.indexer?.total_rules ?? '';
-        const tokensCount = parsed?.total_tokens ?? parsed?.memory?.tokens ?? null;
-
-        let label = '$(zap) Cursor';
-        let details = [];
-        if (showSkills && skillsCount !== undefined) {
-            details.push(`${skillsCount} skills`);
-        }
-        if (rulesCount) {
-            details.push(`${rulesCount} rules`);
-        }
-        if (showTokens && tokensCount !== null) {
-            details.push(`${tokensCount} tokens`);
-        }
-
-        statusBarItem.text = details.length > 0 ? `${label}: Ready (${details.join(' | ')})` : `${label}: Ready`;
-        statusBarItem.tooltip = `Vibe Enterprise Framework\nStatus: Warm & Operational\nSkills: ${skillsCount}\nRules: ${rulesCount}\nClick for Quick Menu`;
+        statusBarItem.text = '$(zap) Vibe ' + details.join(' | ');
+        statusBarItem.tooltip = `Codex turns: ${usage.turns} · Cursor responses: ${usage.cursor_responses} · Workflow requests: ${usage.requests}`;
         statusBarItem.backgroundColor = undefined;
         statusBarItem.show();
     } catch (err) {
-        statusBarItem.text = '$(warning) Cursor: Cache Cold';
-        statusBarItem.tooltip = `Framework cache requires warming.\nClick to warm now.\nError: ${err.message}`;
+        statusBarItem.text = '$(warning) Vibe unavailable';
+        statusBarItem.tooltip = `Check vibe-framework on PATH.\nError: ${err.message}`;
         statusBarItem.backgroundColor = new vscode.ThemeColor('statusBarItem.warningBackground');
         statusBarItem.show();
     }
@@ -111,12 +94,12 @@ async function showQuickMenu() {
     try {
         switch (selected.action) {
             case 'warm':
-                await execPython(['-m', 'vibe_framework', 'warm', '--root', `"${frameworkRoot}"`]);
+                await execPython(['warm', '--root', frameworkRoot]);
                 vscode.window.showInformationMessage('Framework cache warmed successfully!');
                 await updateStatusBar();
                 break;
             case 'index':
-                await execPython(['-m', 'vibe_framework', 'index', '--root', `"${frameworkRoot}"`]);
+                await execPython(['index', '--root', frameworkRoot]);
                 vscode.window.showInformationMessage('Framework index rebuilt!');
                 await updateStatusBar();
                 break;
@@ -124,11 +107,11 @@ async function showQuickMenu() {
                 vscode.commands.executeCommand('vibe-framework.dashboard');
                 break;
             case 'vibe':
-                const vibeOut = await execPython(['-m', 'vibe_framework', 'vibe', 'sync']);
+                const vibeOut = await execPython(['vibe', 'sync']);
                 vscode.window.showInformationMessage(`Vibe Sync complete! ${vibeOut.slice(0, 80)}...`);
                 break;
             case 'spec':
-                const specOut = await execPython(['-m', 'vibe_framework', 'spec', 'status']);
+                const specOut = await execPython(['spec', 'status']);
                 const doc = await vscode.workspace.openTextDocument({ content: specOut, language: 'text' });
                 await vscode.window.showTextDocument(doc);
                 break;

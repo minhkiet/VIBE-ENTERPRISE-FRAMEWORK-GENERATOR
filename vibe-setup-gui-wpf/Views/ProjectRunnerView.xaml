@@ -74,11 +74,21 @@
                         </Border>
                     </Grid>
 
-                    <!-- Browse Button -->
-                    <Button Content="{Binding ProjectRunnerBrowseLabel}"
-                            Style="{StaticResource SecondaryButtonStyle}"
-                            Command="{Binding BrowseProjectPathCommand}"
-                            HorizontalAlignment="Left" Padding="20,8"/>
+                    <!-- Browse & Hooks Actions -->
+                    <WrapPanel Orientation="Horizontal">
+                        <Button Content="{Binding ProjectRunnerBrowseLabel}"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{Binding BrowseProjectPathCommand}"
+                                Padding="20,8" Margin="0,0,10,4"/>
+                        <Button Content="{Binding HooksConfigureProjectLabel}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Command="{Binding ConfigureSelectedProjectHooksCommand}"
+                                Padding="16,8" Margin="0,0,12,4"/>
+                        <TextBlock Text="{Binding SelectedProjectHooksStatusText}"
+                                   FontFamily="{StaticResource MonoFont}" FontSize="12"
+                                   Foreground="{StaticResource Slate600Brush}"
+                                   VerticalAlignment="Center" Margin="0,0,0,4"/>
+                    </WrapPanel>
                 </StackPanel>
             </Border>
 

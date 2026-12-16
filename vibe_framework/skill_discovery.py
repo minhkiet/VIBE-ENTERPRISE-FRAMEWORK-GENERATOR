@@ -288,6 +288,29 @@ class SkillRegistry:
                 ],
                 dependencies=["vietnam-payment-review", "security-review"],
             ),
+            SkillMetadata(
+                name="bct-compliance",
+                version="1.0.0",
+                description=(
+                    "Chuẩn hóa website thương mại điện tử Việt Nam theo Luật TMĐT và "
+                    "Nghị định 248/2026/NĐ-CP: 8 trang chính sách, footer pháp nhân, "
+                    "xuất PDF hồ sơ và nộp online.gov.vn"
+                ),
+                tags=[
+                    "vietnam", "compliance", "ecommerce", "bct", "online-gov-vn",
+                    "nd-248-2026", "tmdt", "legal"
+                ],
+                path=".cursor/skills/bct-compliance/SKILL.md",
+                pre_review_sections=["compliance-pre"],
+                post_review_sections=["compliance-post"],
+                trigger_keywords=[
+                    "bct-compliance", "/bct-compliance", "bct", "bộ công thương",
+                    "bo cong thuong", "online.gov.vn", "nghị định 248", "nd 248",
+                    "248/2026", "thông báo website", "đăng ký website",
+                    "hồ sơ bộ công thương", "footer bct", "8 trang chính sách",
+                    "mẫu 01", "mẫu 02", "đề án 05", "chuẩn hóa web tmđt"
+                ],
+            ),
             # Marketing umbrella — single entry representing 47 marketingskills
             # concept-refs (sync 2026-07-15 with coreyhaines31/marketingskills,
             # 39k stars). Per skill-registry.mdc §9, NO SKILL.md file is
@@ -975,6 +998,11 @@ class SkillDiscovery:
             "secondary": ["vietnam-payment-review", "security-review"],
             "gates": ["payment-pre", "payment-post", "security-pre", "security-post"],
         },
+        "bct_compliance_task": {
+            "primary": "bct-compliance",
+            "secondary": [],
+            "gates": ["compliance-pre", "compliance-post"],
+        },
         "security_task": {
             "primary": "security-review",
             "secondary": [],
@@ -982,13 +1010,15 @@ class SkillDiscovery:
         },
     }
 
-    def __init__(self, base_path: Optional[str] = None):
+    def __init__(self, base_path: Optional[str] = None, *, asset_root: Optional[Path] = None):
         """
         Initialize skill discovery.
 
         Args:
             base_path: Base path for skill files
+            asset_root: Selected workspace directory for registry-relative assets.
         """
+        self.asset_root = asset_root
         # ponytail: use the shared registry so successive SkillDiscovery
         # instances (one per Workflow / ContextBuilder) don't rebuild the
         # 50+ skill metadata objects. The cache invalidation contract
@@ -1115,6 +1145,8 @@ class SkillDiscovery:
             return "payos_task"
         elif any(kw in request_lower for kw in ["pay2s", "/pay2s"]):
             return "pay2s_task"
+        elif any(kw in request_lower for kw in ["bct-compliance", "/bct-compliance", "online.gov.vn", "bộ công thương", "bo cong thuong", "248/2026"]):
+            return "bct_compliance_task"
         elif any(kw in request_lower for kw in ["momo", "payment", "vietqr"]):
             return "payment_task"
         elif any(kw in request_lower for kw in ["security", "vulnerability"]):
@@ -1139,6 +1171,8 @@ class SkillDiscovery:
             return None
 
         skill_path = Path(self.base_path) / skill.path
+        if self.asset_root is not None and skill.path.startswith(".cursor/"):
+            skill_path = self.asset_root / skill.path.removeprefix(".cursor/")
         if not skill_path.exists():
             return None
 
@@ -1259,6 +1293,7 @@ class CrossAgentSkillDiscovery:
             "sepay",
             "payos",
             "pay2s",
+            "bct-compliance",
             "vietnam-address",
             "bazi",
             "document-ocr",
@@ -1278,10 +1313,12 @@ class CrossAgentSkillDiscovery:
             "sepay",
             "payos",
             "pay2s",
+            "bct-compliance",
             "reverse-engineer-anything",
         ],
         "claude-code": [
             "claude-specific",
+            "bct-compliance",
         ],
         "grok": [
             "grok-specific",

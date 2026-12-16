@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterAgentResponse": [{ "command": "vibe-framework cursor-event" }],
+    "preCompact": [{ "command": "vibe-framework cursor-event" }]
+  }
+}

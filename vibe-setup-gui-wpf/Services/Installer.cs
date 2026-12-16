@@ -592,6 +592,14 @@ namespace CursorSetupWpf.Services
             var (hooksOk, hooksMsg) = await SyncHooksConfigAsync(installPath);
             LogAppended?.Invoke(hooksOk ? $"[HOOKS] {hooksMsg}" : $"[HOOKS] WARN: {hooksMsg}");
 
+            if (config.AutoConfigureProjectHooks)
+            {
+                ProgressChanged?.Invoke(89, "Checking vibe-framework CLI...");
+                var (cliOk, cliMsg) = await ProjectHooksService.EnsureVibeCliInstalledAsync(
+                    installPath, forceReinstall: false, log: msg => LogAppended?.Invoke(msg));
+                LogAppended?.Invoke(cliOk ? $"[CLI] {cliMsg}" : $"[CLI] WARN: {cliMsg}");
+            }
+
             ProgressChanged?.Invoke(90, "Registering agent rules and instructions...");
             var (rulesOk, rulesMsg) = await SyncRulesConfigAsync(installPath, TargetAgent.Cursor);
             LogAppended?.Invoke(rulesOk ? $"[RULES] {rulesMsg}" : $"[RULES] WARN: {rulesMsg}");
@@ -1543,6 +1551,21 @@ namespace CursorSetupWpf.Services
                     File.WriteAllText(hooksPath, JsonSerializer.Serialize(payload, opts));
                     int count = hooksObj.Count;
                     LogAppended?.Invoke($"[HOOKS] synced {hooksPath} ({count} event(s))");
+
+                    // When installing into a project workspace for Cursor, also configure
+                    // project-level <project>/.cursor/hooks.json with telemetry events.
+                    if (agent == TargetAgent.Cursor
+                        && !string.IsNullOrWhiteSpace(installPath)
+                        && !ProjectHooksService.IsGlobalCursorHome(installPath))
+                    {
+                        var projectResult = ProjectHooksService.ConfigureProjectHooks(installPath);
+                        LogAppended?.Invoke(projectResult.Success
+                            ? $"[HOOKS] {projectResult.Message}"
+                            : $"[HOOKS] WARN: {projectResult.Message}");
+                        if (projectResult.Success)
+                            return (true, $"Synced global & project hooks ({projectResult.ConfigPath})");
+                    }
+
                     return (true, $"Synced hooks.json ({count} event(s)) to {hooksPath}");
                 }
                 catch (Exception ex)
@@ -2044,6 +2067,14 @@ DEFINE → PLAN → BUILD → TEST → REVIEW → SHIP",
                 ProgressChanged?.Invoke(88, "Syncing hooks...");
                 var (hooksOk, hooksMsg) = await SyncHooksConfigAsync(installPath, agentConfig.Agent);
                 LogAppended?.Invoke(hooksOk ? $"[HOOKS] {hooksMsg}" : $"[HOOKS] WARN: {hooksMsg}");
+
+                if (config.AutoConfigureProjectHooks && (agentConfig.Agent == TargetAgent.Cursor || agentConfig.Agent == TargetAgent.Codex))
+                {
+                    ProgressChanged?.Invoke(90, "Checking vibe-framework CLI...");
+                    var (cliOk, cliMsg) = await ProjectHooksService.EnsureVibeCliInstalledAsync(
+                        installPath, forceReinstall: false, log: msg => LogAppended?.Invoke(msg));
+                    LogAppended?.Invoke(cliOk ? $"[CLI] {cliMsg}" : $"[CLI] WARN: {cliMsg}");
+                }
 
                 // Sync rules for agents that support rules
                 if (agentConfig.SupportsRules)

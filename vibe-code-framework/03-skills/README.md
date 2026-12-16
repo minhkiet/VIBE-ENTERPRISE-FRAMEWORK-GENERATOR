@@ -58,6 +58,7 @@ skill-name/
 | [sepay](./sepay/) | SePay Vietnam Payments (Bank Transfer, Webhook, VietQR, VA, e-Invoice, Gateway, CLI/MCP) |
 | [payos](./payos/) | PayOS Open Banking Gateway API v2 (VietQR, Payment Links, Webhook Checksum HMAC-SHA256) |
 | [pay2s](./pay2s/) | Pay2S Vietnam Bank Webhook & Recipient Name Lookup (Bearer Token Auth, Tra cứu chủ tài khoản) |
+| [bct-compliance](./bct-compliance/) | BCT Auto-Compliance theo Luật TMĐT & Nghị định 248/2026/NĐ-CP (8 trang chính sách, footer pháp nhân, xuất PDF & nộp online.gov.vn) |
 
 ### External bundle: Claude-BugHunter
 

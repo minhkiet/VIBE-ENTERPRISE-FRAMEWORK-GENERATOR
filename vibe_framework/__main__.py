@@ -74,6 +74,7 @@ except (AttributeError, OSError):
     pass
 
 from . import __version__
+from .project_usage import project_dir, project_usage
 
 
 def _common_flags() -> argparse.ArgumentParser:
@@ -82,8 +83,8 @@ def _common_flags() -> argparse.ArgumentParser:
     p.add_argument("--root", default=".cursor", help="Path to the framework workspace directory (default: ./.cursor)")
     p.add_argument(
         "--memory-path",
-        default=".cache/memory.json",
-        help="Path to the JSON-backed memory file (default: ./.cache/memory.json)",
+        default=None,
+        help="Override the project cache file (memory.json or session_memory.json)",
     )
     p.add_argument(
         "--max-tokens",
@@ -176,6 +177,9 @@ def _build_parser() -> argparse.ArgumentParser:
         parents=[_common_flags()],
     )
     dump_graph.add_argument("--output", "-o", help="Output file path (default: stdout)")
+
+    sub.add_parser("cursor-event", help="Consume a Cursor project hook from stdin",
+                   parents=[_common_flags()])
 
     # session-stats: Show session memory statistics
     sub.add_parser(
@@ -331,7 +335,7 @@ def _serve(args: argparse.Namespace) -> int:
     from .workflow import Workflow
 
     wf = Workflow(root=args.root, memory_path=args.memory_path, max_tokens=args.max_tokens)
-    wf.warm()  # ponytail: warm before serving so first /api/index is instant
+    wf._ensure_index()  # Avoid rewriting another process's workflow cache.
     dashboard = Dashboard(
         root=args.root,
         memory_path=args.memory_path,
@@ -355,8 +359,12 @@ def _ask(args: argparse.Namespace) -> int:
         "asset_count": result.asset_count,
         "latency_ms": round(result.latency_ms, 2),
         "context_tokens": result.context.tokens if hasattr(result.context, "tokens") else None,
-        "context_text": getattr(result.context, "text", str(result.context)),
+        "context_text": result.context.text,
+        "skills_used": result.context.skills_used,
+        "skipped": result.context.skipped,
     }
+    if not result.context.text:
+        payload["hint"] = "No skill context loaded. Check --root, installed skills and token budget."
     extras = getattr(result, "phase_ms", None)
     if isinstance(extras, dict):
         payload["phase_ms"] = {k: round(v, 2) for k, v in extras.items()}
@@ -377,7 +385,9 @@ def _stats(args: argparse.Namespace) -> int:
     from .workflow import Workflow
 
     wf = Workflow(root=args.root, memory_path=args.memory_path, max_tokens=args.max_tokens)
-    print(json.dumps(wf.stats(), indent=2))
+    index = wf._ensure_index()
+    print(json.dumps({**wf.stats(), "categories": index.result.totals,
+                      "usage": project_usage(args.root)}, indent=2))
     return 0
 
 
@@ -661,6 +671,17 @@ def _dump_graph(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cursor_event(args):
+    from .project_usage import record_cursor_event
+
+    try:
+        record_cursor_event(args.root, json.load(sys.stdin))
+    except (ValueError, OSError):
+        pass  # Malformed hook input should not interrupt the editor.
+    print("{}")
+    return 0
+
+
 def _session_stats(args):
     """Show session memory statistics."""
     from dataclasses import asdict
@@ -668,7 +689,7 @@ def _session_stats(args):
 
     mem = SessionMemory(cache_path=args.memory_path)
     stats = mem.get_stats()
-    print(json.dumps(asdict(stats), indent=2, ensure_ascii=False))
+    print(json.dumps({**asdict(stats), "usage": project_usage(args.root)}, indent=2, ensure_ascii=False))
     return 0
 
 
@@ -691,7 +712,7 @@ def _context(args: argparse.Namespace) -> int:
     from .cursor_integration import CursorIntegration
 
     integration = CursorIntegration(
-        root=args.root,
+        root=project_dir(args.root),
         cache_path=args.memory_path,
     )
 
@@ -714,7 +735,7 @@ def _serve_api(args: argparse.Namespace) -> int:
     from .cursor_integration import CursorIntegration
 
     integration = CursorIntegration(
-        root=args.root,
+        root=project_dir(args.root),
         cache_path=args.memory_path,
     )
 
@@ -1111,6 +1132,20 @@ def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
 
+    if args.cmd in {"stats", "ask", "serve", "warm"}:
+        root = Path(args.root)
+        if root.name == ".cursor" and not root.exists() and root.parent.is_dir():
+            root = root.parent.resolve()
+        for name in (".cursor", ".agents", ".codex", ".claude"):
+            if (root / name).is_dir():
+                root = root / name
+                break
+        args.root = str(root)
+    if hasattr(args, "memory_path") and args.memory_path is None:
+        session = args.cmd in {"session-stats", "session-clear", "context", "serve-api"}
+        filename = "session_memory.json" if session else "memory.json"
+        args.memory_path = str(project_dir(args.root) / ".cache" / filename)
+
     dispatch = {
         "serve": _serve,
         "serve-graph": _serve_graph,
@@ -1122,6 +1157,7 @@ def main(argv: list[str] | None = None) -> int:
         "clear-cache": _clear_cache,
         "graph": _graph,
         "dump-graph": _dump_graph,
+        "cursor-event": _cursor_event,
         "session-stats": _session_stats,
         "session-clear": _session_clear,
         "context": _context,
@@ -1143,7 +1179,7 @@ def warm() -> int:
 
 def serve() -> int:
     """Console-script entry point for `vibe-dashboard`."""
-    return main(["serve"])
+    return main(["serve", *sys.argv[1:]])
 
 
 if __name__ == "__main__":

@@ -109,7 +109,7 @@ class CursorIntegration:
         """
         self.root = Path(root).resolve()
         self.cache_path = Path(cache_path)
-        self.context_path = Path(context_path)
+        self.context_path = self.root / context_path
         self.session_id = session_id or self._generate_session_id()
 
         # Initialize components
@@ -133,7 +133,7 @@ class CursorIntegration:
         if self._workflow is None:
             self._workflow = Workflow(
                 root=str(self.root / ".cursor"),
-                memory_path=str(self.root / self.cache_path),
+                memory_path=str(self.root / ".cache/memory.json"),
             )
         return self._workflow
 
@@ -237,6 +237,7 @@ class CursorIntegration:
         Returns:
             True if new read, False if cached
         """
+        file_path = str(self.root / file_path)
         # Compute content hash if file exists
         content_hash = ""
         try:
@@ -262,6 +263,7 @@ class CursorIntegration:
         Returns:
             True if file is unchanged, False if modified
         """
+        file_path = str(self.root / file_path)
         try:
             content = Path(file_path).read_text(encoding="utf-8", errors="replace")
             current_hash = hashlib.md5(content.encode()).hexdigest()[:12]
@@ -279,7 +281,7 @@ class CursorIntegration:
         Returns:
             Context dict or empty dict
         """
-        return self.session_memory.get_context(file_path) or {}
+        return self.session_memory.get_context(str(self.root / file_path)) or {}
 
     def build_context_prompt(
         self,
@@ -448,8 +450,11 @@ class CursorIntegration:
                     file_path = data.get("file_path")
                     tokens = data.get("tokens", 0)
                     context_lines = data.get("context_lines", 0)
-                    if not file_path:
+                    if not isinstance(file_path, str) or not file_path:
                         self._error("file_path required")
+                        return
+                    if type(tokens) is not int or tokens < 0:
+                        self._error("tokens must be a non-negative integer")
                         return
                     is_new = integration.mark_file_read(file_path, tokens, context_lines)
                     self._ok({"new_read": is_new})

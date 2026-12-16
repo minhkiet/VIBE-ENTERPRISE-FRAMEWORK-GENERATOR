@@ -151,7 +151,7 @@ namespace CursorSetupWpf.ViewModels
         string _componentsTitle = "", _componentsSubtitle = "", _advancedTitle = "", _advancedSubtitle = "";
         string _btnSelectAll = "", _btnDeselectAll = "";
         string _installLocationLabel = "", _installLocationHint = "", _installBrowseLabel = "", _installNewFolderLabel = "";
-        string _installForceLabel = "", _installSkipCursorLabel = "", _installBuildOptionsLabel = "";
+        string _installForceLabel = "", _installCleanLabel = "", _installCleanHint = "", _installSkipCursorLabel = "", _installBuildOptionsLabel = "";
         string _installOptionalLabel = "", _installBuildOptionsDesc = "", _installBuildMemoryLabel = "";
         string _installCompileKnowledgeLabel = "", _installBuildIndexLabel = "", _installBuildEmbeddingsLabel = "";
         string _installPackageFrameworkLabel = "", _installBuildExeNote = "", _installTipLabel = "";
@@ -248,6 +248,8 @@ namespace CursorSetupWpf.ViewModels
         public string InstallBrowseLabel { get => _installBrowseLabel; set => Set(ref _installBrowseLabel, value); }
         public string InstallNewFolderLabel { get => _installNewFolderLabel; set => Set(ref _installNewFolderLabel, value); }
         public string InstallForceLabel { get => _installForceLabel; set => Set(ref _installForceLabel, value); }
+        public string InstallCleanLabel { get => _installCleanLabel; set => Set(ref _installCleanLabel, value); }
+        public string InstallCleanHint { get => _installCleanHint; set => Set(ref _installCleanHint, value); }
         public string InstallSkipCursorLabel { get => _installSkipCursorLabel; set => Set(ref _installSkipCursorLabel, value); }
         public string InstallBuildOptionsLabel { get => _installBuildOptionsLabel; set => Set(ref _installBuildOptionsLabel, value); }
         public string InstallOptionalLabel { get => _installOptionalLabel; set => Set(ref _installOptionalLabel, value); }
@@ -474,6 +476,9 @@ namespace CursorSetupWpf.ViewModels
 
         bool _forceOverwrite;
         public bool ForceOverwrite { get => _forceOverwrite; set => Set(ref _forceOverwrite, value); }
+
+        bool _cleanInstall;
+        public bool CleanInstall { get => _cleanInstall; set => Set(ref _cleanInstall, value); }
 
         bool _skipCursorCheck;
         public bool SkipCursorCheck { get => _skipCursorCheck; set => Set(ref _skipCursorCheck, value); }
@@ -741,6 +746,8 @@ namespace CursorSetupWpf.ViewModels
             InstallBrowseLabel = LocalizationService.T("install.browse");
             InstallNewFolderLabel = LocalizationService.T("install.new_folder");
             InstallForceLabel = LocalizationService.T("install.force");
+            InstallCleanLabel = LocalizationService.T("install.clean");
+            InstallCleanHint = LocalizationService.T("install.clean_hint");
             InstallSkipCursorLabel = LocalizationService.T("install.skip_cursor");
             InstallBuildOptionsLabel = LocalizationService.T("install.build_options");
             InstallOptionalLabel = LocalizationService.T("install.optional");
@@ -1437,6 +1444,7 @@ namespace CursorSetupWpf.ViewModels
         {
             InstallPath = InstallPath,
             ForceOverwrite = ForceOverwrite,
+            CleanInstall = CleanInstall,
             SkipCursorCheck = SkipCursorCheck,
             BuildMemory = BuildMemory,
             CompileKnowledge = CompileKnowledge,

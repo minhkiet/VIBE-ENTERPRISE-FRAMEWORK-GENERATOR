@@ -1,5 +1,5 @@
 ---
-name: ai-copywriter
+name: doc_ai-copywriter
 description: 'Write copy that converts and doesn''t sound like a robot. Two jobs in
   one skill: a reader-first copywriter for clickbait titles, headlines, short descriptions,
   microcopy, CTAs, error messages, subject lines, viral LinkedIn posts, and category-defining

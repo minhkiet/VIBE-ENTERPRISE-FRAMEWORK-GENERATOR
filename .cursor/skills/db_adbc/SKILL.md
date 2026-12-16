@@ -1,5 +1,5 @@
 ---
-name: adbc
+name: db_adbc
 description: Connect to and work with databases using Arrow Database Connectivity
   (ADBC). Use whenever the user needs to use a database.
 metadata:

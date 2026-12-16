@@ -581,8 +581,14 @@ namespace CursorSetupWpf.Services
             string installPath = GetAgentRoot(TargetAgent.Cursor, config.InstallPath);
             Directory.CreateDirectory(installPath);
 
+            if (config.CleanInstall)
+            {
+                ProgressChanged?.Invoke(5, "Backing up and cleaning existing installation...");
+                await CleanBeforeInstallAsync(TargetAgent.Cursor, config.InstallPath, selections, config.BackupDirectory);
+            }
+
             ProgressChanged?.Invoke(10, "Extracting framework files...");
-            await ExtractZipAsync(zipPath, config.InstallPath, TargetAgent.Cursor, config.ForceOverwrite, selections);
+            await ExtractZipAsync(zipPath, config.InstallPath, TargetAgent.Cursor, config.ForceOverwrite || config.CleanInstall, selections);
 
             ProgressChanged?.Invoke(80, "Registering MCP servers...");
             var (mcpOk, mcpMsg) = await SyncMcpConfigAsync(installPath);
@@ -676,6 +682,95 @@ namespace CursorSetupWpf.Services
             foreach (var relative in relatives)
                 targets.Add(Path.Combine(workspace, relative.Replace('/', Path.DirectorySeparatorChar)));
             return targets;
+        }
+
+        /// <summary>
+        /// Backs up existing managed framework directories for the target agent
+        /// and deletes them so a fresh set of skills/rules/agents/commands can
+        /// be installed without stale or renamed remnants.
+        /// </summary>
+        public async Task<(int CleanedCount, string? BackupPath)> CleanBeforeInstallAsync(
+            TargetAgent agent,
+            string installBase,
+            List<CategorySelection> selections,
+            string backupDirOverride = "")
+        {
+            var agentConfig = GetAgentConfig(agent) ?? new AgentInstallConfig { Agent = agent };
+            string agentRoot = GetAgentRoot(agent, installBase);
+
+            var categoriesToClean = selections != null && selections.Count > 0
+                ? selections
+                    .Where(s => s.SelectedItems != null && s.SelectedItems.Count > 0)
+                    .Select(s => s.Category)
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .ToList()
+                : ZipScanner.CategoryOrder.ToList();
+
+            var targetDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string category in categoriesToClean)
+            {
+                foreach (string dir in ResolveCategoryTargets(agentConfig, installBase, category, isCategory: true))
+                {
+                    if (Directory.Exists(dir))
+                        targetDirs.Add(Path.GetFullPath(dir));
+                }
+            }
+
+            if (targetDirs.Count == 0)
+            {
+                LogAppended?.Invoke($"[CLEAN] No existing framework directories found for {agentConfig.Name}; nothing to clean.");
+                return (0, null);
+            }
+
+            string? backupPath = null;
+            await Task.Run(() =>
+            {
+                // Always create a safety backup archive before deleting any files.
+                var backupService = new BackupService();
+                string backupDir = backupService.GetBackupDirectory(backupDirOverride);
+                string agentSlug = agent.ToString().ToLowerInvariant();
+                string archiveName = $"clean-backup-{agentSlug}-{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.zip";
+                string archivePath = Path.Combine(backupDir, archiveName);
+                string partialPath = archivePath + ".tmp";
+
+                try
+                {
+                    using (var archive = ZipFile.Open(partialPath, ZipArchiveMode.Create))
+                    {
+                        string commonRoot = Path.GetFullPath(installBase);
+                        foreach (string dir in targetDirs)
+                        {
+                            foreach (string file in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories))
+                            {
+                                string entryName = Path.GetRelativePath(commonRoot, file).Replace('\\', '/');
+                                if (entryName.StartsWith("..", StringComparison.Ordinal))
+                                    entryName = Path.Combine(Path.GetFileName(dir), Path.GetRelativePath(dir, file)).Replace('\\', '/');
+                                archive.CreateEntryFromFile(file, entryName, CompressionLevel.Optimal);
+                            }
+                        }
+                    }
+
+                    File.Move(partialPath, archivePath);
+                    backupPath = archivePath;
+                }
+                finally
+                {
+                    if (File.Exists(partialPath))
+                        File.Delete(partialPath);
+                }
+
+                LogAppended?.Invoke($"[CLEAN] Backup created before wipe: {backupPath}");
+
+                foreach (string dir in targetDirs)
+                {
+                    if (!Directory.Exists(dir)) continue;
+                    Directory.Delete(dir, recursive: true);
+                    LogAppended?.Invoke($"[CLEAN] Removed existing directory: {dir}");
+                }
+            });
+
+            Directory.CreateDirectory(agentRoot);
+            return (targetDirs.Count, backupPath);
         }
 
         async Task ExtractZipAsync(string zipPath, string installBase, TargetAgent agent, bool force, List<CategorySelection> selections, int startPct = 10, int endPct = 85)
@@ -2051,9 +2146,15 @@ DEFINE → PLAN → BUILD → TEST → REVIEW → SHIP",
                 LogAppended?.Invoke($"[AGENT] Skills path: {agentConfig.SkillsPath}");
                 LogAppended?.Invoke($"[AGENT] Install path: {installPath}");
 
+                if (config.CleanInstall)
+                {
+                    ProgressChanged?.Invoke(5, $"Backing up and cleaning existing files for {agentConfig.Name}...");
+                    await CleanBeforeInstallAsync(agentConfig.Agent, installBasePath, selections, config.BackupDirectory);
+                }
+
                 // Extract framework files
                 ProgressChanged?.Invoke(10, $"Extracting files for {agentConfig.Name}...");
-                await ExtractZipAsync(zipPath, installBasePath, agentConfig.Agent, config.ForceOverwrite, selections);
+                await ExtractZipAsync(zipPath, installBasePath, agentConfig.Agent, config.ForceOverwrite || config.CleanInstall, selections);
 
                 // Sync MCP for agents that support it
                 if (agentConfig.SupportsMcp)

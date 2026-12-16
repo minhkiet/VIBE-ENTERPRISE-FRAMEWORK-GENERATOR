@@ -1,5 +1,5 @@
 ---
-name: csv-wrangling
+name: util_csv-wrangling
 description: Standard workflow order, tool selection matrix, and composition patterns
   for qsv CSV data wrangling
 metadata:

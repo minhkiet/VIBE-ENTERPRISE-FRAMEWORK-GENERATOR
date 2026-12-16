@@ -26,7 +26,7 @@ class TestSePayFrameworkIntegration(unittest.TestCase):
         self.assertEqual(sepay_meta.version, "1.0.3")
         self.assertIn("vietnam", sepay_meta.tags)
         self.assertIn("sepay", sepay_meta.tags)
-        self.assertEqual(sepay_meta.path, ".cursor/skills/sepay/SKILL.md")
+        self.assertEqual(sepay_meta.path, ".cursor/skills/sec_sepay/SKILL.md")
 
     def test_sepay_detection(self):
         """Verify sepay skill is detected on relevant prompts."""

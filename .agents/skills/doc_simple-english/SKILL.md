@@ -1,5 +1,5 @@
 ---
-name: simple-english
+name: doc_simple-english
 description: Transforms complex technical content into clear, accessible Simple English
   following Wikipedia's Simple English guidelines. Use when writing for non-native
   speakers, accessibility, children's education, or when users ask to simplify technical

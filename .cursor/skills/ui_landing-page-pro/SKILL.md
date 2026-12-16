@@ -1,5 +1,5 @@
 ---
-name: landing-page-pro
+name: ui_landing-page-pro
 description: 'Professional Landing Page Skill cho SaaS, Products, E-commerce. Sections:
   Hero, Features, Products, Pricing, Blog, Contact, Auth. 3D effects, smooth animations,
   SEO content, image generation integration. Anti-AI-slop, distinctive design.'

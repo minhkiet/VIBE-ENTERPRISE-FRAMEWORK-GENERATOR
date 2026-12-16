@@ -28,7 +28,7 @@ class TestPay2SFrameworkIntegration(unittest.TestCase):
         self.assertEqual(pay2s_meta.version, "1.0.0")
         self.assertIn("vietnam", pay2s_meta.tags)
         self.assertIn("pay2s", pay2s_meta.tags)
-        self.assertEqual(pay2s_meta.path, ".cursor/skills/pay2s/SKILL.md")
+        self.assertEqual(pay2s_meta.path, ".cursor/skills/sec_pay2s/SKILL.md")
 
     def test_pay2s_detection(self):
         """Verify pay2s skill is detected on relevant requests."""
@@ -116,13 +116,13 @@ class TestPay2SFrameworkIntegration(unittest.TestCase):
         # Dedicated command files exist
         self.assertTrue(pathlib.Path(".cursor/commands/pay2s/command.md").exists())
         self.assertTrue(pathlib.Path(".cursor/commands/pay2s.md").exists())
-        self.assertTrue(pathlib.Path(".agents/skills/source-command-pay2s-command/SKILL.md").exists())
+        self.assertTrue(pathlib.Path(".agents/skills/cmd_pay2s-command/SKILL.md").exists())
 
         # Dedicated skill files exist
-        self.assertTrue(pathlib.Path(".cursor/skills/pay2s/SKILL.md").exists())
-        self.assertTrue(pathlib.Path(".cursor/skills/pay2s/references/webhook.md").exists())
-        self.assertTrue(pathlib.Path(".cursor/skills/pay2s/references/recipient-name.md").exists())
-        self.assertTrue(pathlib.Path(".cursor/skills/pay2s/references/integration-design.md").exists())
+        self.assertTrue(pathlib.Path(".cursor/skills/sec_pay2s/SKILL.md").exists())
+        self.assertTrue(pathlib.Path(".cursor/skills/sec_pay2s/references/webhook.md").exists())
+        self.assertTrue(pathlib.Path(".cursor/skills/sec_pay2s/references/recipient-name.md").exists())
+        self.assertTrue(pathlib.Path(".cursor/skills/sec_pay2s/references/integration-design.md").exists())
 
 
 if __name__ == "__main__":

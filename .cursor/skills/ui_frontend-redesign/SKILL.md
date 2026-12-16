@@ -1,5 +1,5 @@
 ---
-name: frontend-redesign
+name: ui_frontend-redesign
 description: Upgrades existing websites and apps to premium quality. Audits current
   design, identifies generic AI patterns, and applies high-end design standards without
   breaking functionality. Includes mandatory pre-redesign audit and post-redesign

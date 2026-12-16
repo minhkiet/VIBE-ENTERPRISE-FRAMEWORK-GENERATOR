@@ -29,7 +29,7 @@ class TestBctComplianceFrameworkIntegration(unittest.TestCase):
         self.assertIn("vietnam", meta.tags)
         self.assertIn("bct", meta.tags)
         self.assertIn("compliance", meta.tags)
-        self.assertEqual(meta.path, ".cursor/skills/bct-compliance/SKILL.md")
+        self.assertEqual(meta.path, ".cursor/skills/sec_bct-compliance/SKILL.md")
 
     def test_bct_compliance_detection(self):
         """Verify bct-compliance skill is detected on relevant requests."""
@@ -57,10 +57,10 @@ class TestBctComplianceFrameworkIntegration(unittest.TestCase):
     def test_skill_files_synced_across_agents(self):
         """Verify SKILL.md, references, resources, and scripts exist in all synced locations."""
         roots = [
-            pathlib.Path("vibe-code-framework/03-skills/bct-compliance"),
-            pathlib.Path(".cursor/skills/bct-compliance"),
-            pathlib.Path(".agents/skills/bct-compliance"),
-            pathlib.Path(".claude/skills/bct-compliance"),
+            pathlib.Path("vibe-code-framework/03-skills/sec_bct-compliance"),
+            pathlib.Path(".cursor/skills/sec_bct-compliance"),
+            pathlib.Path(".agents/skills/sec_bct-compliance"),
+            pathlib.Path(".claude/skills/sec_bct-compliance"),
         ]
         expected_files = [
             "SKILL.md",
@@ -91,9 +91,9 @@ class TestBctComplianceFrameworkIntegration(unittest.TestCase):
         """Verify dedicated slash command files and external-skills provenance exist."""
         self.assertTrue(pathlib.Path(".cursor/commands/bct-compliance.md").exists())
         self.assertTrue(pathlib.Path(".cursor/commands/bct-compliance/command.md").exists())
-        self.assertTrue(pathlib.Path(".agents/skills/source-command-bct-compliance/SKILL.md").exists())
+        self.assertTrue(pathlib.Path(".agents/skills/cmd_bct-compliance/SKILL.md").exists())
         self.assertTrue(
-            pathlib.Path(".agents/skills/source-command-bct-compliance-command/SKILL.md").exists()
+            pathlib.Path(".agents/skills/cmd_bct-compliance-command/SKILL.md").exists()
         )
 
         provenance_path = pathlib.Path("vibe-code-framework/00-governance/records/external-skills.json")

@@ -1,5 +1,5 @@
 ---
-name: microsoft-docs
+name: doc_microsoft-docs
 description: This skill should be used to retrieve and cite current official Microsoft
   documentation for Azure, .NET, Microsoft 365, Windows, or Power Platform concepts,
   tutorials, configuration, limits, and quotas. It should defer implementation work

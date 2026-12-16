@@ -1,5 +1,5 @@
 ---
-name: book-to-skill
+name: doc_book-to-skill
 description: Converts books and documents (PDF, EPUB, DOCX, HTML, Markdown, plain
   text, RTF, MOBI/AZW with Calibre) into structured agent skills, extracting frameworks,
   mental models, principles, techniques, and anti-patterns. Use when the user wants

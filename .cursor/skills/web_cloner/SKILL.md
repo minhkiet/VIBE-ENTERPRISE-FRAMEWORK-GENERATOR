@@ -1,5 +1,5 @@
 ---
-name: web-cloner
+name: web_cloner
 description: 网页复刻提示词生成器。输入一张/多张网页截图或一个网页 URL，反推出一份「确定性复刻 prompt」——用于授权页面、用户自有页面、内部研究或本地视觉回归。触发词：复刻、clone、1:1还原、仿做网页、生成复刻prompt。
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: hackingtool
+name: sec_hackingtool
 description: Pentesting and OSINT bridge to AKCodez/hackingtool-plugin (183 tools
   from Z4nzu/hackingtool). Use when the user asks to recon a target, scan a network,
   enumerate subdomains, investigate a username or email, test a web app, check for

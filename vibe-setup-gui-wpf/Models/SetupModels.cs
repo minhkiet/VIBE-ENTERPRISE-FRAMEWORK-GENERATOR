@@ -77,6 +77,8 @@ namespace CursorSetupWpf.Models
     {
         public string InstallPath { get; set; } = "";
         public bool ForceOverwrite { get; set; }
+        public bool CleanInstall { get; set; }
+        public string BackupDirectory { get; set; } = "";
         public bool SkipCursorCheck { get; set; }
         public bool BuildMemory { get; set; }
         public bool CompileKnowledge { get; set; }

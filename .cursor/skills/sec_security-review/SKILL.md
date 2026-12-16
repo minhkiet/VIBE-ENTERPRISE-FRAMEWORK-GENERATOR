@@ -1,5 +1,5 @@
 ---
-name: security-review
+name: sec_security-review
 description: Comprehensive security review skill for code analysis, vulnerability
   detection, and penetration testing. Covers OWASP Top 10, LLM/AI Security (ASI Top
   10), supply chain security, API security, and reverse-engineering workflows. Use

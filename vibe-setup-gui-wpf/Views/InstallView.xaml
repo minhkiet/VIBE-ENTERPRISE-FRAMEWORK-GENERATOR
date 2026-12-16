@@ -100,6 +100,14 @@
                                   IsChecked="{Binding ForceOverwrite}"
                                   Style="{StaticResource ModernCheckBoxStyle}"
                                   Margin="0,0,0,8"/>
+                        <CheckBox Content="{Binding InstallCleanLabel}"
+                                  IsChecked="{Binding CleanInstall}"
+                                  Style="{StaticResource ModernCheckBoxStyle}"
+                                  Margin="0,0,0,2"/>
+                        <TextBlock Text="{Binding InstallCleanHint}"
+                                   FontFamily="{StaticResource UIFont}" FontSize="11"
+                                   Foreground="{StaticResource Neutral500Brush}"
+                                   TextWrapping="Wrap" Margin="26,0,0,8"/>
                         <CheckBox Content="{Binding InstallSkipCursorLabel}"
                                   IsChecked="{Binding SkipCursorCheck}"
                                   Style="{StaticResource ModernCheckBoxStyle}"/>

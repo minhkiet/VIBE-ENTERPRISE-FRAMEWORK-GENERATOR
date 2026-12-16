@@ -29,7 +29,7 @@ class TestPayOSFrameworkIntegration(unittest.TestCase):
         self.assertEqual(payos_meta.version, "1.0.0")
         self.assertIn("vietnam", payos_meta.tags)
         self.assertIn("payos", payos_meta.tags)
-        self.assertEqual(payos_meta.path, ".cursor/skills/payos/SKILL.md")
+        self.assertEqual(payos_meta.path, ".cursor/skills/sec_payos/SKILL.md")
 
     def test_payos_detection(self):
         """Verify payos skill is detected on relevant requests."""

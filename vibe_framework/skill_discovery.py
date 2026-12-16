@@ -112,7 +112,7 @@ class SkillRegistry:
                 version="1.0.0",
                 description="ASP.NET Core Web API + React TSX fullstack development with 30 core rules and end-to-end flow",
                 tags=["fullstack", "aspnetcore", "react", "typescript", "rest-api", "jwt"],
-                path=".cursor/skills/fullstack-web-development/SKILL.md",
+                path=".cursor/skills/code_fullstack-web-development/SKILL.md",
                 pre_review_sections=["01"],
                 post_review_sections=["23"],
                 trigger_keywords=[
@@ -165,7 +165,7 @@ class SkillRegistry:
                 version="1.0.0",
                 description="Ensure full implementation without truncation",
                 tags=["output", "completeness", "implementation"],
-                path=".cursor/skills/special_full-output/SKILL.md",
+                path=".cursor/skills/code_full-output/SKILL.md",
                 pre_review_sections=["0.A", "0.B"],
                 post_review_sections=["5.A", "5.B", "5.C"],
                 trigger_keywords=[
@@ -249,7 +249,7 @@ class SkillRegistry:
                 version="1.0.3",
                 description="SePay (Vietnam payments): integration, Webhook, VietQR, VA, e-Invoice, Payment Gateway, and CLI/MCP",
                 tags=["payment", "vietnam", "sepay", "vietqr", "webhook", "gateway"],
-                path=".cursor/skills/sepay/SKILL.md",
+                path=".cursor/skills/sec_sepay/SKILL.md",
                 pre_review_sections=["payment-pre"],
                 post_review_sections=["payment-post"],
                 trigger_keywords=[
@@ -264,7 +264,7 @@ class SkillRegistry:
                 version="1.0.0",
                 description="PayOS (Vietnam Open Banking & VietQR Gateway): API v2, payment links, webhook checksum verification",
                 tags=["payment", "vietnam", "payos", "vietqr", "webhook", "gateway"],
-                path=".cursor/skills/payos/SKILL.md",
+                path=".cursor/skills/sec_payos/SKILL.md",
                 pre_review_sections=["payment-pre"],
                 post_review_sections=["payment-post"],
                 trigger_keywords=[
@@ -279,7 +279,7 @@ class SkillRegistry:
                 version="1.0.0",
                 description="Pay2S (Vietnam Bank Webhook & Recipient Name Lookup): Bearer webhook verification, get-recipient-name API",
                 tags=["payment", "vietnam", "pay2s", "webhook", "recipient-name"],
-                path=".cursor/skills/pay2s/SKILL.md",
+                path=".cursor/skills/sec_pay2s/SKILL.md",
                 pre_review_sections=["payment-pre"],
                 post_review_sections=["payment-post"],
                 trigger_keywords=[
@@ -300,7 +300,7 @@ class SkillRegistry:
                     "vietnam", "compliance", "ecommerce", "bct", "online-gov-vn",
                     "nd-248-2026", "tmdt", "legal"
                 ],
-                path=".cursor/skills/bct-compliance/SKILL.md",
+                path=".cursor/skills/sec_bct-compliance/SKILL.md",
                 pre_review_sections=["compliance-pre"],
                 post_review_sections=["compliance-post"],
                 trigger_keywords=[

@@ -1,5 +1,5 @@
 ---
-name: redis-observability
+name: db_redis-observability
 description: Redis observability guidance — which metrics to monitor (memory, connections,
   hit ratio, ops/sec, rejected connections), which built-in commands to reach for
   during incident triage (SLOWLOG, INFO, MEMORY DOCTOR, CLIENT LIST, FT.PROFILE),

@@ -1,5 +1,5 @@
 ---
-name: prefect
+name: infra_prefect
 description: 'Prefect is a modern workflow orchestration framework for Python data
   pipelines.
 

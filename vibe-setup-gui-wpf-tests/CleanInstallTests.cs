@@ -88,4 +88,34 @@ public class CleanInstallTests
         Assert.AreEqual(0, cleanedCount);
         Assert.IsNull(backupPath);
     }
+
+    [TestMethod]
+    public async Task CleanBeforeInstallAsync_CleansMultipleAgentsIndependently()
+    {
+        string installBase = Path.Combine(_tempRoot, "multi-agent");
+        string backupDir = Path.Combine(_tempRoot, "backups");
+        string cursorLegacy = Path.Combine(installBase, ".cursor", "skills", "old-cursor", "SKILL.md");
+        string codexLegacy = Path.Combine(installBase, ".codex", "skills", "old-codex", "SKILL.md");
+
+        Directory.CreateDirectory(Path.GetDirectoryName(cursorLegacy)!);
+        Directory.CreateDirectory(Path.GetDirectoryName(codexLegacy)!);
+        await File.WriteAllTextAsync(cursorLegacy, "# old cursor");
+        await File.WriteAllTextAsync(codexLegacy, "# old codex");
+
+        var installer = new Installer();
+        var selections = new List<CategorySelection>
+        {
+            new() { Category = "skills", SelectedItems = new HashSet<string> { "ui_frontend-taste" } },
+        };
+
+        var cursorResult = await installer.CleanBeforeInstallAsync(TargetAgent.Cursor, installBase, selections, backupDir);
+        var codexResult = await installer.CleanBeforeInstallAsync(TargetAgent.Codex, installBase, selections, backupDir);
+
+        Assert.AreEqual(1, cursorResult.CleanedCount);
+        Assert.AreEqual(1, codexResult.CleanedCount);
+        Assert.IsTrue(File.Exists(cursorResult.BackupPath!));
+        Assert.IsTrue(File.Exists(codexResult.BackupPath!));
+        Assert.IsFalse(Directory.Exists(Path.Combine(installBase, ".cursor", "skills")));
+        Assert.IsFalse(Directory.Exists(Path.Combine(installBase, ".codex", "skills")));
+    }
 }

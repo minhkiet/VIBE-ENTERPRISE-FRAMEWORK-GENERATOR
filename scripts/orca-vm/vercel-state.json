@@ -1,0 +1,12 @@
+{
+  "baseName": "orca-vibe-base",
+  "snapshotId": "snap_7610e0eca7fa905b1f10ab0f8fb9",
+  "authSourceSnapshotId": "",
+  "scope": "khainq1989-gmailcoms-projects",
+  "project": "vibe-enterprise-framework-generator",
+  "region": "iad1",
+  "port": 7331,
+  "repoUrl": "https://github.com/minhkiet/VIBE-ENTERPRISE-FRAMEWORK-GENERATOR.git",
+  "repoRef": "main",
+  "projectRoot": "/vercel/sandbox/repo"
+}

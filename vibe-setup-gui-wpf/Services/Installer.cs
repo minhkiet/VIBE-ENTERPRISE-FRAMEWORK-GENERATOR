@@ -130,6 +130,20 @@ namespace CursorSetupWpf.Services
         public Dictionary<string, string[]> CategoryTargets { get; init; } = new();
     }
 
+    public sealed record AgentUninstallResult(
+        bool Success,
+        int RemovedDirectories,
+        bool RemovedManifest,
+        string? BackupPath,
+        string Message);
+
+    public sealed record AllAgentsUninstallResult(
+        bool Success,
+        int UninstalledAgents,
+        int RemovedDirectories,
+        List<string> Failures,
+        string Message);
+
     public class Installer
     {
         public event Action<int, string> ProgressChanged = null!;  // 0-100, status message
@@ -2297,6 +2311,204 @@ DEFINE → PLAN → BUILD → TEST → REVIEW → SHIP",
             LogAppended?.Invoke($"[AGENT] {summary}");
 
             return (allSuccess, summary);
+        }
+
+        static HashSet<string> GetSharedCategoryDirsInUseByOtherInstalledAgents(
+            TargetAgent excludingAgent,
+            string installBase)
+        {
+            var shared = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var other in AgentCatalog)
+            {
+                if (other.Agent == excludingAgent) continue;
+                string otherRoot = GetAgentRoot(other.Agent, installBase);
+                if (!File.Exists(Path.Combine(otherRoot, "agent-manifest.json"))) continue;
+
+                foreach (string category in ZipScanner.CategoryOrder)
+                {
+                    foreach (string dir in ResolveCategoryTargets(other, installBase, category, isCategory: true))
+                        shared.Add(Path.GetFullPath(dir));
+                }
+            }
+            return shared;
+        }
+
+        /// <summary>
+        /// Backs up and removes managed framework directories and agent-manifest.json
+        /// for a single vibe coding agent without touching user settings or mcp.json.
+        /// When <paramref name="preserveSharedWithOtherInstalledAgents"/> is true,
+        /// shared directories still claimed by other installed agents are preserved.
+        /// </summary>
+        public async Task<AgentUninstallResult> UninstallForAgentAsync(
+            TargetAgent agent,
+            string installBase,
+            string backupDirOverride = "",
+            bool preserveSharedWithOtherInstalledAgents = true)
+        {
+            var agentConfig = GetAgentConfig(agent);
+            if (agentConfig == null)
+                return new AgentUninstallResult(false, 0, false, null, $"Unknown agent: {agent}");
+
+            string agentRoot = GetAgentRoot(agent, installBase);
+            string manifestPath = Path.Combine(agentRoot, "agent-manifest.json");
+            bool hasManifest = File.Exists(manifestPath);
+
+            var protectedDirs = preserveSharedWithOtherInstalledAgents
+                ? GetSharedCategoryDirsInUseByOtherInstalledAgents(agent, installBase)
+                : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            var targetDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string category in ZipScanner.CategoryOrder)
+            {
+                foreach (string dir in ResolveCategoryTargets(agentConfig, installBase, category, isCategory: true))
+                {
+                    string fullDir = Path.GetFullPath(dir);
+                    if (!Directory.Exists(fullDir)) continue;
+                    if (protectedDirs.Contains(fullDir))
+                    {
+                        LogAppended?.Invoke($"[UNINSTALL] Preserved shared directory still in use: {fullDir}");
+                        continue;
+                    }
+                    targetDirs.Add(fullDir);
+                }
+            }
+
+            if (targetDirs.Count == 0 && !hasManifest)
+            {
+                LogAppended?.Invoke($"[UNINSTALL] No installed framework data found for {agentConfig.Name}.");
+                return new AgentUninstallResult(true, 0, false, null, $"No installed framework data for {agentConfig.Name}");
+            }
+
+            try
+            {
+                string? backupPath = null;
+                int removedDirs = 0;
+                bool removedManifest = false;
+
+                await Task.Run(() =>
+                {
+                    var backupService = new BackupService();
+                    string backupDir = backupService.GetBackupDirectory(backupDirOverride);
+                    string agentSlug = agent.ToString().ToLowerInvariant();
+                    string archiveName = $"uninstall-backup-{agentSlug}-{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.zip";
+                    string archivePath = Path.Combine(backupDir, archiveName);
+                    string partialPath = archivePath + ".tmp";
+
+                    try
+                    {
+                        using (var archive = ZipFile.Open(partialPath, ZipArchiveMode.Create))
+                        {
+                            string commonRoot = Path.GetFullPath(installBase);
+                            var addedEntries = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+                            foreach (string dir in targetDirs)
+                            {
+                                foreach (string file in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories))
+                                {
+                                    string entryName = Path.GetRelativePath(commonRoot, file).Replace('\\', '/');
+                                    if (entryName.StartsWith("..", StringComparison.Ordinal))
+                                        entryName = Path.Combine(Path.GetFileName(dir), Path.GetRelativePath(dir, file)).Replace('\\', '/');
+                                    if (addedEntries.Add(entryName))
+                                        archive.CreateEntryFromFile(file, entryName, CompressionLevel.Optimal);
+                                }
+                            }
+
+                            if (hasManifest && File.Exists(manifestPath))
+                            {
+                                string manifestEntry = Path.GetRelativePath(commonRoot, manifestPath).Replace('\\', '/');
+                                if (manifestEntry.StartsWith("..", StringComparison.Ordinal))
+                                    manifestEntry = Path.Combine(agentSlug, "agent-manifest.json").Replace('\\', '/');
+                                if (addedEntries.Add(manifestEntry))
+                                    archive.CreateEntryFromFile(manifestPath, manifestEntry, CompressionLevel.Optimal);
+                            }
+                        }
+
+                        File.Move(partialPath, archivePath);
+                        backupPath = archivePath;
+                    }
+                    finally
+                    {
+                        if (File.Exists(partialPath))
+                            File.Delete(partialPath);
+                    }
+
+                    LogAppended?.Invoke($"[UNINSTALL] Backup created before uninstall: {backupPath}");
+
+                    foreach (string dir in targetDirs)
+                    {
+                        if (!Directory.Exists(dir)) continue;
+                        Directory.Delete(dir, recursive: true);
+                        removedDirs++;
+                        LogAppended?.Invoke($"[UNINSTALL] Removed directory: {dir}");
+                    }
+
+                    if (hasManifest && File.Exists(manifestPath))
+                    {
+                        File.Delete(manifestPath);
+                        removedManifest = true;
+                        LogAppended?.Invoke($"[UNINSTALL] Removed manifest: {manifestPath}");
+                    }
+                });
+
+                return new AgentUninstallResult(
+                    true,
+                    removedDirs,
+                    removedManifest,
+                    backupPath,
+                    $"Uninstalled framework for {agentConfig.Name} ({removedDirs} dir(s))");
+            }
+            catch (Exception ex)
+            {
+                LogAppended?.Invoke($"[UNINSTALL] Failed for {agentConfig.Name}: {ex.Message}");
+                return new AgentUninstallResult(false, 0, false, null, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Backs up and removes managed framework directories and agent-manifest.json
+        /// across all supported agents without reinstalling.
+        /// </summary>
+        public async Task<AllAgentsUninstallResult> UninstallForAllAgentsAsync(
+            string installBase,
+            string backupDirOverride = "")
+        {
+            int uninstalledAgents = 0;
+            int totalRemovedDirs = 0;
+            var failures = new List<string>();
+
+            // Process agents with an active manifest first so shared directories (such as
+            // .gemini/rules shared by Antigravity and GeminiCLI) are attributed to the
+            // installed agent rather than an uninstalled sibling that appears earlier.
+            var orderedAgents = AgentCatalog
+                .OrderByDescending(c => File.Exists(Path.Combine(GetAgentRoot(c.Agent, installBase), "agent-manifest.json")))
+                .ToList();
+
+            foreach (var agentConfig in orderedAgents)
+            {
+                var result = await UninstallForAgentAsync(
+                    agentConfig.Agent,
+                    installBase,
+                    backupDirOverride,
+                    preserveSharedWithOtherInstalledAgents: false);
+
+                if (!result.Success)
+                {
+                    failures.Add($"{agentConfig.Name}: {result.Message}");
+                }
+                else if (result.RemovedDirectories > 0 || result.RemovedManifest)
+                {
+                    uninstalledAgents++;
+                    totalRemovedDirs += result.RemovedDirectories;
+                }
+            }
+
+            bool allOk = failures.Count == 0;
+            string summary = allOk
+                ? $"Uninstalled {uninstalledAgents} agent(s), removed {totalRemovedDirs} directory(ies)."
+                : $"Uninstalled {uninstalledAgents} agent(s) with {failures.Count} failure(s): {string.Join(" | ", failures)}";
+            LogAppended?.Invoke($"[UNINSTALL] {summary}");
+
+            return new AllAgentsUninstallResult(allOk, uninstalledAgents, totalRemovedDirs, failures, summary);
         }
 
         /// <summary>

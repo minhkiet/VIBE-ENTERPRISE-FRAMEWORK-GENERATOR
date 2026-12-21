@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "tbcDuBdsEeQ=",
+  "dgSpecHash": "BIWtE/AHE7U=",
   "success": true,
-  "projectFilePath": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\vibe-setup-gui-wpf-tests\\CursorSetupWpf.Tests.csproj",
+  "projectFilePath": "C:\\Users\\ADM\\orca\\workspaces\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\hagfish\\vibe-setup-gui-wpf-tests\\CursorSetupWpf.Tests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\ADM\\.nuget\\packages\\microsoft.applicationinsights\\2.21.0\\microsoft.applicationinsights.2.21.0.nupkg.sha512",
     "C:\\Users\\ADM\\.nuget\\packages\\microsoft.codecoverage\\17.9.0\\microsoft.codecoverage.17.9.0.nupkg.sha512",

@@ -188,7 +188,7 @@ namespace CursorSetupWpf.ViewModels
         string _itemsUnitLabel = "", _agentTitle = "", _agentInstalledLabel = "", _agentNotInstalledLabel = "";
         string _installForAllAgentsLabel = "";
         string _agentHubTitle = "", _agentHubSubtitle = "", _agentSelectAllLabel = "", _agentDeselectAllLabel = "";
-        string _agentInstallSelectedLabel = "", _agentSyncSelectedLabel = "", _agentOpenFolderLabel = "", _agentDocsLabel = "";
+        string _agentInstallSelectedLabel = "", _agentSyncSelectedLabel = "", _agentCleanReinstallAllLabel = "", _agentUninstallAllLabel = "", _agentUninstallOneLabel = "", _agentOpenFolderLabel = "", _agentDocsLabel = "";
         string _utilitiesTitle = "", _utilitiesSubtitle = "", _skillImportTitle = "", _skillImportSubtitle = "";
         string _skillValidateLabel = "", _skillImportLabel = "", _skillWorkspaceLabel = "", _skillTargetLabel = "";
         string _skillRuntimeLabel = "", _skillBlockedLabel = "", _governanceToolsTitle = "", _openGovernanceLabel = "";
@@ -356,6 +356,9 @@ namespace CursorSetupWpf.ViewModels
         public string AgentDeselectAllLabel { get => _agentDeselectAllLabel; set => Set(ref _agentDeselectAllLabel, value); }
         public string AgentInstallSelectedLabel { get => _agentInstallSelectedLabel; set => Set(ref _agentInstallSelectedLabel, value); }
         public string AgentSyncSelectedLabel { get => _agentSyncSelectedLabel; set => Set(ref _agentSyncSelectedLabel, value); }
+        public string AgentCleanReinstallAllLabel { get => _agentCleanReinstallAllLabel; set => Set(ref _agentCleanReinstallAllLabel, value); }
+        public string AgentUninstallAllLabel { get => _agentUninstallAllLabel; set => Set(ref _agentUninstallAllLabel, value); }
+        public string AgentUninstallOneLabel { get => _agentUninstallOneLabel; set => Set(ref _agentUninstallOneLabel, value); }
         public string AgentOpenFolderLabel { get => _agentOpenFolderLabel; set => Set(ref _agentOpenFolderLabel, value); }
         public string AgentDocsLabel { get => _agentDocsLabel; set => Set(ref _agentDocsLabel, value); }
         public string UtilitiesTitle { get => _utilitiesTitle; set => Set(ref _utilitiesTitle, value); }
@@ -588,7 +591,18 @@ namespace CursorSetupWpf.ViewModels
         public string SummaryText { get => _summaryText; set => Set(ref _summaryText, value); }
 
         bool _isInstalling;
-        public bool IsInstalling { get => _isInstalling; set => Set(ref _isInstalling, value); }
+        public bool IsInstalling
+        {
+            get => _isInstalling;
+            set
+            {
+                if (Set(ref _isInstalling, value))
+                {
+                    OnPropertyChanged(nameof(CanInstall));
+                    CommandManager.InvalidateRequerySuggested();
+                }
+            }
+        }
 
         bool _isComplete;
         public bool IsComplete { get => _isComplete; set => Set(ref _isComplete, value); }
@@ -865,6 +879,9 @@ namespace CursorSetupWpf.ViewModels
             AgentDeselectAllLabel = LocalizationService.T("agent.deselect_all");
             AgentInstallSelectedLabel = LocalizationService.T("agent.install_selected");
             AgentSyncSelectedLabel = LocalizationService.T("agent.sync_selected");
+            AgentCleanReinstallAllLabel = LocalizationService.T("agent.clean_reinstall_all");
+            AgentUninstallAllLabel = LocalizationService.T("agent.uninstall_all");
+            AgentUninstallOneLabel = LocalizationService.T("agent.uninstall_one");
             AgentOpenFolderLabel = LocalizationService.T("agent.open_folder");
             AgentDocsLabel = LocalizationService.T("agent.docs");
 
@@ -981,6 +998,9 @@ namespace CursorSetupWpf.ViewModels
         public ICommand SelectAllAgentsCommand { get; }
         public ICommand DeselectAllAgentsCommand { get; }
         public ICommand InstallSelectedAgentsCommand { get; }
+        public ICommand CleanReinstallAllAgentsCommand { get; }
+        public ICommand UninstallAllAgentsCommand { get; }
+        public ICommand UninstallAgentCommand { get; }
         public ICommand SyncSelectedMcpCommand { get; }
         public ICommand OpenAgentFolderCommand { get; }
 
@@ -1187,6 +1207,9 @@ namespace CursorSetupWpf.ViewModels
             SelectAllAgentsCommand = new RelayCommand(_ => SetAllAgentsSelected(true));
             DeselectAllAgentsCommand = new RelayCommand(_ => SetAllAgentsSelected(false));
             InstallSelectedAgentsCommand = new AsyncRelayCommand(_ => InstallSelectedAgentsAsync());
+            CleanReinstallAllAgentsCommand = new AsyncRelayCommand(_ => CleanReinstallAllAgentsAsync(), _ => !IsInstalling && AvailableAgents.Count > 0);
+            UninstallAllAgentsCommand = new AsyncRelayCommand(_ => UninstallAllAgentsAsync(), _ => !IsInstalling && AvailableAgents.Count > 0);
+            UninstallAgentCommand = new AsyncRelayCommand(p => UninstallAgentAsync(p as AgentSelectionItem), p => !IsInstalling && p is AgentSelectionItem item && item.IsInstalled);
             SyncSelectedMcpCommand = new AsyncRelayCommand(_ => SyncSelectedMcpAsync());
             OpenAgentFolderCommand = new RelayCommand(OpenAgentFolder);
 
@@ -1445,6 +1468,7 @@ namespace CursorSetupWpf.ViewModels
             InstallPath = InstallPath,
             ForceOverwrite = ForceOverwrite,
             CleanInstall = CleanInstall,
+            BackupDirectory = BackupLocation,
             SkipCursorCheck = SkipCursorCheck,
             BuildMemory = BuildMemory,
             CompileKnowledge = CompileKnowledge,
@@ -2583,6 +2607,133 @@ namespace CursorSetupWpf.ViewModels
                 _toast.Success(AgentTitle, $"Installed for {selected.Count} selected Vibe Coder(s).");
             else
                 _toast.Warning(AgentTitle, $"Completed with {failures.Count} failure(s): {string.Join(" | ", failures)}");
+        }
+
+        public async Task CleanReinstallAllAgentsAsync()
+        {
+            if (AvailableAgents.Count == 0)
+            {
+                _toast.Warning(AgentTitle, "No Vibe Coders available.");
+                return;
+            }
+
+            if (!SuppressDialogs)
+            {
+                var confirm = MessageBox.Show(
+                    LocalizationService.T("agent.clean_reinstall_confirm_msg", AvailableAgents.Count),
+                    LocalizationService.T("agent.clean_reinstall_confirm_title"),
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+                if (confirm != MessageBoxResult.Yes) return;
+            }
+
+            SetAllAgentsSelected(true);
+            var config = BuildConfig();
+            config.CleanInstall = true;
+            config.ForceOverwrite = true;
+            var selections = BuildSelections();
+
+            IsInstalling = true;
+            var failures = new List<string>();
+            try
+            {
+                foreach (var agent in AvailableAgents)
+                {
+                    var result = await _installer.InstallForAgentAsync(
+                        agent.Agent, InstallPath, config, selections);
+                    if (!result.Success) failures.Add($"{agent.DisplayName}: {result.Message}");
+                }
+            }
+            finally
+            {
+                IsInstalling = false;
+            }
+
+            RefreshAgentStatus();
+            CheckMcpStatus();
+            RefreshBackups();
+            if (failures.Count == 0)
+                _toast.Success(AgentTitle, $"Clean reinstalled all {AvailableAgents.Count} Vibe Coder(s).");
+            else
+                _toast.Warning(AgentTitle, $"Completed with {failures.Count} failure(s): {string.Join(" | ", failures)}");
+        }
+
+        public async Task UninstallAllAgentsAsync()
+        {
+            if (AvailableAgents.Count == 0)
+            {
+                _toast.Warning(AgentTitle, "No Vibe Coders available.");
+                return;
+            }
+
+            if (!SuppressDialogs)
+            {
+                var confirm = MessageBox.Show(
+                    LocalizationService.T("agent.uninstall_all_confirm_msg", AvailableAgents.Count),
+                    LocalizationService.T("agent.uninstall_all_confirm_title"),
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+                if (confirm != MessageBoxResult.Yes) return;
+            }
+
+            IsInstalling = true;
+            AllAgentsUninstallResult result;
+            try
+            {
+                result = await _installer.UninstallForAllAgentsAsync(InstallPath, BackupLocation);
+            }
+            finally
+            {
+                IsInstalling = false;
+            }
+
+            RefreshAgentStatus();
+            CheckMcpStatus();
+            RefreshBackups();
+
+            if (!result.Success)
+                _toast.Warning(AgentTitle, LocalizationService.T("agent.uninstall_failed", string.Join(" | ", result.Failures)));
+            else if (result.UninstalledAgents == 0)
+                _toast.Info(AgentTitle, LocalizationService.T("agent.uninstall_all_none"));
+            else
+                _toast.Success(AgentTitle, LocalizationService.T("agent.uninstall_all_success", result.UninstalledAgents));
+        }
+
+        public async Task UninstallAgentAsync(AgentSelectionItem? agent)
+        {
+            if (agent == null) return;
+
+            if (!SuppressDialogs)
+            {
+                var confirm = MessageBox.Show(
+                    LocalizationService.T("agent.uninstall_one_confirm_msg", agent.DisplayName, agent.InstallPath),
+                    LocalizationService.T("agent.uninstall_one_confirm_title"),
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Warning);
+                if (confirm != MessageBoxResult.Yes) return;
+            }
+
+            IsInstalling = true;
+            AgentUninstallResult result;
+            try
+            {
+                result = await _installer.UninstallForAgentAsync(agent.Agent, InstallPath, BackupLocation);
+            }
+            finally
+            {
+                IsInstalling = false;
+            }
+
+            RefreshAgentStatus();
+            CheckMcpStatus();
+            RefreshBackups();
+
+            if (!result.Success)
+                _toast.Error(AgentTitle, LocalizationService.T("agent.uninstall_failed", result.Message));
+            else if (result.RemovedDirectories == 0 && !result.RemovedManifest)
+                _toast.Info(AgentTitle, LocalizationService.T("agent.uninstall_one_none", agent.DisplayName));
+            else
+                _toast.Success(AgentTitle, LocalizationService.T("agent.uninstall_one_success", agent.DisplayName));
         }
 
         async Task SyncSelectedMcpAsync()

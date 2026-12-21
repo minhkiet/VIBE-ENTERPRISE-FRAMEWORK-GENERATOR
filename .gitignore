@@ -132,3 +132,9 @@ lerna-debug.log*
 /cursor-setup-gui-wpf/obj
 /vibe-setup-gui-wpf/bin
 /vibe-setup-gui-wpf/obj
+
+  --- Vendored Prompting UI MCP build/runtime artifacts ---
+tools/prompting-ui-mcp/node_modules/
+tools/prompting-ui-mcp/mcp/node_modules/
+tools/prompting-ui-mcp/.next/
+tools/prompting-ui-mcp/.studio/

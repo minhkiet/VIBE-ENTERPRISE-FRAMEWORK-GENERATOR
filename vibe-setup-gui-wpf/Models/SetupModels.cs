@@ -310,6 +310,28 @@ namespace CursorSetupWpf.Models
                 Args = "mcp/file_server.py",
                 Cwd = "${CURSOR_PROJECT}",
                 ToolCount = 9
+            },
+            new McpServerStatus
+            {
+                Name = "prompting-catalog",
+                DisplayName = "Prompting UI Catalog",
+                Description = "Offline UI pattern catalog — 37 layouts, 161 specimens, 29 App Kits, 15 templates (EN/VI)",
+                ServerKey = "prompting-catalog",
+                Command = "node",
+                Args = "tools/prompting-ui-mcp/mcp/catalog.mjs",
+                Cwd = "${CURSOR_PROJECT}/tools/prompting-ui-mcp",
+                ToolCount = 4
+            },
+            new McpServerStatus
+            {
+                Name = "prompting-studio",
+                DisplayName = "Prompting UI Studio",
+                Description = "3-device UI capture, viewport density metrics, flow runner, and Impeccable + mobile checks",
+                ServerKey = "prompting-studio",
+                Command = "node",
+                Args = "tools/prompting-ui-mcp/mcp/studio.mjs",
+                Cwd = "${CURSOR_PROJECT}/tools/prompting-ui-mcp",
+                ToolCount = 11
             }
         };
     }

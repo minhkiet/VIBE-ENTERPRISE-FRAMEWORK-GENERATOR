@@ -38,6 +38,7 @@ Instead of starting every coding session from zero and falling into generic "AI 
 | **Agent Personas** | 18 specialized roles | `.cursor/AGENTS.md` |
 | **ECC Integration** | 68 agents, 292 skills, 94 commands | [ECC v2.2.2](https://github.com/affaan-m/ECC) |
 | **REA Integration** | Universal reverse engineering & decompilation | [morluto/rea v6.4.0](https://github.com/morluto/rea) |
+| **Prompting UI MCP** | Offline UI catalog (37 layouts, 161 specimens, 29 App Kits) + 3-device visual capture & Impeccable/mobile gate | [huybndc/prompting-ui-mcp v0.2.0](https://github.com/huybndc/prompting-ui-mcp) (`tools/prompting-ui-mcp/`) |
 | **gflow-cli MCP** | Optional Google Flow image/video tools (Nano Banana 2.1, Imagen 4, Veo 3.1) | `python tools/mcp_config_generator.py --add gflow` |
 | **VBS Security Scanner** | 21 cross-language vulnerability rules + SCA | `.cursor/skills/sec_reverse-engineer-anything/` |
 | **Python Library** | 14 modules + 6 utility suites | `vibe_framework/` |
@@ -210,6 +211,26 @@ python tools/mcp_config_generator.py --target codex --add gflow
 ```
 
 Sau khi đăng ký, restart vibe tool để MCP server xuất hiện. Generate tools cần `gflow auth login`; chế độ read-only dùng `--target codex --add gflow-readonly`.
+
+### 1.2 UI Pattern Catalog & Visual Studio (`prompting-ui-mcp`)
+
+Framework tích hợp [huybndc/prompting-ui-mcp](https://github.com/huybndc/prompting-ui-mcp) (`v0.2.0`, Apache-2.0) tại `tools/prompting-ui-mcp/` với hai stdio MCP server và một CLI gate:
+
+- `prompting-catalog` (`tools/prompting-ui-mcp/mcp/catalog.mjs`): tra cứu offline 37 layouts, 161 React specimens, 29 App Kits, 15 templates/gu và 12 UI resources bằng tiếng Việt hoặc tiếng Anh (`ui_search`, `ui_recommend`, `ui_get`, `ui_kit`).
+- `prompting-studio` (`tools/prompting-ui-mcp/mcp/studio.mjs`): chụp màn hình 3 thiết bị (`iphone`, `ipad`, `desktop`), đo mật độ viewport, chạy luồng Playwright và quét kỹ thuật bằng Impeccable + mobile checks (`studio_capture`, `studio_check`, `studio_review`, `studio_coverage`, `studio_run_flow`, `studio_review_queue`). Chạy standalone không cần Next.js dev server trên Node.js >= 22.15 (khuyến nghị Node 24).
+- CLI Gate: `node tools/prompting-ui-mcp/mcp/studio-gate.mjs --url http://127.0.0.1:5173/dashboard --fail-on error`.
+
+```powershell
+# Cài nhanh phụ thuộc nhẹ cho prompting-catalog (offline)
+.\tools\prompting-ui-mcp\setup-prompting-ui.ps1
+
+# Hoặc cài đầy đủ cho cả prompting-studio + Chromium headless shell
+.\tools\prompting-ui-mcp\setup-prompting-ui.ps1 -Full
+
+# Đăng ký cả hai MCP server qua generator
+python tools/mcp_config_generator.py --add prompting-ui
+python tools/mcp_config_generator.py --target codex --add prompting-ui
+```
 
 ### 2. Danh Sách Slash Commands Thông Dụng Trong IDE
 

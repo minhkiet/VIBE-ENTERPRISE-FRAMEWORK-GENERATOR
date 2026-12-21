@@ -60,6 +60,22 @@
         "WORKSPACE_ROOT": "${workspaceFolder}"
       },
       "description": "gflow-cli MCP - Google Flow image/video generation (Nano Banana 2.1, Imagen 4, Veo 3.1). Run 'gflow auth login --browser chrome' once."
+    },
+    "prompting-catalog": {
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/tools/prompting-ui-mcp/mcp/catalog.mjs"
+      ],
+      "cwd": "${workspaceFolder}/tools/prompting-ui-mcp",
+      "description": "Prompting UI Catalog MCP - Offline search for 37 layouts, 161 specimens, 29 App Kits, 15 gu/templates and 12 UI resources (EN/VI)"
+    },
+    "prompting-studio": {
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/tools/prompting-ui-mcp/mcp/studio.mjs"
+      ],
+      "cwd": "${workspaceFolder}/tools/prompting-ui-mcp",
+      "description": "Prompting UI Studio MCP - 3-device visual capture, density metrics, flow runner, and Impeccable + mobile checks (Node >= 22.15 standalone or PROMPTING_URL)"
     }
   }
 }

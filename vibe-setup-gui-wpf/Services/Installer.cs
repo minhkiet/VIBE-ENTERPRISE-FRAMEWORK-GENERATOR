@@ -298,6 +298,33 @@ namespace CursorSetupWpf.Services
                     "build_context", "dump_context"
                 }
             ),
+            // prompting-catalog - vendored Prompting UI Catalog MCP (Node.js stdio)
+            (
+                "prompting-catalog",
+                null,
+                null,
+                "Prompting UI Catalog",
+                "Offline UI pattern catalog: 37 layouts, 161 React specimens, 29 App Kits, 15 gu/templates and 12 UI resources (EN/VI).",
+                new[]
+                {
+                    "ui_search", "ui_recommend", "ui_get", "ui_kit"
+                }
+            ),
+            // prompting-studio - vendored Prompting UI Studio MCP (Node.js stdio)
+            (
+                "prompting-studio",
+                null,
+                null,
+                "Prompting UI Studio",
+                "3-device visual capture (iPhone/iPad/Desktop), viewport density metrics, flow runner, and Impeccable + mobile UI checks.",
+                new[]
+                {
+                    "studio_list_apps", "studio_list_screens", "studio_capture",
+                    "studio_delete", "studio_coverage", "studio_run_flow",
+                    "studio_upload", "studio_review", "studio_get_screen",
+                    "studio_review_queue", "studio_check"
+                }
+            ),
         };
 
         static readonly string[] LegacyMcpKeys = { "framework", "autopilot", "memory" };
@@ -1240,6 +1267,36 @@ namespace CursorSetupWpf.Services
                             {
                                 ["WORKSPACE_ROOT"] = installPath
                             },
+                            ["description"] = entry.Description,
+                        };
+                    }
+                    // prompting-catalog / prompting-studio MCP - vendored Node.js stdio servers
+                    else if (entry.ServerKey == "prompting-catalog" || entry.ServerKey == "prompting-studio")
+                    {
+                        string scriptName = entry.ServerKey == "prompting-catalog" ? "catalog.mjs" : "studio.mjs";
+                        string promptingCwd = Path.Combine(installPath, "tools", "prompting-ui-mcp");
+                        string promptingScript = Path.Combine(promptingCwd, "mcp", scriptName);
+                        if (!File.Exists(promptingScript))
+                        {
+                            string parentDir = Path.GetDirectoryName(installPath.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)) ?? "";
+                            string candidateCwd = Path.Combine(parentDir, "tools", "prompting-ui-mcp");
+                            string candidateScript = Path.Combine(candidateCwd, "mcp", scriptName);
+                            if (File.Exists(candidateScript))
+                            {
+                                promptingCwd = candidateCwd;
+                                promptingScript = candidateScript;
+                            }
+                        }
+                        if (!File.Exists(promptingScript))
+                        {
+                            // Never register a server whose entrypoint does not exist.
+                            continue;
+                        }
+                        servers[entry.ServerKey] = new Dictionary<string, object>
+                        {
+                            ["command"] = "node",
+                            ["args"] = new[] { promptingScript },
+                            ["cwd"] = promptingCwd,
                             ["description"] = entry.Description,
                         };
                     }

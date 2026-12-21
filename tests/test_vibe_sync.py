@@ -163,6 +163,20 @@ class VibeSyncSafetyTests(unittest.TestCase):
         self.assertTrue(payload["dry_run"])
         self.assertFalse((self.workspace / ".cursor" / "plugins").exists())
 
+    def test_orca_and_t3_sync_and_detect(self) -> None:
+        report = self.engine.sync(tools=[VibeTool.ORCA, VibeTool.T3], force=True)
+
+        self.assertEqual(report.errors, [])
+        self.assertTrue((self.workspace / ".orca" / "AGENTS.md").exists())
+        self.assertTrue((self.workspace / ".orca" / "rules").is_dir())
+        self.assertTrue((self.workspace / ".t3" / "AGENTS.md").exists())
+        self.assertTrue((self.workspace / ".t3" / "rules").is_dir())
+
+        orca_status = self.engine.detector.detect_tool(VibeTool.ORCA)
+        t3_status = self.engine.detector.detect_tool(VibeTool.T3)
+        self.assertTrue(orca_status.detected)
+        self.assertTrue(t3_status.detected)
+
 
 if __name__ == "__main__":
     unittest.main()

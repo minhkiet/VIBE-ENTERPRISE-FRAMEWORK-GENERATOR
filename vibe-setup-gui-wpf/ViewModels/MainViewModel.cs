@@ -923,6 +923,8 @@ namespace CursorSetupWpf.ViewModels
                     OnPropertyChanged(nameof(IsCodexSelected));
                     OnPropertyChanged(nameof(IsCursorSelected));
                     OnPropertyChanged(nameof(IsAntigravitySelected));
+                    OnPropertyChanged(nameof(IsOrcaSelected));
+                    OnPropertyChanged(nameof(IsT3Selected));
                     OnPropertyChanged(nameof(IsWindsurfSelected));
                     OnPropertyChanged(nameof(IsClineSelected));
                     OnPropertyChanged(nameof(IsRooSelected));
@@ -941,6 +943,8 @@ namespace CursorSetupWpf.ViewModels
         public bool IsClaudeCodeSelected => SelectedAgent?.Agent == CursorSetupWpf.Services.TargetAgent.ClaudeCode;
         public bool IsGrokSelected => SelectedAgent?.Agent == CursorSetupWpf.Services.TargetAgent.Grok;
         public bool IsAntigravitySelected => SelectedAgent?.Agent == CursorSetupWpf.Services.TargetAgent.Antigravity;
+        public bool IsOrcaSelected => SelectedAgent?.Agent == CursorSetupWpf.Services.TargetAgent.Orca;
+        public bool IsT3Selected => SelectedAgent?.Agent == CursorSetupWpf.Services.TargetAgent.T3;
         public bool IsWindsurfSelected => SelectedAgent?.Agent == CursorSetupWpf.Services.TargetAgent.Windsurf;
         public bool IsClineSelected => SelectedAgent?.Agent == CursorSetupWpf.Services.TargetAgent.Cline;
         public bool IsRooSelected => SelectedAgent?.Agent == CursorSetupWpf.Services.TargetAgent.Roo;

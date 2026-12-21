@@ -30,6 +30,8 @@ namespace CursorSetupWpf.Services
         Zed,        // Zed AI Editor
         Copilot,    // GitHub Copilot
         Antigravity, // Antigravity
+        Orca,        // Orca (Agent Development Environment)
+        T3,          // T3 Code
     }
 
     /// <summary>
@@ -57,6 +59,8 @@ namespace CursorSetupWpf.Services
             { ".factory", new[] { "droids", "skills" } },
             { ".vibe", new[] { "skills", "rules", "agents", "commands", "prompts", "workflows", "templates", "config" } },
             { ".agents", new[] { "skills", "rules", "workflows" } },
+            { ".orca", new[] { "skills", "rules", "agents", "hooks", "mcp" } },
+            { ".t3", new[] { "skills", "rules", "agents", "workflows", "mcp" } },
             { ".github", new[] { "copilot", "prompts", "instructions", "agents" } },
             { ".vscode", new[] { "settings.json", "tasks.json", "extensions.json" } },
         };
@@ -78,6 +82,8 @@ namespace CursorSetupWpf.Services
             { "Zed", ".zed" },
             { "Copilot", ".github/copilot" },
             { "Antigravity", ".gemini/skills" },
+            { "Orca", ".orca/skills" },
+            { "T3", ".t3/skills" },
         };
 
         // Rules directories per agent
@@ -94,6 +100,8 @@ namespace CursorSetupWpf.Services
             { "Roo", ".roo/rules" },
             { "KimiCode", ".vibe/rules" },
             { "Antigravity", ".gemini/rules" },
+            { "Orca", ".orca/rules" },
+            { "T3", ".t3/rules" },
         };
     }
 
@@ -611,6 +619,58 @@ namespace CursorSetupWpf.Services
                 Description = "Next-gen vibe coding tool",
                 Icon = "\uE8B7",
             },
+            // Orca
+            new AgentInstallConfig
+            {
+                Agent = TargetAgent.Orca,
+                Name = "Orca",
+                SkillsPath = ".orca/skills",
+                RulesPath = ".orca/rules",
+                AgentsPath = ".orca/agents",
+                GlobalRoot = ".orca",
+                // Orca keeps its home in ~/.orca and shares skills/rules/agents via ~/.agents.
+                CategoryTargets = new()
+                {
+                    ["skills"] = new[] { ".orca/skills", ".agents/skills" },
+                    ["rules"] = new[] { ".orca/rules", ".agents/rules" },
+                    ["agents"] = new[] { ".orca/agents", ".agents/agents" },
+                    ["hooks"] = new[] { ".orca/hooks" },
+                    ["mcp"] = new[] { ".orca/mcp" },
+                },
+                GatePrefix = "OR",
+                EnvVars = new[] { "ORCA_WORKSPACE_ROOT", "ORCA_USER_DATA_PATH", "ORCA_PROJECT_ROOT" },
+                InstallUrl = "https://github.com/stablyai/orca",
+                SupportsMcp = true,
+                SupportsRules = true,
+                Description = "Agent Development Environment for parallel AI coding workflows",
+                Icon = "\uE8B7",
+            },
+            // T3 Code
+            new AgentInstallConfig
+            {
+                Agent = TargetAgent.T3,
+                Name = "T3 Code",
+                SkillsPath = ".t3/skills",
+                RulesPath = ".t3/rules",
+                AgentsPath = ".t3/agents",
+                GlobalRoot = ".t3",
+                // T3 Code keeps its home in ~/.t3 and shares skills/rules/agents via ~/.agents.
+                CategoryTargets = new()
+                {
+                    ["skills"] = new[] { ".t3/skills", ".agents/skills" },
+                    ["rules"] = new[] { ".t3/rules", ".agents/rules" },
+                    ["agents"] = new[] { ".t3/agents", ".agents/agents" },
+                    ["workflows"] = new[] { ".t3/workflows" },
+                    ["mcp"] = new[] { ".t3/mcp" },
+                },
+                GatePrefix = "T3",
+                EnvVars = new[] { "T3_CODE", "T3CODE_HOME", "T3_WORKSPACE_ROOT" },
+                InstallUrl = "https://github.com/pingdotgg/t3code",
+                SupportsMcp = true,
+                SupportsRules = true,
+                Description = "Multi-provider GUI control plane for AI coding agents",
+                Icon = "\uE8B7",
+            },
         };
 
     public async Task RunInstallationAsync(SetupConfig config, List<CategorySelection> selections)
@@ -1062,6 +1122,8 @@ namespace CursorSetupWpf.Services
                 // Claude Code reads user-scope servers from ~/.claude.json.
                 TargetAgent.ClaudeCode => Path.Combine(home, ".claude.json"),
                 TargetAgent.Antigravity => Path.Combine(home, ".gemini", "antigravity", "mcp.json"),
+                TargetAgent.Orca => Path.Combine(home, ".orca", "mcp.json"),
+                TargetAgent.T3 => Path.Combine(home, ".t3", "mcp.json"),
                 TargetAgent.Windsurf => Path.Combine(home, ".codeium", "windsurf", "mcp_config.json"),
                 TargetAgent.Cline => Path.Combine(appData, "Code", "User", "globalStorage", "saoudrizwan.claude-dev", "settings", "cline_mcp_settings.json"),
                 TargetAgent.Roo => Path.Combine(appData, "Code", "User", "globalStorage", "rooveterinaryinc.roo-cline", "settings", "cline_mcp_settings.json"),
@@ -1081,6 +1143,8 @@ namespace CursorSetupWpf.Services
             {
                 TargetAgent.ClaudeCode => Path.Combine(home, ".claude", "settings.json"),
                 TargetAgent.Antigravity => Path.Combine(home, ".gemini", "antigravity", "hooks.json"),
+                TargetAgent.Orca => Path.Combine(home, ".orca", "hooks.json"),
+                TargetAgent.T3 => Path.Combine(home, ".t3", "hooks.json"),
                 _ => Path.Combine(home, ".cursor", "hooks.json"),
             };
         }
@@ -2178,6 +2242,14 @@ DEFINE → PLAN → BUILD → TEST → REVIEW → SHIP",
             if (Environment.GetEnvironmentVariable("CLAUDE_IDE") != null ||
                 Environment.GetEnvironmentVariable("CLAUDE_API_KEY") != null)
                 return TargetAgent.ClaudeCode;
+            if (Environment.GetEnvironmentVariable("ORCA_WORKSPACE_ROOT") != null ||
+                Environment.GetEnvironmentVariable("ORCA_USER_DATA_PATH") != null ||
+                Environment.GetEnvironmentVariable("ORCA_PROJECT_ROOT") != null)
+                return TargetAgent.Orca;
+            if (Environment.GetEnvironmentVariable("T3_CODE") != null ||
+                Environment.GetEnvironmentVariable("T3CODE_HOME") != null ||
+                Environment.GetEnvironmentVariable("T3_WORKSPACE_ROOT") != null)
+                return TargetAgent.T3;
             if (Environment.GetEnvironmentVariable("GROK_API_KEY") != null)
                 return TargetAgent.Grok;
             return TargetAgent.Cursor; // default to Cursor

@@ -283,6 +283,10 @@ public class CleanInstallTests
             "agent.uninstall_one_success",
             "agent.uninstall_one_none",
             "agent.uninstall_failed",
+            "vibe_tool.orca",
+            "vibe_tool.orca_desc",
+            "vibe_tool.t3",
+            "vibe_tool.t3_desc",
         };
 
         foreach (string lang in new[] { "vi", "en" })
@@ -295,5 +299,69 @@ public class CleanInstallTests
                 Assert.IsFalse(string.IsNullOrWhiteSpace(val), $"Empty localization key '{key}' for '{lang}'.");
             }
         }
+    }
+
+    [TestMethod]
+    public async Task OrcaAndT3_AreRegisteredInCatalogWithExpectedPathsAndUninstallCleanly()
+    {
+        var orca = Installer.GetAgentConfig(TargetAgent.Orca);
+        var t3 = Installer.GetAgentConfig(TargetAgent.T3);
+
+        Assert.IsNotNull(orca);
+        Assert.IsNotNull(t3);
+        Assert.AreEqual("Orca", orca!.Name);
+        Assert.AreEqual("T3 Code", t3!.Name);
+        Assert.AreEqual(".orca", orca.GlobalRoot);
+        Assert.AreEqual(".t3", t3.GlobalRoot);
+        Assert.IsTrue(orca.SupportsMcp);
+        Assert.IsTrue(t3.SupportsMcp);
+        Assert.IsTrue(orca.SupportsRules);
+        Assert.IsTrue(t3.SupportsRules);
+
+        string installBase = Path.Combine(_tempRoot, "orca-t3-profile");
+        string backupDir = Path.Combine(_tempRoot, "backups");
+
+        Assert.AreEqual(Path.Combine(installBase, ".orca"), Installer.GetAgentRoot(TargetAgent.Orca, installBase));
+        Assert.AreEqual(Path.Combine(installBase, ".t3"), Installer.GetAgentRoot(TargetAgent.T3, installBase));
+        Assert.IsTrue(Installer.GetMcpConfigPath(TargetAgent.Orca).EndsWith(Path.Combine(".orca", "mcp.json"), StringComparison.OrdinalIgnoreCase));
+        Assert.IsTrue(Installer.GetMcpConfigPath(TargetAgent.T3).EndsWith(Path.Combine(".t3", "mcp.json"), StringComparison.OrdinalIgnoreCase));
+        Assert.IsTrue(Installer.GetHooksConfigPath(TargetAgent.Orca).EndsWith(Path.Combine(".orca", "hooks.json"), StringComparison.OrdinalIgnoreCase));
+        Assert.IsTrue(Installer.GetHooksConfigPath(TargetAgent.T3).EndsWith(Path.Combine(".t3", "hooks.json"), StringComparison.OrdinalIgnoreCase));
+
+        CollectionAssert.AreEquivalent(
+            new[] { Path.Combine(installBase, ".orca", "skills"), Path.Combine(installBase, ".agents", "skills") },
+            Installer.ResolveCategoryTargets(orca, installBase, "skills", isCategory: true));
+        CollectionAssert.AreEquivalent(
+            new[] { Path.Combine(installBase, ".t3", "skills"), Path.Combine(installBase, ".agents", "skills") },
+            Installer.ResolveCategoryTargets(t3, installBase, "skills", isCategory: true));
+
+        // Populate both agents and verify uninstalling Orca preserves shared .agents/skills while T3 remains installed
+        string orcaSkill = Path.Combine(installBase, ".orca", "skills", "s1", "SKILL.md");
+        string orcaManifest = Path.Combine(installBase, ".orca", "agent-manifest.json");
+        string t3Skill = Path.Combine(installBase, ".t3", "skills", "s2", "SKILL.md");
+        string t3Manifest = Path.Combine(installBase, ".t3", "agent-manifest.json");
+        string sharedSkill = Path.Combine(installBase, ".agents", "skills", "shared", "SKILL.md");
+
+        foreach (string p in new[] { orcaSkill, t3Skill, sharedSkill })
+            Directory.CreateDirectory(Path.GetDirectoryName(p)!);
+        await File.WriteAllTextAsync(orcaSkill, "# orca");
+        await File.WriteAllTextAsync(orcaManifest, "{\"agent\":\"orca\"}");
+        await File.WriteAllTextAsync(t3Skill, "# t3");
+        await File.WriteAllTextAsync(t3Manifest, "{\"agent\":\"t3\"}");
+        await File.WriteAllTextAsync(sharedSkill, "# shared");
+
+        var installer = new Installer();
+        var orcaUninstall = await installer.UninstallForAgentAsync(TargetAgent.Orca, installBase, backupDir);
+        Assert.IsTrue(orcaUninstall.Success);
+        Assert.IsTrue(orcaUninstall.RemovedManifest);
+        Assert.IsFalse(Directory.Exists(Path.Combine(installBase, ".orca", "skills")));
+        Assert.IsTrue(File.Exists(sharedSkill));
+        Assert.IsTrue(File.Exists(t3Manifest));
+
+        var t3Uninstall = await installer.UninstallForAgentAsync(TargetAgent.T3, installBase, backupDir);
+        Assert.IsTrue(t3Uninstall.Success);
+        Assert.IsTrue(t3Uninstall.RemovedManifest);
+        Assert.IsFalse(Directory.Exists(Path.Combine(installBase, ".t3", "skills")));
+        Assert.IsFalse(Directory.Exists(Path.Combine(installBase, ".agents", "skills")));
     }
 }

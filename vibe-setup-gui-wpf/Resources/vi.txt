@@ -638,6 +638,10 @@ vibe_tool.roo=Roo Code
 vibe_tool.roo_desc=Trợ lý coding linh hoạt cho VSCode
 vibe_tool.aider=Aider
 vibe_tool.aider_desc=Công cụ CLI cho pair programming với AI
+vibe_tool.orca=Orca
+vibe_tool.orca_desc=Môi trường điều phối AI coding agent đa worktree song song
+vibe_tool.t3=T3 Code
+vibe_tool.t3_desc=Giao diện điều phối đa nhà cung cấp AI coding agent
 
 # evondev-ui-ux Skill
 evondev.title=UI/UX Design

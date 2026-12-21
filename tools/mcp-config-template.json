@@ -70,12 +70,24 @@
         "PYTHONPATH": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR"
       },
       "description": "Code Graph MCP - scan project dependencies and find related files"
+    },
+    "prompting-catalog": {
+      "command": "node",
+      "args": ["D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\tools\\prompting-ui-mcp\\mcp\\catalog.mjs"],
+      "cwd": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\tools\\prompting-ui-mcp",
+      "description": "Prompting UI Catalog MCP - offline search for 37 layouts, 161 specimens, 29 App Kits, 15 templates and 12 UI resources (EN/VI)"
+    },
+    "prompting-studio": {
+      "command": "node",
+      "args": ["D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\tools\\prompting-ui-mcp\\mcp\\studio.mjs"],
+      "cwd": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\tools\\prompting-ui-mcp",
+      "description": "Prompting UI Studio MCP - 3-device capture, density metrics, flow runner, and Impeccable + mobile UI checks"
     }
   },
   "_meta": {
     "version": "1.0.0",
     "framework_version": "4.10.0",
-    "total_tools": 50,
-    "description": "Vibe Enterprise Framework MCP stack - registry + autopilot + memory + REA + code graph + Pinterest image search + file operations"
+    "total_tools": 65,
+    "description": "Vibe Enterprise Framework MCP stack - registry + autopilot + memory + REA + code graph + Pinterest image search + file operations + Prompting UI (Catalog & Studio)"
   }
 }

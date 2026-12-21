@@ -6,6 +6,19 @@
 
 ## v4.10.0 — 2026-11-25
 
+### Prompting UI MCP Integration (`huybndc/prompting-ui-mcp` v0.2.0)
+
+Tích hợp bổ sung [huybndc/prompting-ui-mcp](https://github.com/huybndc/prompting-ui-mcp) (`v0.2.0`, commit `d6d37038`, Apache-2.0) vào framework:
+
+| Thành phần | Chi tiết | Vị trí |
+|------------|----------|--------|
+| **Vendor Core** | Catalog (37 layouts, 161 specimens, 29 App Kits, 15 templates/gu, 12 resources) + Studio standalone + CLI gate | `tools/prompting-ui-mcp/`, `SYNC.md`, `setup-prompting-ui.ps1` |
+| **MCP Servers** | `prompting-catalog` (4 tools) và `prompting-studio` (11 tools) qua stdio | `mcp/mcp_config.json`, `tools/mcp-config-template.json`, `tools/mcp_config_generator.py`, `.cursor/mcp.json`, `.codex/config.toml` |
+| **Skill & Discovery** | Bridge skill `ui_prompting-ui`, command `cmd_prompting-ui`, đăng ký `SkillRegistry` + `CrossAgentSkillDiscovery` + `cross_agent.py` | `vibe-code-framework/03-skills/ui_prompting-ui/`, `.cursor/skills/`, `.agents/skills/`, `.claude/skills/` |
+| **Setup GUI & ZIP** | Đăng ký trong `DefaultMcpServers`, `Installer.cs` (bỏ qua an toàn khi thiếu entrypoint), `ScriptGeneratorService.cs`, stage vào `build-zip.ps1` | `vibe-setup-gui-wpf/` |
+
+---
+
 ### Setup GUI & Packaging Refresh
 
 Bump installer, packager, localization, and MCP template to 4.10.0. The ZIP metadata now reports the real archive file count after MCP scripts and the `vibe_framework` package are staged, so the published build descriptor always matches the delivered artifact.

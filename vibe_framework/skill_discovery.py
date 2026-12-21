@@ -161,6 +161,27 @@ class SkillRegistry:
                 ],
             ),
             SkillMetadata(
+                name="prompting-ui",
+                version="0.2.0",
+                description=(
+                    "Prompting UI MCP (prompting-catalog + prompting-studio + studio-gate): "
+                    "offline search for 37 layouts, 161 React specimens, 29 App Kits, 3-device "
+                    "capture, density budgets, and Impeccable + mobile UI checks"
+                ),
+                tags=[
+                    "frontend", "ui", "mcp", "prompting-ui", "prompting-catalog",
+                    "prompting-studio", "specimens", "app-kit", "visual-check"
+                ],
+                path=".cursor/skills/ui_prompting-ui/SKILL.md",
+                pre_review_sections=["catalog-search", "taste-contract"],
+                post_review_sections=["studio-capture", "studio-check", "studio-review"],
+                trigger_keywords=[
+                    "prompting-ui", "/prompting-ui", "prompting-catalog", "prompting-studio",
+                    "ui_search", "ui_get", "ui_kit", "studio_capture", "studio_check",
+                    "studio-gate", "app kit", "specimen", "ngân sách mật độ", "hợp đồng gu"
+                ],
+            ),
+            SkillMetadata(
                 name="full-output",
                 version="1.0.0",
                 description="Ensure full implementation without truncation",
@@ -1275,6 +1296,7 @@ class CrossAgentSkillDiscovery:
         "karpathy-coding",
         "frontend-taste",
         "frontend-review",
+        "prompting-ui",
         "full-output",
         "security-review",
         "reverse-engineer-anything",
@@ -1303,6 +1325,7 @@ class CrossAgentSkillDiscovery:
             "pixelrag",
             "visual-explainer",
             "open-design",
+            "prompting-ui",
             "skill-installer",
             "reverse-engineer-anything",
         ],
@@ -1314,11 +1337,13 @@ class CrossAgentSkillDiscovery:
             "payos",
             "pay2s",
             "bct-compliance",
+            "prompting-ui",
             "reverse-engineer-anything",
         ],
         "claude-code": [
             "claude-specific",
             "bct-compliance",
+            "prompting-ui",
         ],
         "grok": [
             "grok-specific",

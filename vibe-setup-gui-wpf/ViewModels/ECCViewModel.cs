@@ -265,6 +265,8 @@ namespace CursorSetupWpf.ViewModels
                         "roo" => "R",
                         "copilot" => "CP",
                         "aider" => "AI",
+                        "orca" => "OR",
+                        "t3" => "T3",
                         _ => "CX",
                     },
                 });
@@ -292,6 +294,8 @@ namespace CursorSetupWpf.ViewModels
             AddHarness("copilot", ".github", "ecc.harness_copilot_desc");
             AddHarness("aider", ".aider.conf.yml", "vibe_tool.aider_desc");
             AddHarness("codex", ".codex", "ecc.harness_codex_desc");
+            AddHarness("orca", ".orca", "vibe_tool.orca_desc");
+            AddHarness("t3", ".t3", "vibe_tool.t3_desc");
         }
 
         void AddHarness(string toolId, string installPath, string descriptionKey)

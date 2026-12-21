@@ -43,6 +43,8 @@ class VibeTool(str, Enum):
     COPILOT = "copilot"
     AIDER = "aider"
     CODEX = "codex"
+    ORCA = "orca"
+    T3 = "t3"
 
 
 @dataclass
@@ -187,6 +189,30 @@ TOOL_SPECS: dict[VibeTool, ToolSpec] = {
         dir_markers=[".codex"],
         plugins_dir=".codex/plugins",
         global_plugins_dir=".codex/plugins",
+    ),
+    VibeTool.ORCA: ToolSpec(
+        tool=VibeTool.ORCA,
+        display_name="Orca",
+        primary_config=".orca/AGENTS.md",
+        rules_dir=".orca/rules",
+        skills_dir=".orca/skills",
+        gate_prefix="OR",
+        env_vars=["ORCA_WORKSPACE_ROOT", "ORCA_USER_DATA_PATH", "ORCA_PROJECT_ROOT"],
+        dir_markers=[".orca"],
+        plugins_dir=".orca/plugins",
+        global_plugins_dir=".orca/plugins",
+    ),
+    VibeTool.T3: ToolSpec(
+        tool=VibeTool.T3,
+        display_name="T3 Code",
+        primary_config=".t3/AGENTS.md",
+        rules_dir=".t3/rules",
+        skills_dir=".t3/skills",
+        gate_prefix="T3",
+        env_vars=["T3_CODE", "T3CODE_HOME", "T3_WORKSPACE_ROOT"],
+        dir_markers=[".t3"],
+        plugins_dir=".t3/plugins",
+        global_plugins_dir=".t3/plugins",
     ),
 }
 
@@ -434,6 +460,18 @@ class VibeSyncEngine:
                 "- Treat `AGENTS.md` as the repository-wide source of truth for agent instructions.",
                 "- Keep `.codex/` configuration minimal and prefer native workspace permissions.",
                 "- Use `python -m vibe_framework warm` when the context index needs a refresh.",
+            ])
+        elif tool == VibeTool.ORCA:
+            lines.extend([
+                "- Orca orchestrates parallel AI coding agents inside isolated Git worktrees.",
+                "- Shared skills and rules live in `.orca/` and `.agents/`.",
+                "- Keep worktree edits scoped and verified before merging back.",
+            ])
+        elif tool == VibeTool.T3:
+            lines.extend([
+                "- T3 Code manages multi-provider AI coding agent sessions from a unified control plane.",
+                "- Shared skills, rules, and workflows live in `.t3/` and `.agents/`.",
+                "- Verify changes with automated test commands before finishing.",
             ])
         else:
             lines.extend([

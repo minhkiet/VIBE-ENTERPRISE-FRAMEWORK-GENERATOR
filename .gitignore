@@ -138,3 +138,5 @@ tools/prompting-ui-mcp/node_modules/
 tools/prompting-ui-mcp/mcp/node_modules/
 tools/prompting-ui-mcp/.next/
 tools/prompting-ui-mcp/.studio/
+/vibe-setup-gui-wpf-tests/obj
+/vibe-setup-gui-wpf-tests/bin

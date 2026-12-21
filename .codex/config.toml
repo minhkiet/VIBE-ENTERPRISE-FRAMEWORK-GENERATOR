@@ -89,3 +89,13 @@ cwd = 'D:\PROJECTS\CURSORS\CURSOR ENTERPRISE FRAMEWORK GENERATOR'
 
 [mcp_servers.file-ops.env]
 PYTHONPATH = 'D:\PROJECTS\CURSORS\CURSOR ENTERPRISE FRAMEWORK GENERATOR'
+
+[mcp_servers.prompting-catalog]
+command = "node"
+args = ['D:\PROJECTS\CURSORS\CURSOR ENTERPRISE FRAMEWORK GENERATOR\tools\prompting-ui-mcp\mcp\catalog.mjs']
+cwd = 'D:\PROJECTS\CURSORS\CURSOR ENTERPRISE FRAMEWORK GENERATOR\tools\prompting-ui-mcp'
+
+[mcp_servers.prompting-studio]
+command = "node"
+args = ['D:\PROJECTS\CURSORS\CURSOR ENTERPRISE FRAMEWORK GENERATOR\tools\prompting-ui-mcp\mcp\studio.mjs']
+cwd = 'D:\PROJECTS\CURSORS\CURSOR ENTERPRISE FRAMEWORK GENERATOR\tools\prompting-ui-mcp'

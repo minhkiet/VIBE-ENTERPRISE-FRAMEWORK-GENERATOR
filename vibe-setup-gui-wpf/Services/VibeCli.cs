@@ -11,11 +11,11 @@ namespace CursorSetupWpf.Services
     /// </summary>
     public static class VibeCli
     {
-        // The nine tool ids accepted by `vibe_framework vibe --tool`.
+        // The eleven tool ids accepted by `vibe_framework vibe --tool`.
         public static readonly string[] SupportedTools =
         {
             "cursor", "windsurf", "claude-code", "antigravity", "cline",
-            "roo", "copilot", "aider", "codex",
+            "roo", "copilot", "aider", "codex", "orca", "t3",
         };
 
         /// <summary>
@@ -72,6 +72,8 @@ namespace CursorSetupWpf.Services
                 "copilot" => "copilot",
                 "aider" => "aider",
                 "codex" => "codex",
+                "orca" => "orca",
+                "t3" or "t3-code" or "t3code" => "t3",
                 _ => null,
             };
         }

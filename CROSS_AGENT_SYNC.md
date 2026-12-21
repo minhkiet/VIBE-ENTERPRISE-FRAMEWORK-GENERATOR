@@ -52,6 +52,7 @@ These skills require no modification across agents:
 | karpathy-coding | ✅ | ✅ | ✅ | ✅ |
 | frontend-taste | ✅ | ✅ | ✅ | ✅ |
 | frontend-review | ✅ | ✅ | ✅ | ✅ |
+| prompting-ui | ✅ | ✅ | ✅ | ✅ |
 | full-output | ✅ | ✅ | ✅ | ✅ |
 | security-review | ✅ | ✅ | ✅ | ✅ |
 | test-analysis | ✅ | ✅ | ✅ | ✅ |

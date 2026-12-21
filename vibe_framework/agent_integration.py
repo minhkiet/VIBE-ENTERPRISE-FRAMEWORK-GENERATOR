@@ -43,6 +43,8 @@ class AgentType(Enum):
     GROK = "grok"
     AIDER = "aider"
     ZED = "zed"
+    ORCA = "orca"
+    T3 = "t3"
     UNKNOWN = "unknown"
 
 
@@ -99,6 +101,8 @@ class AgentDetector:
         AgentType.GROK: ["GROK_API_KEY"],
         AgentType.ZED: ["ZED_SERVER", "ZEDAI_API_KEY"],
         AgentType.AIDER: ["AIDER_ENV"],
+        AgentType.ORCA: ["ORCA_WORKSPACE_ROOT", "ORCA_USER_DATA_PATH", "ORCA_PROJECT_ROOT"],
+        AgentType.T3: ["T3_CODE", "T3CODE_HOME", "T3_WORKSPACE_ROOT"],
     }
 
     # Directory marker mappings
@@ -111,6 +115,8 @@ class AgentDetector:
         AgentType.CLINE: [".cline"],
         AgentType.ROO_CODE: [".roo"],
         AgentType.ZED: [".zed"],
+        AgentType.ORCA: [".orca"],
+        AgentType.T3: [".t3"],
     }
 
     # Agent metadata
@@ -204,6 +210,24 @@ class AgentDetector:
             "skills_path": ".aider",
             "rules_path": ".aider",
             "agents_path": ".aider",
+        },
+        AgentType.ORCA: {
+            "name": "Orca",
+            "gate_prefix": "OR",
+            "supports_mcp": True,
+            "supports_rules": True,
+            "skills_path": ".orca/skills",
+            "rules_path": ".orca/rules",
+            "agents_path": ".orca/agents",
+        },
+        AgentType.T3: {
+            "name": "T3 Code",
+            "gate_prefix": "T3",
+            "supports_mcp": True,
+            "supports_rules": True,
+            "skills_path": ".t3/skills",
+            "rules_path": ".t3/rules",
+            "agents_path": ".t3/agents",
         },
     }
 
@@ -366,6 +390,8 @@ class AgentDetector:
             ".cline/skills",
             ".roo/skills",
             ".grok/skills",
+            ".orca/skills",
+            ".t3/skills",
         ):
             candidate = self._abs_path(relative)
             if candidate not in paths:
@@ -392,6 +418,8 @@ class AgentDetector:
             ".cline/rules",
             ".roo/rules",
             ".grok/rules",
+            ".orca/rules",
+            ".t3/rules",
         ):
             candidate = self._abs_path(relative)
             if candidate not in paths:
@@ -547,6 +575,8 @@ class CrossAgentIntegration:
                 "codex": "CX",
                 "claude-code": "C",
                 "grok": "G",
+                "orca": "OR",
+                "t3": "T3",
                 "unknown": "U",
             },
             "universal_gates": ["U.1", "U.2", "U.3", "U.4", "U.5", "U.6", "U.7", "§X", "§Y"],

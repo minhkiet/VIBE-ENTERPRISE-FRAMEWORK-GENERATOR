@@ -30,6 +30,8 @@ namespace CursorSetupWpf.Services
         Zed,        // Zed AI Editor
         Copilot,    // GitHub Copilot
         Antigravity, // Antigravity
+        Orca,        // Orca (Agent Development Environment)
+        T3,          // T3 Code
     }
 
     /// <summary>
@@ -57,6 +59,8 @@ namespace CursorSetupWpf.Services
             { ".factory", new[] { "droids", "skills" } },
             { ".vibe", new[] { "skills", "rules", "agents", "commands", "prompts", "workflows", "templates", "config" } },
             { ".agents", new[] { "skills", "rules", "workflows" } },
+            { ".orca", new[] { "skills", "rules", "agents", "hooks", "mcp" } },
+            { ".t3", new[] { "skills", "rules", "agents", "workflows", "mcp" } },
             { ".github", new[] { "copilot", "prompts", "instructions", "agents" } },
             { ".vscode", new[] { "settings.json", "tasks.json", "extensions.json" } },
         };
@@ -78,6 +82,8 @@ namespace CursorSetupWpf.Services
             { "Zed", ".zed" },
             { "Copilot", ".github/copilot" },
             { "Antigravity", ".gemini/skills" },
+            { "Orca", ".orca/skills" },
+            { "T3", ".t3/skills" },
         };
 
         // Rules directories per agent
@@ -94,6 +100,8 @@ namespace CursorSetupWpf.Services
             { "Roo", ".roo/rules" },
             { "KimiCode", ".vibe/rules" },
             { "Antigravity", ".gemini/rules" },
+            { "Orca", ".orca/rules" },
+            { "T3", ".t3/rules" },
         };
     }
 
@@ -129,6 +137,20 @@ namespace CursorSetupWpf.Services
         /// </summary>
         public Dictionary<string, string[]> CategoryTargets { get; init; } = new();
     }
+
+    public sealed record AgentUninstallResult(
+        bool Success,
+        int RemovedDirectories,
+        bool RemovedManifest,
+        string? BackupPath,
+        string Message);
+
+    public sealed record AllAgentsUninstallResult(
+        bool Success,
+        int UninstalledAgents,
+        int RemovedDirectories,
+        List<string> Failures,
+        string Message);
 
     public class Installer
     {
@@ -296,6 +318,33 @@ namespace CursorSetupWpf.Services
                 {
                     "ask_framework", "scan_code_graph", "find_related_files",
                     "build_context", "dump_context"
+                }
+            ),
+            // prompting-catalog - vendored Prompting UI Catalog MCP (Node.js stdio)
+            (
+                "prompting-catalog",
+                null,
+                null,
+                "Prompting UI Catalog",
+                "Offline UI pattern catalog: 37 layouts, 161 React specimens, 29 App Kits, 15 gu/templates and 12 UI resources (EN/VI).",
+                new[]
+                {
+                    "ui_search", "ui_recommend", "ui_get", "ui_kit"
+                }
+            ),
+            // prompting-studio - vendored Prompting UI Studio MCP (Node.js stdio)
+            (
+                "prompting-studio",
+                null,
+                null,
+                "Prompting UI Studio",
+                "3-device visual capture (iPhone/iPad/Desktop), viewport density metrics, flow runner, and Impeccable + mobile UI checks.",
+                new[]
+                {
+                    "studio_list_apps", "studio_list_screens", "studio_capture",
+                    "studio_delete", "studio_coverage", "studio_run_flow",
+                    "studio_upload", "studio_review", "studio_get_screen",
+                    "studio_review_queue", "studio_check"
                 }
             ),
         };
@@ -568,6 +617,58 @@ namespace CursorSetupWpf.Services
                 SupportsMcp = true,
                 SupportsRules = true,
                 Description = "Next-gen vibe coding tool",
+                Icon = "\uE8B7",
+            },
+            // Orca
+            new AgentInstallConfig
+            {
+                Agent = TargetAgent.Orca,
+                Name = "Orca",
+                SkillsPath = ".orca/skills",
+                RulesPath = ".orca/rules",
+                AgentsPath = ".orca/agents",
+                GlobalRoot = ".orca",
+                // Orca keeps its home in ~/.orca and shares skills/rules/agents via ~/.agents.
+                CategoryTargets = new()
+                {
+                    ["skills"] = new[] { ".orca/skills", ".agents/skills" },
+                    ["rules"] = new[] { ".orca/rules", ".agents/rules" },
+                    ["agents"] = new[] { ".orca/agents", ".agents/agents" },
+                    ["hooks"] = new[] { ".orca/hooks" },
+                    ["mcp"] = new[] { ".orca/mcp" },
+                },
+                GatePrefix = "OR",
+                EnvVars = new[] { "ORCA_WORKSPACE_ROOT", "ORCA_USER_DATA_PATH", "ORCA_PROJECT_ROOT" },
+                InstallUrl = "https://github.com/stablyai/orca",
+                SupportsMcp = true,
+                SupportsRules = true,
+                Description = "Agent Development Environment for parallel AI coding workflows",
+                Icon = "\uE8B7",
+            },
+            // T3 Code
+            new AgentInstallConfig
+            {
+                Agent = TargetAgent.T3,
+                Name = "T3 Code",
+                SkillsPath = ".t3/skills",
+                RulesPath = ".t3/rules",
+                AgentsPath = ".t3/agents",
+                GlobalRoot = ".t3",
+                // T3 Code keeps its home in ~/.t3 and shares skills/rules/agents via ~/.agents.
+                CategoryTargets = new()
+                {
+                    ["skills"] = new[] { ".t3/skills", ".agents/skills" },
+                    ["rules"] = new[] { ".t3/rules", ".agents/rules" },
+                    ["agents"] = new[] { ".t3/agents", ".agents/agents" },
+                    ["workflows"] = new[] { ".t3/workflows" },
+                    ["mcp"] = new[] { ".t3/mcp" },
+                },
+                GatePrefix = "T3",
+                EnvVars = new[] { "T3_CODE", "T3CODE_HOME", "T3_WORKSPACE_ROOT" },
+                InstallUrl = "https://github.com/pingdotgg/t3code",
+                SupportsMcp = true,
+                SupportsRules = true,
+                Description = "Multi-provider GUI control plane for AI coding agents",
                 Icon = "\uE8B7",
             },
         };
@@ -1021,6 +1122,8 @@ namespace CursorSetupWpf.Services
                 // Claude Code reads user-scope servers from ~/.claude.json.
                 TargetAgent.ClaudeCode => Path.Combine(home, ".claude.json"),
                 TargetAgent.Antigravity => Path.Combine(home, ".gemini", "antigravity", "mcp.json"),
+                TargetAgent.Orca => Path.Combine(home, ".orca", "mcp.json"),
+                TargetAgent.T3 => Path.Combine(home, ".t3", "mcp.json"),
                 TargetAgent.Windsurf => Path.Combine(home, ".codeium", "windsurf", "mcp_config.json"),
                 TargetAgent.Cline => Path.Combine(appData, "Code", "User", "globalStorage", "saoudrizwan.claude-dev", "settings", "cline_mcp_settings.json"),
                 TargetAgent.Roo => Path.Combine(appData, "Code", "User", "globalStorage", "rooveterinaryinc.roo-cline", "settings", "cline_mcp_settings.json"),
@@ -1040,6 +1143,8 @@ namespace CursorSetupWpf.Services
             {
                 TargetAgent.ClaudeCode => Path.Combine(home, ".claude", "settings.json"),
                 TargetAgent.Antigravity => Path.Combine(home, ".gemini", "antigravity", "hooks.json"),
+                TargetAgent.Orca => Path.Combine(home, ".orca", "hooks.json"),
+                TargetAgent.T3 => Path.Combine(home, ".t3", "hooks.json"),
                 _ => Path.Combine(home, ".cursor", "hooks.json"),
             };
         }
@@ -1240,6 +1345,36 @@ namespace CursorSetupWpf.Services
                             {
                                 ["WORKSPACE_ROOT"] = installPath
                             },
+                            ["description"] = entry.Description,
+                        };
+                    }
+                    // prompting-catalog / prompting-studio MCP - vendored Node.js stdio servers
+                    else if (entry.ServerKey == "prompting-catalog" || entry.ServerKey == "prompting-studio")
+                    {
+                        string scriptName = entry.ServerKey == "prompting-catalog" ? "catalog.mjs" : "studio.mjs";
+                        string promptingCwd = Path.Combine(installPath, "tools", "prompting-ui-mcp");
+                        string promptingScript = Path.Combine(promptingCwd, "mcp", scriptName);
+                        if (!File.Exists(promptingScript))
+                        {
+                            string parentDir = Path.GetDirectoryName(installPath.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)) ?? "";
+                            string candidateCwd = Path.Combine(parentDir, "tools", "prompting-ui-mcp");
+                            string candidateScript = Path.Combine(candidateCwd, "mcp", scriptName);
+                            if (File.Exists(candidateScript))
+                            {
+                                promptingCwd = candidateCwd;
+                                promptingScript = candidateScript;
+                            }
+                        }
+                        if (!File.Exists(promptingScript))
+                        {
+                            // Never register a server whose entrypoint does not exist.
+                            continue;
+                        }
+                        servers[entry.ServerKey] = new Dictionary<string, object>
+                        {
+                            ["command"] = "node",
+                            ["args"] = new[] { promptingScript },
+                            ["cwd"] = promptingCwd,
                             ["description"] = entry.Description,
                         };
                     }
@@ -2107,6 +2242,14 @@ DEFINE → PLAN → BUILD → TEST → REVIEW → SHIP",
             if (Environment.GetEnvironmentVariable("CLAUDE_IDE") != null ||
                 Environment.GetEnvironmentVariable("CLAUDE_API_KEY") != null)
                 return TargetAgent.ClaudeCode;
+            if (Environment.GetEnvironmentVariable("ORCA_WORKSPACE_ROOT") != null ||
+                Environment.GetEnvironmentVariable("ORCA_USER_DATA_PATH") != null ||
+                Environment.GetEnvironmentVariable("ORCA_PROJECT_ROOT") != null)
+                return TargetAgent.Orca;
+            if (Environment.GetEnvironmentVariable("T3_CODE") != null ||
+                Environment.GetEnvironmentVariable("T3CODE_HOME") != null ||
+                Environment.GetEnvironmentVariable("T3_WORKSPACE_ROOT") != null)
+                return TargetAgent.T3;
             if (Environment.GetEnvironmentVariable("GROK_API_KEY") != null)
                 return TargetAgent.Grok;
             return TargetAgent.Cursor; // default to Cursor
@@ -2240,6 +2383,204 @@ DEFINE → PLAN → BUILD → TEST → REVIEW → SHIP",
             LogAppended?.Invoke($"[AGENT] {summary}");
 
             return (allSuccess, summary);
+        }
+
+        static HashSet<string> GetSharedCategoryDirsInUseByOtherInstalledAgents(
+            TargetAgent excludingAgent,
+            string installBase)
+        {
+            var shared = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var other in AgentCatalog)
+            {
+                if (other.Agent == excludingAgent) continue;
+                string otherRoot = GetAgentRoot(other.Agent, installBase);
+                if (!File.Exists(Path.Combine(otherRoot, "agent-manifest.json"))) continue;
+
+                foreach (string category in ZipScanner.CategoryOrder)
+                {
+                    foreach (string dir in ResolveCategoryTargets(other, installBase, category, isCategory: true))
+                        shared.Add(Path.GetFullPath(dir));
+                }
+            }
+            return shared;
+        }
+
+        /// <summary>
+        /// Backs up and removes managed framework directories and agent-manifest.json
+        /// for a single vibe coding agent without touching user settings or mcp.json.
+        /// When <paramref name="preserveSharedWithOtherInstalledAgents"/> is true,
+        /// shared directories still claimed by other installed agents are preserved.
+        /// </summary>
+        public async Task<AgentUninstallResult> UninstallForAgentAsync(
+            TargetAgent agent,
+            string installBase,
+            string backupDirOverride = "",
+            bool preserveSharedWithOtherInstalledAgents = true)
+        {
+            var agentConfig = GetAgentConfig(agent);
+            if (agentConfig == null)
+                return new AgentUninstallResult(false, 0, false, null, $"Unknown agent: {agent}");
+
+            string agentRoot = GetAgentRoot(agent, installBase);
+            string manifestPath = Path.Combine(agentRoot, "agent-manifest.json");
+            bool hasManifest = File.Exists(manifestPath);
+
+            var protectedDirs = preserveSharedWithOtherInstalledAgents
+                ? GetSharedCategoryDirsInUseByOtherInstalledAgents(agent, installBase)
+                : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            var targetDirs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string category in ZipScanner.CategoryOrder)
+            {
+                foreach (string dir in ResolveCategoryTargets(agentConfig, installBase, category, isCategory: true))
+                {
+                    string fullDir = Path.GetFullPath(dir);
+                    if (!Directory.Exists(fullDir)) continue;
+                    if (protectedDirs.Contains(fullDir))
+                    {
+                        LogAppended?.Invoke($"[UNINSTALL] Preserved shared directory still in use: {fullDir}");
+                        continue;
+                    }
+                    targetDirs.Add(fullDir);
+                }
+            }
+
+            if (targetDirs.Count == 0 && !hasManifest)
+            {
+                LogAppended?.Invoke($"[UNINSTALL] No installed framework data found for {agentConfig.Name}.");
+                return new AgentUninstallResult(true, 0, false, null, $"No installed framework data for {agentConfig.Name}");
+            }
+
+            try
+            {
+                string? backupPath = null;
+                int removedDirs = 0;
+                bool removedManifest = false;
+
+                await Task.Run(() =>
+                {
+                    var backupService = new BackupService();
+                    string backupDir = backupService.GetBackupDirectory(backupDirOverride);
+                    string agentSlug = agent.ToString().ToLowerInvariant();
+                    string archiveName = $"uninstall-backup-{agentSlug}-{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.zip";
+                    string archivePath = Path.Combine(backupDir, archiveName);
+                    string partialPath = archivePath + ".tmp";
+
+                    try
+                    {
+                        using (var archive = ZipFile.Open(partialPath, ZipArchiveMode.Create))
+                        {
+                            string commonRoot = Path.GetFullPath(installBase);
+                            var addedEntries = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+                            foreach (string dir in targetDirs)
+                            {
+                                foreach (string file in Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories))
+                                {
+                                    string entryName = Path.GetRelativePath(commonRoot, file).Replace('\\', '/');
+                                    if (entryName.StartsWith("..", StringComparison.Ordinal))
+                                        entryName = Path.Combine(Path.GetFileName(dir), Path.GetRelativePath(dir, file)).Replace('\\', '/');
+                                    if (addedEntries.Add(entryName))
+                                        archive.CreateEntryFromFile(file, entryName, CompressionLevel.Optimal);
+                                }
+                            }
+
+                            if (hasManifest && File.Exists(manifestPath))
+                            {
+                                string manifestEntry = Path.GetRelativePath(commonRoot, manifestPath).Replace('\\', '/');
+                                if (manifestEntry.StartsWith("..", StringComparison.Ordinal))
+                                    manifestEntry = Path.Combine(agentSlug, "agent-manifest.json").Replace('\\', '/');
+                                if (addedEntries.Add(manifestEntry))
+                                    archive.CreateEntryFromFile(manifestPath, manifestEntry, CompressionLevel.Optimal);
+                            }
+                        }
+
+                        File.Move(partialPath, archivePath);
+                        backupPath = archivePath;
+                    }
+                    finally
+                    {
+                        if (File.Exists(partialPath))
+                            File.Delete(partialPath);
+                    }
+
+                    LogAppended?.Invoke($"[UNINSTALL] Backup created before uninstall: {backupPath}");
+
+                    foreach (string dir in targetDirs)
+                    {
+                        if (!Directory.Exists(dir)) continue;
+                        Directory.Delete(dir, recursive: true);
+                        removedDirs++;
+                        LogAppended?.Invoke($"[UNINSTALL] Removed directory: {dir}");
+                    }
+
+                    if (hasManifest && File.Exists(manifestPath))
+                    {
+                        File.Delete(manifestPath);
+                        removedManifest = true;
+                        LogAppended?.Invoke($"[UNINSTALL] Removed manifest: {manifestPath}");
+                    }
+                });
+
+                return new AgentUninstallResult(
+                    true,
+                    removedDirs,
+                    removedManifest,
+                    backupPath,
+                    $"Uninstalled framework for {agentConfig.Name} ({removedDirs} dir(s))");
+            }
+            catch (Exception ex)
+            {
+                LogAppended?.Invoke($"[UNINSTALL] Failed for {agentConfig.Name}: {ex.Message}");
+                return new AgentUninstallResult(false, 0, false, null, ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Backs up and removes managed framework directories and agent-manifest.json
+        /// across all supported agents without reinstalling.
+        /// </summary>
+        public async Task<AllAgentsUninstallResult> UninstallForAllAgentsAsync(
+            string installBase,
+            string backupDirOverride = "")
+        {
+            int uninstalledAgents = 0;
+            int totalRemovedDirs = 0;
+            var failures = new List<string>();
+
+            // Process agents with an active manifest first so shared directories (such as
+            // .gemini/rules shared by Antigravity and GeminiCLI) are attributed to the
+            // installed agent rather than an uninstalled sibling that appears earlier.
+            var orderedAgents = AgentCatalog
+                .OrderByDescending(c => File.Exists(Path.Combine(GetAgentRoot(c.Agent, installBase), "agent-manifest.json")))
+                .ToList();
+
+            foreach (var agentConfig in orderedAgents)
+            {
+                var result = await UninstallForAgentAsync(
+                    agentConfig.Agent,
+                    installBase,
+                    backupDirOverride,
+                    preserveSharedWithOtherInstalledAgents: false);
+
+                if (!result.Success)
+                {
+                    failures.Add($"{agentConfig.Name}: {result.Message}");
+                }
+                else if (result.RemovedDirectories > 0 || result.RemovedManifest)
+                {
+                    uninstalledAgents++;
+                    totalRemovedDirs += result.RemovedDirectories;
+                }
+            }
+
+            bool allOk = failures.Count == 0;
+            string summary = allOk
+                ? $"Uninstalled {uninstalledAgents} agent(s), removed {totalRemovedDirs} directory(ies)."
+                : $"Uninstalled {uninstalledAgents} agent(s) with {failures.Count} failure(s): {string.Join(" | ", failures)}";
+            LogAppended?.Invoke($"[UNINSTALL] {summary}");
+
+            return new AllAgentsUninstallResult(allOk, uninstalledAgents, totalRemovedDirs, failures, summary);
         }
 
         /// <summary>

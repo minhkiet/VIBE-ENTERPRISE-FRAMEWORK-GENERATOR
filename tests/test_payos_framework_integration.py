@@ -97,7 +97,7 @@ class TestPayOSFrameworkIntegration(unittest.TestCase):
         self.assertIn("api-merchant.payos.vn", skill_text)
         self.assertIn("PAYOS_CHECKSUM_KEY", skill_text)
 
-        cmd_text = pathlib.Path(".cursor/commands/payment/command.md").read_text(encoding="utf-8")
+        cmd_text = pathlib.Path(".agents/skills/cmd_payment-command/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("PayOS (PayOS Open Banking Gateway API v2)", cmd_text)
         self.assertIn("PAYOS_CHECKSUM_KEY", cmd_text)
 

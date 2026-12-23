@@ -110,6 +110,7 @@ def run_mcp_session(server_script: Path, tool_to_call: str, tool_args: dict, env
             "server": server_name,
             "tool_count": len(tools),
             "tool_called": tool_to_call,
+            "call_result": text,
             "call_result_snippet": text[:150]
         }
     finally:
@@ -134,11 +135,10 @@ class McpStdioTestCase(unittest.TestCase):
         path = REPO_ROOT / "tools" / "cursor-framework-mcp" / "cursor_framework_mcp" / "server.py"
         res = run_mcp_session(path, "get_framework_status", {})
         self.assertGreaterEqual(res["tool_count"], 5)
-        self.assertTrue(
-            "framework" in res["call_result_snippet"].lower()
-            or "version" in res["call_result_snippet"].lower()
-            or "rules" in res["call_result_snippet"].lower()
-        )
+        status = json.loads(res["call_result"])
+        self.assertEqual(Path(status["workspace_root"]), REPO_ROOT)
+        self.assertIn("registry", status)
+        self.assertIn("cache_stats", status)
 
     def test_cursor_autopilot_mcp(self):
         path = REPO_ROOT / "tools" / "cursor-autopilot-mcp" / "cursor_autopilot_mcp" / "server.py"

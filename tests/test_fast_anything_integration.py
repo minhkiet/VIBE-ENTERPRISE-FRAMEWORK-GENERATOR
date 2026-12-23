@@ -36,7 +36,7 @@ class TestFastAnythingIntegration(unittest.TestCase):
             ".agents/skills/fast-anything/SKILL.md",
             ".cursor/skills/fast-anything/SKILL.md",
             ".claude/skills/fast-anything/SKILL.md",
-            ".cursor/commands/fast/command.md",
+            ".agents/skills/cmd_fast/SKILL.md",
             "tools/fast-anything/README.md",
         ):
             self.assertTrue((REPO_ROOT / rel_path).is_file(), f"Missing {rel_path}")

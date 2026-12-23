@@ -74,13 +74,11 @@ def test_rea_v7_sync_metadata():
     assert "skill version 63" in sync_doc
 
     mirrored_skills = [
-        repo_root / ".agents" / "skills" / "reverse-engineer-anything" / "SKILL.md",
         repo_root / ".agents" / "skills" / "sec_reverse-engineer-anything" / "SKILL.md",
-        repo_root / ".cursor" / "skills" / "reverse-engineer-anything" / "SKILL.md",
         repo_root / ".cursor" / "skills" / "sec_reverse-engineer-anything" / "SKILL.md",
         rea_dir / ".agents" / "skills" / "reverse-engineer-anything" / "SKILL.md",
-        rea_dir / "skills" / "reverse-engineer-anything" / "SKILL.md",
-        repo_root / "vibe-code-framework" / "03-skills" / "reverse-engineer-anything" / "SKILL.md",
+        rea_dir / ".cursor-plugin" / "skills" / "reverse-engineer-anything" / "SKILL.md",
+        repo_root / "vibe-code-framework" / "03-skills" / "sec_reverse-engineer-anything" / "SKILL.md",
     ]
     for skill_path in mirrored_skills:
         assert 'version: "63"' in skill_path.read_text(encoding="utf-8"), skill_path
@@ -91,7 +89,7 @@ def test_rea_skills_exist():
     repo_root = Path(__file__).resolve().parent.parent
 
     cursor_skill = repo_root / ".cursor" / "skills" / "sec_reverse-engineer-anything"
-    agents_skill = repo_root / ".agents" / "skills" / "reverse-engineer-anything"
+    agents_skill = repo_root / ".agents" / "skills" / "sec_reverse-engineer-anything"
 
     assert (cursor_skill / "SKILL.md").is_file(), ".cursor SKILL.md must exist"
     assert (agents_skill / "SKILL.md").is_file(), ".agents SKILL.md must exist"
@@ -138,9 +136,9 @@ def test_mcp_config_generator_rea():
 def test_commands_exist():
     """Verify /rea and /reverse commands exist."""
     repo_root = Path(__file__).resolve().parent.parent
-    rea_cmd = repo_root / ".cursor" / "commands" / "rea.md"
-    reverse_cmd = repo_root / ".cursor" / "commands" / "reverse.md"
+    rea_cmd = repo_root / ".agents" / "skills" / "cmd_rea" / "SKILL.md"
+    reverse_cmd = repo_root / ".agents" / "skills" / "cmd_reverse" / "SKILL.md"
 
-    assert rea_cmd.is_file(), "rea.md must exist"
-    assert reverse_cmd.is_file(), "reverse.md must exist"
+    assert rea_cmd.is_file(), "cmd_rea skill must exist"
+    assert reverse_cmd.is_file(), "cmd_reverse skill must exist"
     assert "Reverse Engineer Anything" in rea_cmd.read_text(encoding="utf-8")

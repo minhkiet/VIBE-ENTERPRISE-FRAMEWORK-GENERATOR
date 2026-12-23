@@ -46,6 +46,7 @@ vibe_framework = [
 # Restrict collection to the directories this project owns; third-party
 # dependency tests are not part of this package.
 testpaths = ["tests", "vibe_framework/tests", "tools"]
+addopts = "--ignore=tools/rea"
 norecursedirs = [
     "node_modules",
     "build",

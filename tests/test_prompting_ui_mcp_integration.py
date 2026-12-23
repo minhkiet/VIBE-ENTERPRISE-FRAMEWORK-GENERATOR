@@ -179,8 +179,9 @@ class TestPromptingUiMcpIntegration(unittest.TestCase):
 
     def test_prompting_catalog_stdio_handshake_when_deps_installed(self):
         mcp_dir = REPO_ROOT / "tools" / "prompting-ui-mcp" / "mcp"
-        if not (mcp_dir / "node_modules").is_dir():
-            self.skipTest("mcp/node_modules not installed; run setup-prompting-ui.ps1 first")
+        sdk_entry = mcp_dir / "node_modules" / "@modelcontextprotocol" / "sdk" / "dist" / "esm" / "server" / "mcp.js"
+        if not sdk_entry.is_file():
+            self.skipTest("MCP SDK runtime not installed; run setup-prompting-ui.ps1 first")
 
         catalog_script = mcp_dir / "catalog.mjs"
         requests = (

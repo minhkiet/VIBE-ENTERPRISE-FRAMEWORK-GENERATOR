@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dự án · Vibe Framework</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/projects.css">
+  <script src="/projects.js" defer></script>
+</head>
+<body id="project-dashboard">
+  <header class="nav">
+    <div class="container project-nav">
+      <a id="framework-link" class="nav__brand" href="/">
+        <span class="nav__logo" aria-hidden="true">CF</span>
+        <span>Vibe Framework</span>
+      </a>
+      <span class="tab-nav__item is-active" aria-current="page">Dự án</span>
+    </div>
+  </header>
+  <main class="container project-main">
+    <div class="project-heading">
+      <div>
+        <h1>Theo dõi dự án</h1>
+        <p id="project-update" role="status">Đang đọc nhật ký tại máy…</p>
+      </div>
+      <div class="project-filters">
+        <label>Dự án<select id="project-filter"><option value="">Tất cả dự án</option></select></label>
+        <label>Khoảng thời gian
+          <select id="project-range"><option value="7">7 ngày</option><option value="14">14 ngày</option><option value="30">30 ngày</option></select>
+        </label>
+      </div>
+    </div>
+
+    <section class="project-card project-trend" aria-labelledby="project-trend-heading">
+      <h2 id="project-trend-heading">Token Codex theo ngày</h2>
+      <div id="project-chart" class="project-chart" role="group" aria-label="Chọn ngày để xem chi tiết"></div>
+      <p class="project-hint">Ngày theo múi giờ của máy chạy dashboard. Token cache đã nằm trong đầu vào.</p>
+    </section>
+
+    <div class="project-section-heading">
+      <h2 id="project-detail-heading">Chi tiết theo ngày</h2>
+      <label class="project-date">Ngày<select id="project-date" aria-label="Ngày xem thống kê"></select></label>
+    </div>
+    <dl class="project-metrics">
+      <div class="project-card"><dt>Tổng token Codex</dt><dd id="project-total">—</dd></div>
+      <div class="project-card"><dt>Token đầu vào từ cache</dt><dd id="project-cached">—</dd></div>
+      <div class="project-card"><dt>Thay đổi watch phát hiện</dt><dd id="project-changes">—</dd></div>
+    </dl>
+    <div class="project-card project-table-wrap" tabindex="0" role="region" aria-labelledby="project-detail-heading">
+      <table class="table project-table">
+        <thead><tr>
+          <th scope="col">Dự án</th><th scope="col">Trạng thái mới nhất</th>
+          <th scope="col">Đầu vào</th><th scope="col">Cache</th><th scope="col">Đầu ra</th>
+          <th scope="col">Tổng token</th><th scope="col">Thay đổi</th>
+        </tr></thead>
+        <tbody id="project-table"><tr><td colspan="7">Đang tải dữ liệu…</td></tr></tbody>
+      </table>
+    </div>
+    <section class="project-card project-activity" aria-labelledby="project-activity-heading">
+      <h2 id="project-activity-heading">Nhật ký thay đổi</h2>
+      <p id="project-no-events" class="project-hint">Đang đọc thay đổi…</p>
+      <ol id="project-activity"></ol>
+    </section>
+  </main>
+</body>
+</html>

@@ -6,6 +6,7 @@ import logging
 import os
 import sqlite3
 from contextlib import closing
+from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
@@ -52,9 +53,8 @@ def record_cursor_event(root, event):
             _record(root, cursor_context_tokens=tokens)
 
 
-@lru_cache(maxsize=2048)
-def _session(path, project, mtime_ns, size):
-    # Cache only counters. A growing or replaced log invalidates this entry.
+@lru_cache(maxsize=4096)
+def _session_meta(path, mtime_ns, size):
     with path.open("rb") as stream:
         meta = json.loads(stream.readline())
         if not isinstance(meta, dict) or meta.get("type") != "session_meta":
@@ -63,13 +63,23 @@ def _session(path, project, mtime_ns, size):
         if not isinstance(data, dict) or not isinstance(data.get("cwd"), str):
             return None
         cwd = Path(data["cwd"])
-        if not cwd.is_absolute() or Path(os.path.realpath(cwd)) != project:
+        if not cwd.is_absolute():
             return None
         sid = data.get("id")
         if not isinstance(sid, str) or not sid:
             return None
+        return Path(os.path.realpath(cwd)), sid
+
+
+@lru_cache(maxsize=2048)
+def _session_counts(path, mtime_ns, size):
+    # Cache only counters. A growing or replaced log invalidates this entry.
+    with path.open("rb") as stream:
+        stream.readline()
         turns = 0
         latest = None
+        daily = {}
+        high_water = [0] * len(FIELDS)
         for line in stream:
             if b'"task_started"' not in line and b'"token_count"' not in line:
                 continue
@@ -93,27 +103,55 @@ def _session(path, project, mtime_ns, size):
             values = [counts.get(k, 0) for k in FIELDS]
             if "total_tokens" in counts and all(type(v) is int and v >= 0 for v in values):
                 latest = values
-        return sid, turns, latest
+                delta = [max(0, value - last) for value, last in zip(values, high_water)]
+                high_water = [max(value, last) for value, last in zip(values, high_water)]
+                day = _event_day(event.get("timestamp")) if any(delta) else None
+                if day:
+                    daily[day] = [a + b for a, b in zip(daily.get(day, [0] * len(FIELDS)), delta)]
+        return turns, latest, daily
+
+
+def _event_day(timestamp):
+    if not isinstance(timestamp, str):
+        return None
+    try:
+        at = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        return at.astimezone().date().isoformat() if at.tzinfo else None
+    except (ValueError, OverflowError, OSError):
+        return None
 
 
 def project_usage(root):
-    project = project_dir(root)
+    return projects_usage([root])[project_dir(root)]
+
+
+def projects_usage(roots, *, include_daily=False):
+    projects = {project_dir(root): {} for root in roots}
+    if not projects:
+        return {}
     home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
-    sessions = {}
     errors = 0
     for path in (home / "sessions").rglob("*.jsonl"):
         try:
             stat = path.stat()
-            item = _session(path, project, stat.st_mtime_ns, stat.st_size)
+            sample = (path, stat.st_mtime_ns, stat.st_size)
+            item = _session_meta(*sample)
             if item:
-                sid, turns, counts = item
-                if sid not in sessions or stat.st_mtime_ns > sessions[sid][0]:
-                    sessions[sid] = (stat.st_mtime_ns, turns, counts)
+                project, sid = item
+                sessions = projects.get(project)
+                if sessions is not None and (sid not in sessions or stat.st_mtime_ns > sessions[sid][0]):
+                    turns, counts, daily = _session_counts(*sample)
+                    sessions[sid] = (stat.st_mtime_ns, turns, counts, daily)
         except (OSError, ValueError):
             errors += 1
 
+    return {project: _summarize(project, sessions, errors, include_daily)
+            for project, sessions in projects.items()}
+
+
+def _summarize(project, sessions, errors, include_daily):
     # Codex reports cumulative snapshots. Count only the latest per session.
-    samples = [counts for _, _, counts in sessions.values() if counts is not None]
+    samples = [counts for _, _, counts, _ in sessions.values() if counts is not None]
     totals = dict(zip(FIELDS, map(sum, zip(*samples)))) if samples else dict.fromkeys(FIELDS)
     metrics = dict(requests=0, context_tokens=0, cache_hits=0, cursor_responses=0,
                    cursor_estimated_tokens=0, cursor_context_tokens=None)
@@ -126,5 +164,14 @@ def project_usage(root):
                         metrics[name] = value
         except sqlite3.Error:
             errors += 1
-    return dict(totals, sessions=len(sessions), measured_sessions=len(samples),
-                turns=sum(s[1] for s in sessions.values()), read_errors=errors, **metrics)
+    summary = dict(totals, sessions=len(sessions), measured_sessions=len(samples),
+                   turns=sum(s[1] for s in sessions.values()), read_errors=errors, **metrics)
+    if include_daily:
+        daily = {}
+        for _, _, _, session_daily in sessions.values():
+            for day, delta in session_daily.items():
+                totals_for_day = daily.setdefault(day, dict.fromkeys(FIELDS, 0))
+                for field, count in zip(FIELDS, delta):
+                    totals_for_day[field] += count
+        summary["daily"] = daily
+    return summary

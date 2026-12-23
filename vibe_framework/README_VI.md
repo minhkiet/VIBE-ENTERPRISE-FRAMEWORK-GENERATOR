@@ -21,6 +21,35 @@ uv tool install --editable .
 
 ## Theo dõi dự án
 
+Đăng ký một lần cho mỗi thư mục. Danh sách được lưu tại `~/.vibe-framework/projects.sqlite3`.
+Có thể đặt `VIBE_PROJECTS_DB` thành đường dẫn khác để dùng một danh sách riêng.
+
+```powershell
+vibe-framework projects add "D:\Projects\My App"
+vibe-framework projects list
+vibe-framework projects status
+vibe-framework projects watch --interval 30
+```
+
+`status` kiểm tra tất cả dự án đã đăng ký, báo nhánh, commit và số tệp có thay đổi
+với Git, hoặc dấu vết thay đổi tệp với thư mục thường. Dự án bị mất đường dẫn có
+trạng thái `missing`. `watch` in JSON theo từng dòng khi trạng thái hoặc số liệu
+thay đổi, nhận dự án mới ở lần kiểm tra kế tiếp và chạy đến khi nhấn Ctrl+C.
+Các lệnh này kiểm tra workspace tại máy, không chạy build hay máy chủ của dự án.
+
+### Dashboard theo ngày
+
+Chạy `vibe-dashboard --port 8765` và mở [Dự án](http://127.0.0.1:8765/projects).
+Chọn tất cả dự án hoặc một dự án, khoảng 7/14/30 ngày, rồi bấm cột của ngày cần xem.
+Trang hiển thị token đầu vào, token đầu vào đã cache, token đầu ra và tổng token Codex.
+Token được tính theo chênh lệch giữa các bản ghi tích lũy của mỗi phiên, theo múi giờ
+của máy chạy dashboard. Ngày thiếu bản ghi có dấu `—`.
+
+`projects watch` lưu thời điểm phát hiện thay đổi vào cơ sở dữ liệu danh sách.
+Lần quét đầu là mốc ban đầu. Lịch sử có từ lần chạy phiên bản watch hỗ trợ ghi thời điểm.
+Mỗi ngày hiển thị số lần phát hiện thay đổi và tối đa mười bản ghi gần nhất mỗi dự án,
+kèm nhánh, commit và tối đa 20 đường dẫn tệp khác HEAD với Git.
+
 Mở terminal tại dự án cần theo dõi và chạy các lệnh sau. Có thể truyền `--root "D:\Projects\My App"` sau tên lệnh để chỉ định dự án khác.
 
 ```powershell
@@ -38,6 +67,26 @@ Mở [dashboard](http://127.0.0.1:8765) để xem **Project activity**. Dashboar
 - **Session Context** hiển thị dữ liệu tệp do tích hợp gửi đến `POST /api/read` khi chạy `vibe-framework serve-api` trên cổng 8767. Trường `total_tokens` ở cấp ngoài của `session-stats` là số token tệp, còn `usage.total_tokens` là tổng do Codex báo. `session-clear --force` chỉ xóa bộ nhớ tệp mặc định `.cache/session_memory.json`.
 
 Giữ `.cache/` ngoài Git. Bộ nhớ `ask` dùng `.cache/memory.json` riêng. Chỉ số ở các nguồn có thể trùng nội dung, vì vậy không cộng chúng thành một tổng chung.
+
+## Bộ não thứ hai theo dự án
+
+Nhập thư mục ghi chú đã chọn hoặc một tệp UTF-8 `.md` / `.txt` tối đa 256 KiB.
+Có thể nhập nhiều nguồn vào cùng dự án. Nhập lại cùng thư mục cập nhật ghi chú
+đã sửa và bỏ khỏi chỉ mục những tệp đã xóa khỏi thư mục đó.
+
+```powershell
+vibe-framework projects add "E:\DOWNLOADS\second-brain"
+vibe-framework brain ingest "E:\DOWNLOADS\second-brain" "E:\DOWNLOADS\second-brain\data"
+vibe-framework brain search "E:\DOWNLOADS\second-brain" "dự án Apollo"
+vibe-framework ask --root "E:\DOWNLOADS\second-brain" --with-brain --max-tokens 1200 "dự án Apollo"
+```
+
+Ghi chú được lưu trong SQLite cùng danh sách dự án. Truy vấn tìm từ khóa tiếng Việt
+có hoặc không có dấu, trả tối đa bốn đoạn kèm đường dẫn và số dòng. `ask --with-brain`
+lấy tối đa một phần tư ngân sách ngữ cảnh cho ghi chú, với trần 768 token ước tính.
+Mỗi lần gọi đọc bản ghi chú mới nhất, kể cả khi skill context lấy từ cache.
+Luồng này chạy tại máy và dùng trực tiếp các tệp ghi chú của Second Brain.
+Hybrid RAG của thư mục mẫu cần thiết lập Neo4j và nhà cung cấp mô hình riêng.
 
 ## Sử dụng nhanh
 

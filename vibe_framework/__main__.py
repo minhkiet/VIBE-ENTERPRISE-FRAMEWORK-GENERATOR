@@ -108,6 +108,9 @@ def _build_parser() -> argparse.ArgumentParser:
     )
 
     sub = parser.add_subparsers(dest="cmd", required=True)
+    from .projects_cli import add_commands
+
+    add_commands(sub)
 
     serve = sub.add_parser(
         "serve",
@@ -124,6 +127,8 @@ def _build_parser() -> argparse.ArgumentParser:
         parents=[_common_flags()],
     )
     ask.add_argument("request", help="Natural-language request to route through the framework")
+    ask.add_argument("--with-brain", action="store_true",
+                     help="Include relevant notes from this registered project's second brain")
 
     sub.add_parser("warm", help="Force a full index + memory persist, print stats", parents=[_common_flags()])
     sub.add_parser("stats", help="Print current Workflow stats", parents=[_common_flags()])
@@ -350,8 +355,22 @@ def _serve(args: argparse.Namespace) -> int:
 def _ask(args: argparse.Namespace) -> int:
     from .workflow import Workflow
 
+    knowledge = ""
+    if args.with_brain:
+        import sqlite3
+
+        from .projects import registry
+        from .second_brain import search_notes
+
+        try:
+            with registry() as db:
+                _, knowledge, _ = search_notes(
+                    db, args.root, args.request, max_tokens=min(768, args.max_tokens // 4))
+        except (OSError, ValueError, sqlite3.Error) as exc:
+            print(f"vibe-framework: {exc}", file=sys.stderr)
+            return 2
     wf = Workflow(root=args.root, memory_path=args.memory_path, max_tokens=args.max_tokens)
-    result = wf.ask(args.request)
+    result = wf.ask(args.request, knowledge=knowledge)
     payload = {
         "from_cache": result.from_cache,
         "memory_hits": result.memory_hits,
@@ -364,7 +383,7 @@ def _ask(args: argparse.Namespace) -> int:
         "skipped": result.context.skipped,
     }
     if not result.context.text:
-        payload["hint"] = "No skill context loaded. Check --root, installed skills and token budget."
+        payload["hint"] = "No context loaded. Check --root, installed skills, notes and token budget."
     extras = getattr(result, "phase_ms", None)
     if isinstance(extras, dict):
         payload["phase_ms"] = {k: round(v, 2) for k, v in extras.items()}
@@ -1131,6 +1150,11 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = _build_parser()
     args = parser.parse_args(argv)
+
+    if args.cmd in {"projects", "brain"}:
+        from .projects_cli import run
+
+        return run(args)
 
     if args.cmd in {"stats", "ask", "serve", "warm"}:
         root = Path(args.root)

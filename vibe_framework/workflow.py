@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import hashlib
 import time
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Any, Optional
 
@@ -221,7 +221,16 @@ class Workflow:
             )
         return None
 
-    def ask(self, request: str) -> WorkflowResult:
+    def _include_knowledge(self, context: ContextResult, knowledge: str) -> ContextResult:
+        if not knowledge:
+            return context
+        text = "\n\n".join(filter(None, (f"## Project notes\n\n{knowledge}", context.text)))
+        tokens = self.builder.optimizer.estimate_tokens(text)
+        if tokens > self.builder.optimizer.max_tokens:
+            return replace(context, truncated=True)
+        return replace(context, text=text, tokens=tokens)
+
+    def ask(self, request: str, *, knowledge: str = "") -> WorkflowResult:
         """
         Process a user request and return budgeted context.
 
@@ -236,6 +245,7 @@ class Workflow:
         Note on `from_cache`:
             True when a context can be restored, including after a restart.
             Legacy string entries are rebuilt on the next request.
+        Project notes are attached per request and kept out of the skill cache.
 
         Note on ETag:
             Cache is invalidated when skill files change (based on mtime).
@@ -278,6 +288,7 @@ class Workflow:
                 else 0
             )
             phase_ms["total_ms"] = (time.perf_counter() - started) * 1000
+            cached = self._include_knowledge(cached, knowledge)
             record_request(self.root, cached.tokens, True)
             return WorkflowResult(
                 context=cached,
@@ -312,6 +323,7 @@ class Workflow:
         self.store.save_if_dirty(self.memory)
 
         phase_ms["total_ms"] = (time.perf_counter() - started) * 1000
+        context = self._include_knowledge(context, knowledge)
         record_request(self.root, context.tokens, False)
         return WorkflowResult(
             context=context,

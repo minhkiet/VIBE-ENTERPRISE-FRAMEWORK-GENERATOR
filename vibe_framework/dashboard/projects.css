@@ -1,0 +1,64 @@
+.project-nav, .project-heading, .project-section-heading, .project-filters {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4);
+}
+.project-nav { width: 100%; justify-content: flex-start; }
+.project-main { padding-top: clamp(1.5rem, 5vw, 4rem); padding-bottom: 4rem; }
+.project-heading { flex-wrap: wrap; align-items: end; margin-bottom: var(--sp-5); }
+.project-main h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.05em; line-height: 1.06; }
+.project-main h2 { margin: 0; font-size: 1.125rem; }
+.project-main p { margin: var(--sp-2) 0 0; color: var(--fg-1); }
+.project-filters { flex-wrap: wrap; justify-content: flex-start; }
+.project-main label { display: grid; gap: var(--sp-1); font-size: var(--fs-sm); color: var(--fg-1); }
+.project-main select {
+  min-height: 42px; max-width: min(16rem, 75vw); border: 1px solid var(--border);
+  background: var(--bg-1); color: var(--fg-0); padding: 7px 12px; border-radius: var(--r-sm); font: inherit;
+}
+.project-card { background: var(--bg-1); border: 1px solid var(--border); border-radius: var(--r-md); }
+.project-trend, .project-activity { padding: clamp(1rem, 3vw, 1.5rem); }
+.project-chart {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(42px, 1fr);
+  gap: 5px; overflow-x: auto; margin-top: var(--sp-4); padding: 4px;
+}
+.project-chart[data-days="7"] { grid-auto-columns: minmax(0, 1fr); gap: 2px; }
+.project-bar {
+  color: var(--fg-1); background: transparent; border: 1px solid transparent; border-radius: var(--r-sm);
+  display: grid; grid-template-rows: 120px 26px; gap: 5px; min-width: 0;
+  place-items: end center; padding: 3px 3px 6px; font: inherit; font-size: var(--fs-xs); cursor: pointer;
+}
+.project-bar span:first-child {
+  display: block; width: min(82%, 52px); height: max(3px, var(--bar-height, 0%));
+  background: var(--accent-dim); border: 1px solid var(--accent-line); border-radius: 5px;
+}
+.project-bar:hover, .project-bar[aria-pressed="true"] { background: var(--bg-2); color: var(--fg-0); }
+.project-bar[aria-pressed="true"] span:first-child { background: var(--accent); }
+.project-main :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.project-section-heading { flex-wrap: wrap; margin: var(--sp-6) 0 var(--sp-3); }
+.project-date { grid-auto-flow: column; align-items: center; }
+.project-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin: 0 0 var(--sp-4); }
+.project-metrics div { padding: var(--sp-4); min-width: 0; }
+.project-metrics dt, .project-hint { color: var(--fg-1); font-size: var(--fs-sm); }
+.project-metrics dd {
+  margin: 4px 0 0; color: var(--fg-0); font-size: clamp(1.15rem, 3.5vw, 2rem);
+  font-variant-numeric: tabular-nums; font-weight: 650; overflow-wrap: anywhere;
+}
+.project-table-wrap { overflow-x: auto; }
+.project-table { min-width: 760px; }
+.project-table th { color: var(--fg-1); }
+.project-table th[scope="row"] {
+  text-align: left; text-transform: none; letter-spacing: normal; font-size: var(--fs-body);
+  padding: var(--sp-3) var(--sp-4); color: var(--fg-0);
+}
+.project-table th:nth-child(n+3), .project-table td:nth-child(n+3) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.project-path { display: block; font-size: var(--fs-xs); font-weight: 400; color: var(--fg-1); overflow-wrap: anywhere; max-width: 28rem; }
+.project-activity { margin-top: var(--sp-5); }
+.project-activity ol { margin: var(--sp-3) 0 0; list-style: none; padding: 0; }
+.project-event { padding: var(--sp-3) 0; border-top: 1px solid var(--border-soft); }
+.project-event time { display: inline-block; min-width: 5rem; color: var(--fg-1); font-variant-numeric: tabular-nums; }
+.project-event details { margin: 4px 0 0 5rem; font-size: var(--fs-sm); color: var(--fg-1); overflow-wrap: anywhere; }
+.project-event summary { cursor: pointer; }
+.project-event ul { padding-left: var(--sp-5); }
+@media (max-width: 600px) {
+  .project-main { padding-inline: var(--sp-4); }
+  .project-metrics { grid-template-columns: 1fr; }
+  .project-event details { margin-left: 0; }
+}

@@ -9,6 +9,8 @@ Endpoints:
     GET /api/index     → INDEX.json contents (asset counts, categories)
     GET /api/stats     → live runtime stats (memory hits, watcher scans, etc.)
     GET /api/memory    → MemoryManager entries (sample, capped)
+    GET /projects      → daily overview across registered projects
+    GET /api/projects  → project observations and daily Codex token deltas
 
 Usage:
     >>> from vibe_framework import Dashboard
@@ -171,7 +173,7 @@ class Dashboard:
                 token = (query.get("token", [None])[0]
                          or self.headers.get("X-Auth-Token"))
                 if (dashboard.auth_token and token != dashboard.auth_token
-                        and path not in {"/app.js", "/graph.js", "/style.css"}):
+                        and path not in {"/app.js", "/graph.js", "/style.css", "/projects.js", "/projects.css"}):
                     self._send(401, b'{"error":"unauthorized"}', "application/json")
                     return
 
@@ -181,6 +183,34 @@ class Dashboard:
                         self._send(200, body[0], body[1])
                     else:
                         self._send(404, b"Dashboard HTML not found", "text/plain")
+                    return
+
+                if path == "/api/projects":
+                    # Cross-project data is local by default, including when the
+                    # existing dashboard is bound to a network interface.
+                    host = self.headers.get("Host", "").split(":", 1)[0].lower()
+                    if not dashboard.auth_token and (
+                            self.client_address[0] != "127.0.0.1" or host not in {"127.0.0.1", "localhost"}):
+                        self._send(403, b'{"error":"local access or authentication required"}', "application/json")
+                        return
+                    try:
+                        days = int(query.get("days", ["7"])[0])
+                        if not 1 <= days <= 31:
+                            raise ValueError
+                    except ValueError:
+                        self._send(400, b'{"error":"days must be between 1 and 31"}', "application/json")
+                        return
+
+                    import sqlite3
+
+                    from .projects_dashboard import project_overview
+
+                    try:
+                        data = project_overview(days)
+                    except (OSError, sqlite3.Error):
+                        self._send(503, b'{"error":"project data unavailable"}', "application/json")
+                        return
+                    self._send(200, json.dumps(data).encode("utf-8"), "application/json")
                     return
 
                 if path == "/api/index":
@@ -245,7 +275,7 @@ class Dashboard:
                     return
 
                 # fallback: static asset (e.g. style.css)
-                rel = path.lstrip("/")
+                rel = "projects.html" if path == "/projects" else path.lstrip("/")
                 if rel and not rel.startswith("api/"):
                     body = dashboard._serve_static(rel)
                     if body:

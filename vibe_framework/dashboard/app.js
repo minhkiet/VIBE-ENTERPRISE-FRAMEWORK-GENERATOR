@@ -73,8 +73,9 @@
     // Tab nav links switch panels without page navigation.
     document.querySelectorAll(".tab-nav__item").forEach(function (link) {
       link.addEventListener("click", function (e) {
-        e.preventDefault();
         var href = link.getAttribute("href");
+        if (!href.startsWith("#")) return;
+        e.preventDefault();
         if (href === "#dashboard") switchTab("dashboard");
         else if (href === "#context") switchTab("context");
         else if (href === "#graph") switchTab("graph");
@@ -421,6 +422,8 @@
   }
 
   // -------- Boot --------
+  const projectsLink = document.getElementById("project-overview-link");
+  if (projectsLink && TOKEN) projectsLink.href = "/projects?token=" + encodeURIComponent(TOKEN);
   initTabs();
   document.getElementById("commands").innerHTML = renderCommands();
   refresh();

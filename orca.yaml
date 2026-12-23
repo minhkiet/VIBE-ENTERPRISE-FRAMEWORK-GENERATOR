@@ -1,0 +1,24 @@
+scripts:
+  setup: uv sync --frozen --extra dev && npm --prefix vibe_framework_web ci
+
+environmentRecipes:
+  - id: vercel-sandbox
+    name: Vercel Sandbox
+    create: ./scripts/orca-vm/vercel-create.cmd
+    destroy: ./scripts/orca-vm/vercel-destroy.cmd
+    timeoutSeconds:
+      create: 1800
+      destroy: 120
+    passEnv:
+      - GH_TOKEN
+      - GITHUB_TOKEN
+      - VERCEL_*
+      - ORCA_*
+      - APPDATA
+      - LOCALAPPDATA
+      - USERPROFILE
+      - SystemRoot
+      - ComSpec
+      - PATHEXT
+      - TEMP
+      - TMP

@@ -26,10 +26,8 @@ def test_rea_tool_files_exist():
 def test_rea_compiled_runtime_present():
     """Verify the compiled REA runtime exists when it has been built.
 
-    ponytail: `dist/` is a gitignored build output (tools/rea AGENTS.md:
-    never commit dist/ or node_modules/). The root repository CI does not
-    build the Node runtime, so assert its presence only when a build exists
-    and skip otherwise instead of failing a run that never built it.
+    CI builds the runtime before pytest. Local runs without a compiled
+    runtime skip this check.
     """
     repo_root = Path(__file__).resolve().parent.parent
     rea_dir = repo_root / "tools" / "rea"

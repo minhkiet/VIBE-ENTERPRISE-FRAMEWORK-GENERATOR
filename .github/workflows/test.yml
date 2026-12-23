@@ -13,10 +13,10 @@ jobs:
     timeout-minutes: 15
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
           cache: pip
@@ -25,6 +25,25 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: tools/rea/.nvmrc
+
+      - name: Install Prompting UI MCP dependencies
+        working-directory: tools/prompting-ui-mcp/mcp
+        run: npm ci --no-audit --no-fund
+
+      - name: Install REA dependencies
+        working-directory: tools/rea
+        env:
+          HUSKY: "0"
+        run: npm ci --no-audit --no-fund
+
+      - name: Build the REA runtime
+        working-directory: tools/rea
+        run: npm run build:cached
 
       # ponytail: pytest-cov provides the `coverage` CLI used by the
       # coverage steps below and writes .coverage / htmlcov.
@@ -39,7 +58,7 @@ jobs:
 
       - name: Upload coverage HTML
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: coverage-html
           path: htmlcov
@@ -49,12 +68,12 @@ jobs:
       # SDKs sometimes change codegen for WinForms in subtle ways. Match the
       # version explicitly so CI matches local dev (8.0.416).
       - name: Setup .NET 8 SDK
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v5
         with:
           dotnet-version: "8.0.x"
 
       - name: Cache NuGet packages
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.nuget/packages
           key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}

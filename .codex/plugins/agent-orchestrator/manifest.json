@@ -1,0 +1,18 @@
+{
+  "name": "vibe-framework-agent-orchestrator",
+  "version": "1.0.0",
+  "description": "Cross-agent persona & lifecycle orchestrator (/spec -> /plan -> /build -> /test -> /review -> /ship) for Antigravity, Codex, and all vibe coding tools.",
+  "author": "Vibe Enterprise Framework Team",
+  "format": "universal",
+  "platforms": ["antigravity", "codex", "claude-code", "cursor", "windsurf", "trae", "opencode", "kiro", "openhands"],
+  "agents": [
+    "vibe-orchestrator",
+    "antigravity-coordinator",
+    "codex-runner",
+    "code-reviewer",
+    "test-engineer",
+    "security-auditor",
+    "planner",
+    "debugger"
+  ]
+}

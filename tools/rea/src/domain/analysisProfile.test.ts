@@ -28,7 +28,7 @@ describe("analysis profile commitments", () => {
     ).toBe(3);
   });
 
-  it("commits parameter objects larger than the former byte ceiling", () => {
+  it("commits parameter objects above 64 KiB", () => {
     const parameters = Object.fromEntries(
       Array.from({ length: 5 }, (_, index) => [
         `parameter-${String(index)}`,
@@ -64,5 +64,12 @@ describe("analysis profile commitments", () => {
     expect(() =>
       analysisProfileSchema.parse({ ...profile, digest: "0".repeat(64) }),
     ).toThrow(/digest/u);
+  });
+
+  it("projects known provider identity fields at construction", () => {
+    const liveProvider = { ...PROVIDER, transient_status: "starting" };
+    const profile = createAnalysisProfile(liveProvider, { loader: "default" });
+    expect(profile.provider).toEqual(PROVIDER);
+    expect(analysisProfileSchema.parse(profile)).toEqual(profile);
   });
 });

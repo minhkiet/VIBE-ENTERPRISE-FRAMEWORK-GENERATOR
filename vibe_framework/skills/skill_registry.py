@@ -160,6 +160,7 @@ class CrossAgentSkillRegistry:
         "security-review",
         "test-analysis",
         "perf-optimization",
+        "fast-anything",
         "stability",
         "data-quality",
         "code-graph-analysis",
@@ -202,8 +203,10 @@ class CrossAgentSkillRegistry:
             # Security
             "security-review",
             "vietnam-payment-review",
+            "ho-so-tmdt",
             # Domain
             "vietnam-address",
+            "ho-so-tmdt",
             "bazi",
             "document-ocr",
             # AI & RAG
@@ -219,6 +222,7 @@ class CrossAgentSkillRegistry:
             # Quality
             "test-analysis",
             "perf-optimization",
+            "fast-anything",
             "stability",
             "data-quality",
             # Meta
@@ -252,9 +256,11 @@ class CrossAgentSkillRegistry:
             # Security
             "security-review",
             "vietnam-payment-review",
+            "ho-so-tmdt",
             # Quality
             "test-analysis",
             "perf-optimization",
+            "fast-anything",
             "stability",
             "data-quality",
             # Meta
@@ -287,9 +293,11 @@ class CrossAgentSkillRegistry:
             # Security
             "security-review",
             "vietnam-payment-review",
+            "ho-so-tmdt",
             # Quality
             "test-analysis",
             "perf-optimization",
+            "fast-anything",
             "stability",
             "data-quality",
             # Meta
@@ -570,6 +578,14 @@ class CrossAgentSkillRegistry:
                 "pre_gates": ["U.1", "U.2", "U.3", "U.4"],
                 "post_gates": ["U.5", "U.6", "U.7", "§X"],
             },
+            "fast-anything": {
+                "version": "1.5.1",
+                "description": "Profile apps and port hottest pure functions to Rust with recorded-call verification",
+                "tags": ["performance", "rust", "profiling", "hotspot", "port", "ffi"],
+                "triggers": ["fast-anything", "port to rust", "rewrite in rust", "hot path", "hotspot"],
+                "pre_gates": ["U.1", "U.2", "U.3", "U.4"],
+                "post_gates": ["U.5", "U.6", "U.7", "§X"],
+            },
             # ── Quality ───────────────────────────────────────────────────
             "test-analysis": {
                 "version": "1.0.0",
@@ -618,6 +634,14 @@ class CrossAgentSkillRegistry:
                 "description": "Vietnamese administrative addresses parser",
                 "tags": ["vietnam", "address", "province", "district"],
                 "triggers": ["vietnam address", "province", "district", "ward"],
+                "pre_gates": ["U.1", "U.2", "U.3", "U.4"],
+                "post_gates": ["U.5", "U.6", "U.7", "§X"],
+            },
+            "ho-so-tmdt": {
+                "version": "1.0.0",
+                "description": "Vietnam e-commerce dossier & policy drafting (Mẫu số 01/02, Online.gov.vn)",
+                "tags": ["vietnam", "tmdt", "ecommerce", "legal", "compliance"],
+                "triggers": ["ho-so-tmdt", "hồ sơ thương mại điện tử", "online.gov.vn", "mẫu số 01", "tmdt"],
                 "pre_gates": ["U.1", "U.2", "U.3", "U.4"],
                 "post_gates": ["U.5", "U.6", "U.7", "§X"],
             },

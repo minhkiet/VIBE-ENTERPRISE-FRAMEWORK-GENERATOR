@@ -4,7 +4,7 @@
 > **Total Skills:** 120+ | **Rules:** 45 | **Agents:** 23 | **Commands:** 47 | **MCP Servers:** 6
 
 > **Mới (2026-10-13):**
-> - **REA (Reverse Engineer Anything) (NEW):** [morluto/rea](https://github.com/morluto/rea) (v6.4.0) — One CLI & MCP server for reverse engineering native binaries (PE/ELF/Mach-O qua Ghidra/Hopper/IDA), managed .NET, Electron/JS ASAR, Android APKs (JADX), WASM, EVM bytecode, Go binaries, and runtime process observation (pwntools, Frida, LLDB, CDP).
+> - **REA (Reverse Engineer Anything) (NEW):** [morluto/rea](https://github.com/morluto/rea) (v7.0.0) — One CLI & MCP server for reverse engineering native binaries (PE/ELF/Mach-O qua Ghidra/Hopper/IDA), managed .NET, Electron/JS ASAR, Android APKs (JADX), WASM, EVM bytecode, Go binaries, firmware/packaged formats, and runtime process observation (pwntools, Frida, LLDB, CDP).
 > - **reverse-engineer-anything skill:** Evidence preservation, artifact inspection, and cleanroom reconstruction.
 > - **/rea & /reverse commands:** Reverse engineering workflows and automated CLI/MCP routing.
 >
@@ -144,7 +144,7 @@
 | `frontend-redesign` | `skills/frontend-redesign/` | Redesign existing UI |
 | `dashboard-ui` | `skills/dashboard-ui/` | Dashboard/Admin components (inputs, tables, forms, pickers) |
 | `ui-designer` | `agents/ui-designer.md` | Design systems, layouts, typography |
-| `ui-ux-pro-max` | `skills/ui-ux-pro-max/` | **117k stars** - 79 styles, 192 palettes, 74 fonts, 192 reasoning rules, 22 stacks |
+| `ui-ux-pro-max` | `skills/ui-ux-pro-max/` | **117k stars** - v2.15.0 - 80 searchable styles (89 total), 194 palettes, 74 fonts, 194 reasoning rules, 141 UX guidelines, 20 motion presets, 23 stacks |
 | `evondev-ui-ux` | `skills/evondev-ui-ux/` | **evondevKit** - UI/UX cho app (dashboard, danh sách, bảng, form, modal). Default design mode với wireframe. Gọi `/evon:ui-ux` |
 
 ### 2.2 App UI Components (evondevKit)
@@ -372,7 +372,7 @@
 | `vbs-scan-security` | `skills/vbs-scan-security/` | **NEW (2026-10-03):** [vbsec](https://github.com/tanviet12/vbsec) — 21 rule cross-language vulnerability scanner, L1-L4 data flow analysis, optional `--sca` (OSV.dev live CVE) + `--auto-fix` (agentic patch loop). Reasoning-based, không pattern-match thuần. 5 language overlays: Go/PHP/TS-JS/Python/.NET. Slash command `/vbs-scan-security`. |
 | `vietnam-payment-review` | `skills/vietnam-payment-review/` | MoMo, SePay, PayOS, ZaloPay |
 | `hackingtool` | `skills/sec_hackingtool/` | **Pentest/OSINT bridge** — 183 tools (nmap, nuclei, sherlock, subfinder, maigret, sqlmap, impacket, …) via `tools/hackingtool-plugin/`. Use `/pentest` slash command. Active scan cần authorization. |
-| `reverse-engineer-anything` | `skills/sec_reverse-engineer-anything/` | **NEW (2026-10-13):** [morluto/rea](https://github.com/morluto/rea) (v6.4.0) — Reverse engineer anything with unified CLI & MCP server. Native binaries (Hopper/Ghidra/IDA), .NET, Electron/JS ASAR, Android APK (JADX), WASM, EVM bytecode, Go binaries, runtime observation with evidence preservation. Slash commands: `/rea`, `/reverse`. |
+| `reverse-engineer-anything` | `skills/sec_reverse-engineer-anything/` | **NEW (2026-10-13, updated 2026-11-30):** [morluto/rea](https://github.com/morluto/rea) (v7.0.0, skill v63) — Reverse engineer anything with unified CLI & MCP server. Native binaries (Hopper/Ghidra/IDA), .NET, Electron/JS ASAR, Android APK (JADX), WASM, EVM bytecode, Go binaries, firmware/packaged formats, runtime observation with evidence preservation. Slash commands: `/rea`, `/reverse`. |
 
 ### 6.2 Security Rules
 
@@ -834,7 +834,7 @@ web-cloner + site-crawler + route-discovery + full-site-clone + image-workflow
 ### Bundle A: Web & Dashboard
 ```markdown
 1. evondev-ui-ux (app UI - dashboard, danh sách, bảng, form)
-2. ui-ux-pro-max (design system generator - 117k stars)
+2. ui-ux-pro-max (design system generator v2.15.0 - 117k stars)
 3. frontend-taste (anti-slop frontend)
 4. hallmark v2.0.0 (floor/reflex/finish gates)
 5. dashboard-ui (components)
@@ -936,7 +936,7 @@ Các skills có thể gọi Python scripts để thực thi các tác vụ tự 
 
 | Skill | Script | Mục đích |
 |-------|--------|-----------|
-| `ui-ux-pro-max` | `scripts/search.py` | Design System Generator, BM25 search, 192 reasoning rules |
+| `ui-ux-pro-max` | `scripts/search.py` | Design System Generator, BM25 search, 194 reasoning rules |
 | `ui-ux-pro-max` | `scripts/design_system.py` | Generate complete design system cho project |
 
 ### Data Engineering

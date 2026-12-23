@@ -1,0 +1,14 @@
+{
+  "name": "vibe-framework-quality-engineering",
+  "version": "1.0.0",
+  "description": "Test-Driven Development (TDD) and Prove-It verification engine",
+  "author": "Vibe Enterprise Framework Team",
+  "format": "universal",
+  "keywords": [
+    "tdd",
+    "testing",
+    "prove-it",
+    "quality-gates",
+    "verification"
+  ]
+}

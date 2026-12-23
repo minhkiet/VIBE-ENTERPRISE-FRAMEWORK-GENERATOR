@@ -20,7 +20,7 @@ Instead of starting every coding session from zero and falling into generic "AI 
 1. **Routes requests** to the right domain knowledge via a fast `ContextRouter`.
 2. **Stores architectural decisions and bug history** in a SQLite-backed memory layer (`~/.cursor/memory/decisions.sqlite`).
 3. **Reuses 50+ curated skills and 43 strict rules** (`.mdc`), enforcing surgical code edits and YAGNI discipline.
-4. **Integrates ECC Universal v2.2.2** (68 agents, 292 skills, 94 commands) and **REA v6.4.0** (Reverse Engineer Anything).
+4. **Integrates ECC Universal v2.2.2** (68 agents, 292 skills, 94 commands) and **REA v7.0.0** (Reverse Engineer Anything).
 5. **Provides 22 production-grade landing & SaaS templates** with zero dependencies, rich interactive logic, and human-crafted aesthetics.
 6. **Supports 6 distinctive design themes** with an instant theme switcher and a secure CMS Dashboard (`admin` / `admin@123`).
 
@@ -37,7 +37,7 @@ Instead of starting every coding session from zero and falling into generic "AI 
 | **Themes** | 6 custom visual themes | `vibe_framework_web/src/styles/main.css` |
 | **Agent Personas** | 18 specialized roles | `.cursor/AGENTS.md` |
 | **ECC Integration** | 68 agents, 292 skills, 94 commands | [ECC v2.2.2](https://github.com/affaan-m/ECC) |
-| **REA Integration** | Universal reverse engineering & decompilation | [morluto/rea v6.4.0](https://github.com/morluto/rea) |
+| **REA Integration** | Universal reverse engineering & decompilation | [morluto/rea v7.0.0](https://github.com/morluto/rea) |
 | **Prompting UI MCP** | Offline UI catalog (37 layouts, 161 specimens, 29 App Kits) + 3-device visual capture & Impeccable/mobile gate | [huybndc/prompting-ui-mcp v0.2.0](https://github.com/huybndc/prompting-ui-mcp) (`tools/prompting-ui-mcp/`) |
 | **gflow-cli MCP** | Optional Google Flow image/video tools (Nano Banana 2.1, Imagen 4, Veo 3.1) | `python tools/mcp_config_generator.py --add gflow` |
 | **VBS Security Scanner** | 21 cross-language vulnerability rules + SCA | `.cursor/skills/sec_reverse-engineer-anything/` |
@@ -183,6 +183,23 @@ DEFINE          PLAN           BUILD          VERIFY         SHIP
 └──────┘      └──────┘      └──────┘      └──────┘      └──────┘
   /spec          /plan          /build        /test         /ship
 ```
+
+### Lập kế hoạch bằng tệp Markdown
+
+Gọi `$planning-with-files` trong Codex hoặc chọn skill `planning-with-files` trong trình hỗ trợ `.agents/skills`. Skill lưu kế hoạch, phát hiện và tiến độ vào `task_plan.md`, `findings.md` và `progress.md` để có thể đọc lại khi tiếp tục công việc ở phiên mới.
+
+Chạy từ thư mục gốc của dự án để khởi tạo bộ tệp cho một tác vụ riêng trên PowerShell. Dùng `PLAN_ID` mà script in ra khi tiếp tục tác vụ.
+
+```powershell
+& ./.agents/skills/planning-with-files/scripts/init-session.ps1 -PlanDir
+```
+
+Workspace dùng bản v3.29.4 theo giấy phép MIT. [Commit upstream](https://github.com/OthmanAdi/planning-with-files/tree/d2ad4277f0adc69f4b69444e53411e989ee4f997)
+
+- **Codex** tự nạp kế hoạch khi bắt đầu phiên và khi nhận prompt, nhắc cập nhật tiến độ quanh thao tác sửa tệp và trước khi nén ngữ cảnh. Mở phiên mới từ workspace đã tin cậy và duyệt hook mới qua `/hooks` hoặc **Settings → Hooks**. [Cấu hình Codex](.codex/hooks.json)
+- **Cursor** tự nạp kế hoạch khi bắt đầu phiên Agent và nhắc cập nhật tiến độ sau thao tác sửa tệp. Mở lại workspace để Cursor nạp cấu hình hook. [Cấu hình Cursor](.cursor/hooks.json)
+
+Hook dùng Python 3 và shell POSIX. Trên Windows, cần `uv` và Git for Windows trong `PATH`. Cursor cũng dùng `uv` trên macOS và Linux. Đặt `PLANNING_DISABLED=1` trước khi mở ứng dụng để tắt hook cho phiên đó. Nếu khởi tạo kế hoạch với chế độ `-Gated`, hook kết thúc phiên có thể yêu cầu tiếp tục khi còn công việc.
 
 ### 1.1 Image & Video Workflow (gflow-cli)
 
@@ -477,4 +494,4 @@ Hệ thống tích hợp trang quản trị CMS Dashboard chuyên nghiệp tại
   - Repo Releases: `v1.7.0`
   - Framework Payload: `4.2.0`
   - ECC Universal: `2.2.2`
-  - REA Engine: `6.4.0`
+  - REA Engine: `7.0.0`

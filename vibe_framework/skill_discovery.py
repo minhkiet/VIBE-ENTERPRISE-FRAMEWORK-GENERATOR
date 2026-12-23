@@ -332,6 +332,22 @@ class SkillRegistry:
                     "mẫu 01", "mẫu 02", "đề án 05", "chuẩn hóa web tmđt"
                 ],
             ),
+            SkillMetadata(
+                name="ho-so-tmdt",
+                version="1.0.0",
+                description="Vietnam e-commerce dossier & policy drafting (Thông báo/Đăng ký TMĐT, Mẫu số 01/02, Nghị định 248/2026/NĐ-CP, Online.gov.vn)",
+                tags=["vietnam", "tmdt", "ecommerce", "legal", "compliance", "online.gov.vn"],
+                path=".cursor/skills/ho-so-tmdt/SKILL.md",
+                pre_review_sections=[],
+                post_review_sections=[],
+                trigger_keywords=[
+                    "ho-so-tmdt", "/ho-so-tmdt", "$ho-so-tmdt",
+                    "hồ sơ thương mại điện tử", "thương mại điện tử", "tmdt",
+                    "thông báo website", "đăng ký website", "online.gov.vn",
+                    "mẫu số 01", "mẫu số 02", "1.115417", "nghị định 248",
+                ],
+                dependencies=[],
+            ),
             # Marketing umbrella — single entry representing 47 marketingskills
             # concept-refs (sync 2026-07-15 with coreyhaines31/marketingskills,
             # 39k stars). Per skill-registry.mdc §9, NO SKILL.md file is
@@ -648,6 +664,23 @@ class SkillRegistry:
                     "performance", "optimize", "memory", "speed", "fast", "slow",
                     "token", "cost", "cache", "profiling", "benchmark", "bundle", "size"
                 ],
+            ),
+            # fast-anything Skill (EL4CTEO/fast-anything)
+            SkillMetadata(
+                name="fast-anything",
+                version="1.5.1",
+                description="Port hot pure functions in Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R, or PowerShell to Rust with recorded-call parity verification",
+                tags=["performance", "rust", "profiling", "hotspot", "port", "ffi", "pyo3", "napi"],
+                path=".cursor/skills/fast-anything/SKILL.md",
+                pre_review_sections=["P.1"],
+                post_review_sections=["P.2"],
+                trigger_keywords=[
+                    "fast-anything", "/fast-anything", "$fast-anything", "/fast",
+                    "rewrite in rust", "rewrite the slow part in rust",
+                    "port to rust", "hot path", "hotspot", "speed up python",
+                    "fast_scan", "fast_port", "fast_verify",
+                ],
+                dependencies=["perf-optimization"],
             ),
             # Stability Skill
             SkillMetadata(
@@ -1302,6 +1335,7 @@ class CrossAgentSkillDiscovery:
         "reverse-engineer-anything",
         "test-analysis",
         "perf-optimization",
+        "fast-anything",
         "stability",
         "data-quality",
     ]
@@ -1317,6 +1351,7 @@ class CrossAgentSkillDiscovery:
             "pay2s",
             "bct-compliance",
             "vietnam-address",
+            "ho-so-tmdt",
             "bazi",
             "document-ocr",
             "weknora-kb",
@@ -1328,6 +1363,7 @@ class CrossAgentSkillDiscovery:
             "prompting-ui",
             "skill-installer",
             "reverse-engineer-anything",
+            "fast-anything",
         ],
         "codex": [
             "ponytail",
@@ -1338,12 +1374,16 @@ class CrossAgentSkillDiscovery:
             "pay2s",
             "bct-compliance",
             "prompting-ui",
+            "ho-so-tmdt",
             "reverse-engineer-anything",
+            "fast-anything",
         ],
         "claude-code": [
             "claude-specific",
             "bct-compliance",
             "prompting-ui",
+            "ho-so-tmdt",
+            "fast-anything",
         ],
         "grok": [
             "grok-specific",

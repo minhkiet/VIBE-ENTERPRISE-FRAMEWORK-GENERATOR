@@ -971,7 +971,7 @@ When reviewing motion code, output a single markdown table — never a "Before:/
 
 ### 11.A Why a pointer and not the database
 
-`ui-ux-pro-max` ships with ~30MB of CSV data: 50+ styles, 161 palettes, 57 font pairings, 161 product types, 99 UX guidelines, 25 chart types across 10 stacks. Embedding that into `SKILL.md` would:
+`ui-ux-pro-max` v2.15.0 ships with ~30MB of CSV data: 80 searchable styles (89 catalogued), 194 palettes, 74 font pairings, 194 product types, 141 UX guidelines, 25 chart types, and 20 motion presets across 23 stacks. Embedding that into `SKILL.md` would:
 - Blow past Codex's skill-loading budget per request
 - Go stale instantly when the source repo updates
 - Duplicate data that already lives in `.cursor/rules/ui-visual-design.mdc`
@@ -983,21 +983,15 @@ When you need a style, palette, font pairing, or UX rule:
 1. **§2.A Design System Map** — if the brief matches an official system (Fluent, Carbon, Material, Polaris, Primer, GOV.UK, USWDS, Radix, shadcn/ui), use that. Stop here.
 2. **§0.E Existing project tokens** — check `package.json`, `tailwind.config.*`, `:root` CSS vars. If a committed palette exists, identity-preservation wins.
 3. **`.cursor/rules/ui-visual-design.mdc`** — for general visual design principles in this workspace.
-4. **`ui-ux-pro-max` CLI (optional, install on demand):**
+4. **`ui-ux-pro-max` local script (preferred):**
    ```bash
-   # One-time install for the project
-   npm install -g ui-ux-pro-max-cli
-   uipro init --ai cursor
-   ```
-   Then query:
-   ```bash
-   # Style + palette + font pairing for a brief
-   uipro search "<keywords>" --design-system
+   python .agents/skills/ui-ux-pro-max/scripts/search.py "<keywords>" --design-system
 
    # Stack-specific guidance
-   uipro search "<topic>" --stack react
+   python .agents/skills/ui-ux-pro-max/scripts/search.py "<topic>" --stack react
    ```
    Use `--domain` to scope: `style`, `color`, `typography`, `ux`, `chart`, `product`, `stack`.
+   The npm CLI (`npm install -g ui-ux-pro-max-cli`, then `uipro search ...`) is optional when the local script is unavailable.
 5. **Vercel Web Interface Guidelines** (see §11.C) — for a11y/perf/UX compliance rules.
 
 ### 11.C Vercel Web Interface Guidelines (⭐4)

@@ -1,3 +1,5 @@
+import { fileIdentity } from "../../fixtures/evidenceSubject.js";
+import { projectCliAnalysisResult } from "../../../src/cli/projectCliAnalysisResult.js";
 import { mkdir, symlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
@@ -6,17 +8,19 @@ import {
   Uint8ArrayReader,
   Uint8ArrayWriter,
   ZipWriter,
+  type ZipWriterAddDataOptions,
 } from "@zip.js/zip.js";
 import { describe, expect, it } from "vitest";
 
 import { fragmentInventoryEvidence } from "../../fixtures/artifactEvidence.js";
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
+import { minimalMachoImage } from "../../fixtures/nativeHeaders.js";
 import {
   createNonApplicationZipInventory,
   requireSuccessfulProjection,
 } from "../../support/applicationSessionFixture.js";
 
-import { projectAppleApplicationEvidence } from "../../../src/application/apple/AppleApplicationService.js";
+import { projectAppleApplicationEvidence } from "../../../src/application/InventoryProjectionEvidence.js";
 import { createDirectAnalysis } from "../../../src/composition/directAnalysis.js";
 import { thinMach } from "../../../src/domain/binaryTarget.fixture.js";
 import { appleApplicationProjectionResultSchema } from "../../../src/domain/apple/appleApplication.js";
@@ -49,15 +53,15 @@ async function createCompleteAppleProjection() {
   for (let index = 0; index < NATIVE_COUNT; index++) {
     await writer.add(
       `Payload/Complete.app/Frameworks/Native${String(index).padStart(3, "0")}.dylib`,
-      new Uint8ArrayReader(
-        Uint8Array.from([0xcf, 0xfa, 0xed, 0xfe, 0x0c, 0, 0, 1]),
-      ),
+      new Uint8ArrayReader(Uint8Array.from(minimalMachoImage())),
     );
   }
   await writeFile(path, await writer.close());
 
   const inventory = parseEvidence(
-    await runProviderAnalysis(path, "inventory_artifact", {}),
+    await runProviderAnalysis(path, "inventory_artifact", {}).then(
+      projectCliAnalysisResult,
+    ),
   );
   const fragments = fragmentInventoryEvidence(inventory, 3);
   const result = projectAppleApplicationEvidence({
@@ -65,8 +69,11 @@ async function createCompleteAppleProjection() {
   });
 
   if (!result.ok) throw new TypeError("Could not project fixture inventory");
+  expect(result.value.sources.map(({ evidence_id }) => evidence_id)).toEqual(
+    fragments.map(({ evidence_id }) => evidence_id),
+  );
   const projection = appleApplicationProjectionResultSchema.parse(
-    result.value.normalized_result,
+    result.value.evidence.normalized_result,
   );
   expect([...projection.source_evidence_ids].sort()).toEqual(
     fragments.map(({ evidence_id }) => evidence_id).sort(),
@@ -75,6 +82,44 @@ async function createCompleteAppleProjection() {
 }
 
 describe("Apple application projection", () => {
+  it("retains complete traversal and case-collision limits for a real IPA", async () => {
+    const root = await createTestTempDirectory("rea-apple-case-collision-");
+    const path = join(root, "CaseCollision.ipa");
+    const writer = new ZipWriter(new Uint8ArrayWriter());
+    await writer.add(
+      "Payload/Example.app/Contents/Info.plist",
+      new TextReader("upper"),
+    );
+    await writer.add(
+      "Payload/Example.app/contents/Info.plist",
+      new TextReader("lower"),
+    );
+    await writeFile(path, await writer.close());
+
+    const inventory = parseEvidence(
+      await runProviderAnalysis(path, "inventory_artifact", {}).then(
+        projectCliAnalysisResult,
+      ),
+    );
+    expect(inventory.normalized_result).toMatchObject({
+      coverage: { scope: "container-entries", status: "complete" },
+    });
+    const result = projectAppleApplicationEvidence({
+      inventory_evidence: [inventory],
+    });
+    const projection = appleApplicationProjectionResultSchema.parse(
+      requireSuccessfulProjection(result).normalized_result,
+    );
+
+    expect(projection.coverage).toEqual({
+      status: "complete-within-inventory",
+      inventory_complete: true,
+    });
+    expect(projection.limitations.join(" ")).toContain(
+      "case-insensitive destination",
+    );
+  });
+
   it("projects deterministic IPA components and bridge hypotheses from exact inventory Evidence", async () => {
     const root = await createTestTempDirectory("rea-apple-");
     const path = join(root, "Fixture.ipa");
@@ -86,15 +131,11 @@ describe("Apple application projection", () => {
     );
     await writer.add(
       "Payload/Fixture.app/Fixture",
-      new Uint8ArrayReader(
-        Uint8Array.from([0xcf, 0xfa, 0xed, 0xfe, 0x0c, 0, 0, 1]),
-      ),
+      new Uint8ArrayReader(Uint8Array.from(minimalMachoImage())),
     );
     await writer.add(
       "Payload/Fixture.app/Frameworks/React.framework/React",
-      new Uint8ArrayReader(
-        Uint8Array.from([0xcf, 0xfa, 0xed, 0xfe, 0x0c, 0, 0, 1]),
-      ),
+      new Uint8ArrayReader(Uint8Array.from(minimalMachoImage())),
     );
     await writer.add(
       "Payload/Fixture.app/main.js",
@@ -107,7 +148,9 @@ describe("Apple application projection", () => {
     await writeFile(path, await writer.close());
 
     const inventory = parseEvidence(
-      await runProviderAnalysis(path, "inventory_artifact", {}),
+      await runProviderAnalysis(path, "inventory_artifact", {}).then(
+        projectCliAnalysisResult,
+      ),
     );
     const first = projectAppleApplicationEvidence({
       inventory_evidence: [inventory],
@@ -164,8 +207,8 @@ describe("Apple application projection", () => {
       application_roots: [],
       bundles: [],
     });
-    expect(projection.limitations).toContain(
-      "No application bundle (Payload/*.app or *.app/Contents) was present in the supplied inventory pages.",
+    expect(projection.limitations).toContainEqual(
+      expect.stringMatching(/no application bundle.*inventory/iu),
     );
   });
 
@@ -176,7 +219,9 @@ describe("Apple application projection", () => {
     await writer.add("AndroidManifest.xml", new TextReader("<manifest/>"));
     await writeFile(path, await writer.close());
     const inventory = parseEvidence(
-      await runProviderAnalysis(path, "inventory_artifact", {}),
+      await runProviderAnalysis(path, "inventory_artifact", {}).then(
+        projectCliAnalysisResult,
+      ),
     );
     expect(
       projectAppleApplicationEvidence({ inventory_evidence: [inventory] }),
@@ -187,7 +232,155 @@ describe("Apple application projection", () => {
   });
 });
 
+const ENCRYPTED = { password: "fixture-only" };
+// A Unix symlink entry, which ZIP inventory reports without content identity.
+const SYMLINK = {
+  msDosCompatible: false,
+  versionMadeBy: 0x0314,
+  externalFileAttributes: 0o120777 * 0x10000,
+};
+
+async function projectArchive(
+  name: string,
+  members: readonly (readonly [string, ZipWriterAddDataOptions?])[],
+) {
+  const root = await createTestTempDirectory("rea-apple-unread-");
+  const path = join(root, name);
+  const writer = new ZipWriter(new Uint8ArrayWriter());
+  for (const [member, options = {}] of members)
+    await writer.add(
+      member,
+      options.directory ? undefined : new TextReader("fixture"),
+      options,
+    );
+  await writeFile(path, await writer.close());
+  const inventory = parseEvidence(
+    await runProviderAnalysis(path, "inventory_artifact", {}).then(
+      projectCliAnalysisResult,
+    ),
+  );
+  return appleApplicationProjectionResultSchema.parse(
+    requireSuccessfulProjection(
+      projectAppleApplicationEvidence({ inventory_evidence: [inventory] }),
+    ).normalized_result,
+  );
+}
+
+it("retains an encrypted IPA native library as unknown component evidence", async () => {
+  const projection = await projectArchive("Encrypted.ipa", [
+    ["Payload/Fixture.app/Info.plist"],
+    ["Payload/Fixture.app/libentry.dylib", ENCRYPTED],
+  ]);
+
+  expect(projection.components.native_libraries).toEqual([]);
+  expect(projection.unavailable_components).toEqual([
+    expect.objectContaining({
+      path: "Payload/Fixture.app/libentry.dylib",
+      artifact_id: null,
+      sha256: null,
+      encrypted: true,
+    }),
+  ]);
+  expect(projection.coverage).toEqual({
+    status: "partial",
+    inventory_complete: true,
+  });
+  expect(projection.limitations).toContainEqual(
+    expect.stringContaining("component absence is unknown"),
+  );
+});
+
+it("keeps symlinks out of unavailable components", async () => {
+  const projection = await projectArchive("Linked.zip", [
+    ["Fixture.app/Contents/Info.plist"],
+    [
+      "Fixture.app/Contents/Frameworks/Core.framework/Versions/Current",
+      SYMLINK,
+    ],
+  ]);
+
+  expect(projection.symlinks).toEqual([
+    "Fixture.app/Contents/Frameworks/Core.framework/Versions/Current",
+  ]);
+  expect(projection.unavailable_components).toEqual([]);
+  expect(projection.coverage.status).toBe("complete-within-inventory");
+});
+
+it("applies application-root and sidecar rules to unread entries", async () => {
+  const projection = await projectArchive("Unread.zip", [
+    ["Fixture.app/Contents/Info.plist"],
+    ["Fixture.app/Contents/MacOS/Fixture", ENCRYPTED],
+    ["Fixture.app/Contents/._Info.plist", ENCRYPTED],
+    ["Installer/setup.pkg", ENCRYPTED],
+  ]);
+
+  expect(projection.application_roots).toEqual(["Fixture.app"]);
+  expect(projection.unavailable_components.map(({ path }) => path)).toEqual([
+    "Fixture.app/Contents/MacOS/Fixture",
+  ]);
+  expect(projection.limitations).toContain(
+    "1 inventoried entries outside every application root are not attributed to the application.",
+  );
+  expect(projection.coverage).toEqual({
+    status: "partial",
+    inventory_complete: true,
+  });
+});
+
 describe("macOS application projection", () => {
+  it("classifies launchd plists by their owning directory instead of unrelated ancestors", async () => {
+    const root = await createTestTempDirectory("rea-apple-launchd-domain-");
+    const path = join(root, "Launchd.zip");
+    const expected = [
+      [
+        "LaunchDaemons/Sample.app/Contents/Library/LaunchAgents/agent.plist",
+        "agent",
+      ],
+      [
+        "LaunchDaemons/Sample.app/Contents/Resources/LaunchDaemons/Nested.app/Contents/Library/LaunchAgents/nested.plist",
+        "agent",
+      ],
+      [
+        "LaunchAgents/Other.app/Contents/Library/LaunchDaemons/daemon.plist",
+        "daemon",
+      ],
+      [
+        "launchdaemons/Case.app/contents/library/launchagents/mixed.plist",
+        "agent",
+      ],
+    ] as const;
+    const writer = new ZipWriter(new Uint8ArrayWriter());
+    for (const [entry] of expected)
+      await writer.add(entry, new TextReader("<plist><dict/></plist>"));
+    await writer.add(
+      "LaunchDaemons/Sample.app/Contents/Library/LaunchAgents/nested/ignored.plist",
+      new TextReader("<plist><dict/></plist>"),
+    );
+    await writeFile(path, await writer.close());
+
+    const inventory = parseEvidence(
+      await runProviderAnalysis(path, "inventory_artifact", {}).then(
+        projectCliAnalysisResult,
+      ),
+    );
+    const projection = appleApplicationProjectionResultSchema.parse(
+      requireSuccessfulProjection(
+        projectAppleApplicationEvidence({ inventory_evidence: [inventory] }),
+      ).normalized_result,
+    );
+    expect(
+      projection.components.launchd_plists.map(({ path, domain }) => [
+        path,
+        domain,
+      ]),
+    ).toEqual(expect.arrayContaining([...expected]));
+    expect(projection.components.launchd_plists).toHaveLength(expected.length);
+    expect(projection.coverage).toEqual({
+      status: "complete-within-inventory",
+      inventory_complete: true,
+    });
+  });
+
   it("projects a macOS .app directory inventory with nested bundle roles", async () => {
     const root = await createTestTempDirectory("rea-apple-macos-");
     const app = join(root, "Fixture.app");
@@ -219,7 +412,9 @@ describe("macOS application projection", () => {
     );
 
     const inventory = parseEvidence(
-      await runProviderAnalysis(app, "inventory_artifact", {}),
+      await runProviderAnalysis(app, "inventory_artifact", {}).then(
+        projectCliAnalysisResult,
+      ),
     );
     const result = projectAppleApplicationEvidence({
       inventory_evidence: [inventory],
@@ -227,9 +422,16 @@ describe("macOS application projection", () => {
     const projection = appleApplicationProjectionResultSchema.parse(
       requireSuccessfulProjection(result).normalized_result,
     );
-    expect(requireSuccessfulProjection(result).subject?.format).toBe(
-      "directory",
-    );
+    // The selected .app directory is named by its complete tree digest.
+    expect(requireSuccessfulProjection(result).subject.identity).toEqual({
+      kind: "directory",
+      algorithm: "rea-directory-tree",
+      version: 1,
+      sha256:
+        inventory.subject.identity.kind === "directory"
+          ? inventory.subject.identity.sha256
+          : "unexpected",
+    });
     expect(projection).toMatchObject({
       root_format: "directory",
       platforms: ["macos"],
@@ -285,14 +487,14 @@ describe("Apple application projection completeness", () => {
     const writer = new ZipWriter(new Uint8ArrayWriter());
     await writer.add(
       `${applicationRoot}/Fixture`,
-      new Uint8ArrayReader(
-        Uint8Array.from([0xcf, 0xfa, 0xed, 0xfe, 0x0c, 0, 0, 1]),
-      ),
+      new Uint8ArrayReader(Uint8Array.from(minimalMachoImage())),
     );
     await writeFile(path, await writer.close());
 
     const inventory = parseEvidence(
-      await runProviderAnalysis(path, "inventory_artifact", {}),
+      await runProviderAnalysis(path, "inventory_artifact", {}).then(
+        projectCliAnalysisResult,
+      ),
     );
     const result = projectAppleApplicationEvidence({
       inventory_evidence: [inventory],
@@ -300,11 +502,23 @@ describe("Apple application projection completeness", () => {
     if (!result.ok) throw result.error;
     expect(
       appleApplicationProjectionResultSchema.parse(
-        result.value.normalized_result,
+        result.value.evidence.normalized_result,
       ),
     ).toMatchObject({
       application_roots: [applicationRoot],
       components: { executables: [expect.any(Object)] },
     });
+  });
+});
+
+it("keeps explicit directories out of unavailable file components", async () => {
+  const projection = await projectArchive("Directories.ipa", [
+    ["Payload/Fixture.app/", { directory: true }],
+    ["Payload/Fixture.app/Info.plist"],
+  ]);
+  expect(projection.unavailable_components).toEqual([]);
+  expect(projection.coverage).toEqual({
+    status: "complete-within-inventory",
+    inventory_complete: true,
   });
 });

@@ -1,0 +1,7 @@
+{
+  "name": "agent-orchestrator",
+  "version": "1.0.0",
+  "description": "Cross-agent persona & lifecycle orchestrator for Vibe coding tools",
+  "author": "Vibe Enterprise Framework Team",
+  "keywords": ["agents", "orchestration", "antigravity", "codex", "lifecycle", "subagents"]
+}

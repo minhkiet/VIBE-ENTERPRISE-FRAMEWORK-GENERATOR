@@ -1,18 +1,28 @@
+import { z } from "zod";
 import {
   flutterInputSchemas,
+  dartAotInspectionInputSchema,
   flutterResultSchemas,
 } from "../../domain/flutter/flutterBuildAnalysis.js";
+import { dartAotSummaryViewResultSchema } from "../../domain/analysisView/summarySchemas/dartAotSummarySchema.js";
 import type { ToolContract } from "../toolContractTypes.js";
 import { evidenceResultOf } from "../toolOutputSchemaPrimitives.js";
-import { toolContractMetadata } from "../toolEffects.js";
+import { toolContractMetadata, toolEffects } from "../toolEffects.js";
 
 /** Flutter build identification by pure APK parsing. */
 export const FLUTTER_TOOL_CONTRACTS = [
   {
     name: "identify_flutter_build",
-    ...toolContractMetadata("identify_flutter_build"),
+    cli: true,
+    ...toolContractMetadata(
+      "identify_flutter_build",
+      toolEffects({
+        mutatesSession: true,
+        writesFilesystem: true,
+      }),
+    ),
     description:
-      "Identify a Flutter app's build facts by pure parsing: the Dart VM snapshot hash from every lib/<abi>/libapp.so AOT section (vm and isolate, cross-checked), per-ABI library digests, the engine library's GNU build-id, and any labeled Dart version or toolchain strings libflutter.so carries. The snapshot hash is the artifact that maps to a Dart SDK release through an external dataset; REA performs no lookup. No engine, no execution, no external tools.",
+      "Identify a Flutter app's build facts by pure parsing: observed Dart snapshot hashes from lib/<abi>/libapp.so, per-ABI library digests, the engine library's GNU build-id, and any labeled Dart version or toolchain strings libflutter.so carries. Complete snapshot coverage currently expects two independent headers in the legacy split VM/isolate profile; unified and other layouts can yield partial build facts. The snapshot hash maps to a Dart SDK release through an external dataset; REA performs no lookup. No engine, no execution, no external tools.",
     kind: "flutter-provider",
     inputSchema: flutterInputSchemas.identify_flutter_build,
     outputSchema: evidenceResultOf(flutterResultSchemas.identify_flutter_build),
@@ -25,12 +35,24 @@ export const FLUTTER_TOOL_CONTRACTS = [
   },
   {
     name: "inspect_dart_aot",
-    ...toolContractMetadata("inspect_dart_aot"),
+    cli: true,
+    ...toolContractMetadata(
+      "inspect_dart_aot",
+      toolEffects({
+        mutatesSession: true,
+        writesFilesystem: true,
+      }),
+    ),
     description:
-      "Inspect one ABI's Dart AOT snapshot inside an APK: the four snapshot symbols located through the ELF dynamic symbol table with their offsets, sizes, and section headers (magic, kind, length), the snapshot hash, and a bounded string-pool projection from the isolate data section (package: source URIs, dart: SDK URIs, identifier-like tokens) exposing the app's dependency structure. String-pool entries are byte-pattern observations, not deserialized cluster semantics; typed class and function recovery needs an SDK-specific parser. No engine, no execution.",
+      "Inspect one APK ABI's Dart AOT snapshot without executing it. Supports legacy split VM/isolate FullAOT kind 3 and unified FullAOT kind 2. Returns the observed profile, snapshot exports, headers, hashes and bounded package:/dart:/identifier-like byte-pattern strings. pool_policy.contains selects strings before collection; other pool budgets do not raise APK/ELF/response limits. Omitted detail returns all facts within the agent result budget, else the retained summary; detail summary retains them for inspect_analysis_view kind dart-aot, collections package_uris/dart_uris/class_like_tokens, using parent_evidence_id and row paging. Counts are lower bounds and page exhaustion never proves complete pool coverage.",
     kind: "flutter-provider",
-    inputSchema: flutterInputSchemas.inspect_dart_aot,
-    outputSchema: evidenceResultOf(flutterResultSchemas.inspect_dart_aot),
+    inputSchema: dartAotInspectionInputSchema,
+    outputSchema: evidenceResultOf(
+      z.union([
+        flutterResultSchemas.inspect_dart_aot,
+        dartAotSummaryViewResultSchema,
+      ]),
+    ),
     examples: [
       {
         title: "Inspect the preferred ABI's AOT snapshot",
@@ -39,6 +61,10 @@ export const FLUTTER_TOOL_CONTRACTS = [
       {
         title: "Inspect one ABI explicitly",
         input: { path: "/targets/Example.apk", abi: "arm64-v8a" },
+      },
+      {
+        title: "Inspect snapshot identity with retained string lists",
+        input: { path: "/targets/Example.apk", detail: "summary" },
       },
     ],
   },

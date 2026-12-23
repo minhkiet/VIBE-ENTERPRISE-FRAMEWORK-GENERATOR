@@ -395,6 +395,22 @@ class McpConfigGenerator:
         """Add both Prompting UI MCP servers (prompting-catalog and prompting-studio)."""
         self.add_prompting_catalog()
         self.add_prompting_studio()
+
+    def add_fast_anything(self):
+        """Add fast-anything MCP server (EL4CTEO/fast-anything)."""
+        import shutil
+        if shutil.which("fast-anything"):
+            self.config.mcpServers["fast-anything"] = {
+                "command": "fast-anything",
+                "args": ["mcp"],
+                "description": "fast-anything - Profile apps and port hottest pure functions to Rust with parity verification",
+            }
+        else:
+            self.config.mcpServers["fast-anything"] = {
+                "command": "npx",
+                "args": ["-y", "@el4cteo/fast-anything", "mcp"],
+                "description": "fast-anything - Profile apps and port hottest pure functions to Rust with parity verification",
+            }
     
     def add_external(self, name: str, config: dict):
         """Add external MCP server."""
@@ -525,7 +541,7 @@ def main():
         dest="add_servers",
         choices=[
             "vercel", "browser", "zalo", "telegram", "facebook", "google",
-            "shopee", "rea", "pinterest", "file-ops", "codegraph", "gflow", "gflow-readonly",
+            "shopee", "rea", "fast-anything", "pinterest", "file-ops", "codegraph", "gflow", "gflow-readonly",
             "prompting-catalog", "prompting-studio", "prompting-ui",
         ],
         help="Add additional MCP servers"
@@ -554,6 +570,7 @@ def main():
         print("  google   - Google APIs")
         print("  shopee   - Shopee Seller API")
         print("  rea      - REA Reverse Engineer Anything")
+        print("  fast-anything - Profile apps and port hottest pure functions to Rust")
         print("  pinterest - Pinterest image/video search and download")
         print("  file-ops - Local workspace file operations")
         print("  codegraph - Local code graph backed by vibe framework")
@@ -586,6 +603,8 @@ def main():
                 generator.add_shopee()
             elif server == "rea":
                 generator.add_rea()
+            elif server == "fast-anything":
+                generator.add_fast_anything()
             elif server == "pinterest":
                 generator.add_pinterest()
             elif server == "file-ops":

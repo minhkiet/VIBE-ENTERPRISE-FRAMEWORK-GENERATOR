@@ -8,14 +8,19 @@ This document describes the cross-agent synchronization protocol for vibe coding
 
 ## Overview
 
-The framework supports four vibe coding agents with unified skill and rule management:
+The framework supports 17 vibe coding tools with unified skill, agent, plugin, and rule management (see `VIBE_WORKFLOW_GUIDE.md` for the full matrix). Core runtimes include:
 
-| Agent | Identifier | Gate Prefix | Platform |
-|-------|-----------|-------------|----------|
-| Cursor IDE | `cursor` | `K` | Local IDE |
-| Codex | `codex` | `CX` | Cloud (origin.cursor.com) |
-| Claude Code | `claude-code` | `C` | Anthropic |
-| Grok | `grok` | `G` | x.com/grok |
+| Agent / Tool | Identifier | Gate Prefix | Primary Config | Platform |
+|-------|-----------|-------------|----------------|----------|
+| Cursor IDE | `cursor` | `K` | `.cursorrules` | Local IDE |
+| OpenAI Codex | `codex` | `CX` | `AGENTS.md` | CLI / IDE / Cloud |
+| Google Antigravity | `antigravity` | `AG` | `GEMINI.md` | Antigravity / Gemini CLI |
+| Claude Code | `claude-code` | `C` | `CLAUDE.md` | Anthropic CLI |
+| Windsurf | `windsurf` | `W` | `.windsurfrules` | Local IDE |
+| Trae | `trae` | `TR` | `.trae/rules/project-rules.md` | ByteDance IDE |
+| OpenCode | `opencode` | `OC` | `.opencode/instructions.md` | Terminal / IDE |
+| Kiro / Amazon Q | `kiro` | `KR` | `.kiro/steering/vibe-enterprise.md` | AWS IDE |
+| Continue / Zed / OpenHands / Augment / Junie / Cline / Roo / Copilot / Aider | `continue`, `zed`, `openhands`, `augment`, `junie`, `cline`, `roo`, `copilot`, `aider` | `CN`/`ZD`/`OH`/`AU`/`JN`/`CL`/`R`/`CP`/`AI` | Tool-native | Multi-platform |
 
 ---
 

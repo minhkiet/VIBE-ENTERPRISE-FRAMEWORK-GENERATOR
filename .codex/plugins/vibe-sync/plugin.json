@@ -1,0 +1,7 @@
+{
+  "name": "vibe-sync",
+  "version": "1.0.0",
+  "description": "Universal Multi-Tool Vibe Sync & Diagnostics plugin",
+  "author": "Vibe Enterprise Framework Team",
+  "keywords": ["vibe-sync", "antigravity", "codex", "cursor", "multi-tool", "adapters"]
+}

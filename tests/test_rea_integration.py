@@ -39,7 +39,7 @@ def test_rea_compiled_runtime_present():
 
 
 def test_rea_cli_execution():
-    """Verify REA CLI runs with node and reports version 6.4.0."""
+    """Verify REA CLI runs with node and reports version 7.0.0."""
     repo_root = Path(__file__).resolve().parent.parent
     rea_dir = repo_root / "tools" / "rea"
     if not (rea_dir / "dist").is_dir():
@@ -52,7 +52,38 @@ def test_rea_cli_execution():
         cwd=str(repo_root),
     )
     assert res.returncode == 0, f"rea CLI failed with error: {res.stderr}"
-    assert "6.4.0" in res.stdout.strip()
+    assert "7.0.0" in res.stdout.strip()
+
+
+def test_rea_v7_sync_metadata():
+    """Verify vendored REA metadata and mirrored skills match upstream v7.0.0."""
+    repo_root = Path(__file__).resolve().parent.parent
+    rea_dir = repo_root / "tools" / "rea"
+
+    package = json.loads((rea_dir / "package.json").read_text(encoding="utf-8"))
+    server = json.loads((rea_dir / "server.json").read_text(encoding="utf-8"))
+    generated = (rea_dir / "src" / "generatedPackageMetadata.ts").read_text(encoding="utf-8")
+    sync_doc = (rea_dir / "SYNC.md").read_text(encoding="utf-8")
+
+    assert package["version"] == "7.0.0"
+    assert server["version"] == "7.0.0"
+    assert server["packages"][0]["version"] == "7.0.0"
+    assert 'version: "7.0.0"' in generated
+    assert 'skillVersion: "63"' in generated
+    assert "v7.0.0" in sync_doc
+    assert "skill version 63" in sync_doc
+
+    mirrored_skills = [
+        repo_root / ".agents" / "skills" / "reverse-engineer-anything" / "SKILL.md",
+        repo_root / ".agents" / "skills" / "sec_reverse-engineer-anything" / "SKILL.md",
+        repo_root / ".cursor" / "skills" / "reverse-engineer-anything" / "SKILL.md",
+        repo_root / ".cursor" / "skills" / "sec_reverse-engineer-anything" / "SKILL.md",
+        rea_dir / ".agents" / "skills" / "reverse-engineer-anything" / "SKILL.md",
+        rea_dir / "skills" / "reverse-engineer-anything" / "SKILL.md",
+        repo_root / "vibe-code-framework" / "03-skills" / "reverse-engineer-anything" / "SKILL.md",
+    ]
+    for skill_path in mirrored_skills:
+        assert 'version: "63"' in skill_path.read_text(encoding="utf-8"), skill_path
 
 
 def test_rea_skills_exist():

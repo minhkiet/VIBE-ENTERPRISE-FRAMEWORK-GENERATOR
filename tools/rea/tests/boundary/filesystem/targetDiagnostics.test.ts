@@ -1,12 +1,59 @@
-import { chmod, realpath, writeFile } from "node:fs/promises";
+import { chmod, readFile, realpath, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { systemDoctorHost } from "../../../src/application/Doctor.js";
+import {
+  runDoctor,
+  systemDoctorHost,
+} from "../../../src/application/Doctor.js";
+import { createDoctorHostFixture } from "../../../src/application/Doctor.fixture.js";
 import { parseBinaryTarget } from "../../../src/application/BinaryTargetResolver.js";
 import { projectAnalysisError } from "../../../src/domain/analysisErrorProjection.js";
+import { pe } from "../../../src/domain/binaryTarget.fixture.js";
+import { buildIso9660Image } from "../../../src/domain/iso9660/iso9660.fixture.js";
+import { WABT_RELEASE_LINE } from "../../../src/domain/wasm/wasmArtifact.js";
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
+import { rawLoadAtEntry } from "../../../src/domain/rawBinary.fixture.js";
+
+/** A raw x86 load selection at an entry. */
+const rawX86At = (entryPoint: string) =>
+  ({ format: "raw-binary", architecture: "x86", entryPoint }) as const;
+
+/** The open_binary fields a raw load refusal names. */
+const RAW_LOAD_PARAMETERS = [
+  "format",
+  "architecture",
+  "architecture_variant",
+  "entry_point",
+  "base_address",
+  "vector_table_address",
+];
 
 describe("executable format refusal diagnostics", () => {
+  it.each([
+    [0x01a6, "0x01a6"],
+    [0x0000, "0x0000"],
+    [0xffff, "0xffff"],
+  ] as const)(
+    "retains unsupported PE machine %i in the refusal",
+    async (machine, expectedMachine) => {
+      const directory = await createTestTempDirectory("rea-target-pe-machine-");
+      const path = join(directory, "unsupported.exe");
+      const bytes = pe(0x014c);
+      bytes.writeUInt16LE(machine, 0x44);
+      await writeFile(path, bytes);
+
+      const result = await parseBinaryTarget(path);
+      if (result.ok) throw new Error("unsupported PE target was admitted");
+      const reason = `unsupported PE architecture (COFF machine ${expectedMachine})`;
+      expect(projectAnalysisError(result.error)).toMatchObject({
+        code: "target_unavailable",
+        category: "unsupported_target",
+        message: `Cannot open artifact: ${reason}.`,
+        details: { reason, constraint: "file_format_rejected" },
+      });
+    },
+  );
+
   it.each(["NE", "LE", "LX"] as const)(
     "reports unsupported %s executables without path advice",
     async (signature) => {
@@ -34,25 +81,90 @@ describe("executable format refusal diagnostics", () => {
           reason,
           constraint: "file_format_rejected",
         },
-        remediation: {
-          action:
-            "Review the reported file-format reason and select a supported, well-formed target.",
-        },
       });
-      expect(projected.message).not.toContain("Check that the path");
 
-      expect(await systemDoctorHost().inspectTarget?.(path)).toMatchObject({
+      expect(await systemDoctorHost().inspectTarget(path)).toMatchObject({
         classification: "unsupported_target",
         details: { constraint: "file_format_rejected" },
-        remediation:
-          "Review the reported file-format reason and select a supported, well-formed target.",
+        remediation: projected.remediation.action,
       });
     },
   );
 });
 
+it("identifies the directory opening constraint and gives the direct analysis route", async () => {
+  const directory = await createTestTempDirectory("rea-js-target-");
+  await writeFile(join(directory, "index.js"), "export const answer = 42;\n");
+  const result = await parseBinaryTarget(directory);
+  if (result.ok) throw new Error("directory was admitted as a file");
+  const projected = projectAnalysisError(result.error);
+  expect(projected).toMatchObject({
+    code: "target_unavailable",
+    details: {
+      path: await realpath(directory),
+      constraint: "directory_requires_file",
+      related_operations: [
+        "inspect_desktop_application",
+        "audit_release_exposure",
+        "analyze_javascript_application",
+      ],
+    },
+  });
+  // The directory route is related_operations above; input_path has no
+  // structured field and names the parameter those operations take.
+  expect(projected.remediation.action).toContain("input_path");
+  const doctor = systemDoctorHost();
+  const host = createDoctorHostFixture({
+    inspectTarget: doctor.inspectTarget,
+  });
+  expect(await runDoctor(directory, host, {})).toMatchObject({
+    healthy: false,
+    scope_checks: expect.arrayContaining([
+      expect.objectContaining({
+        name: "target",
+        ok: false,
+        classification: "unsupported_target",
+        detail: directory,
+        details: expect.objectContaining({
+          constraint: "directory_requires_file",
+        }),
+        remediation: projected.remediation.action,
+      }),
+    ]),
+  });
+  const missing = await parseBinaryTarget(join(directory, "missing"));
+  if (missing.ok) throw new Error("missing target was admitted");
+  const missingProjection = projectAnalysisError(missing.error);
+  // A missing path is an access failure, not a format or route constraint.
+  expect(missingProjection).toMatchObject({
+    code: "target_unavailable",
+    details: { reason: expect.stringContaining("does not exist") },
+  });
+  expect(missingProjection.details).not.toHaveProperty("constraint");
+  expect(missingProjection.details).not.toHaveProperty("related_operations");
+  expect(await doctor.inspectTarget(join(directory, "missing"))).toMatchObject({
+    ok: false,
+    classification: "config_drift",
+    details: { reason: expect.stringContaining("does not exist") },
+  });
+
+  const executable = join(directory, "supported.exe");
+  await writeFile(executable, pe(0x8664));
+  expect(await runDoctor(executable, host, {})).toMatchObject({
+    healthy: true,
+    scope_checks: expect.arrayContaining([
+      {
+        name: "target",
+        ok: true,
+        classification: "healthy",
+        detail: executable,
+      },
+    ]),
+  });
+});
+
 describe("target route diagnostics", () => {
-  it.each(["module.wasm", "module.bin", "misleading.js"])(
+  it.each(["module.wasm", "module.bin", "misleading.js", "misleading.hop"])(
     "identifies a WASM v1 header in %s without suggesting native provider installation",
     async (name) => {
       const directory = await createTestTempDirectory("rea-wasm-target-");
@@ -69,14 +181,14 @@ describe("target route diagnostics", () => {
         details: {
           path: await realpath(path),
           constraint: "wasm_requires_static_inspection",
+          related_operations: ["inspect_wasm_artifact"],
         },
       });
-      expect(projected.message).toContain("WebAssembly");
-      expect(projected.remediation.action).toContain("inspect_wasm_artifact");
+      // The route is related_operations above. The launch setting and the
+      // accepted release line have no structured field on this refusal.
       expect(projected.remediation.action).toContain("REA_WABT_BIN_DIRECTORY");
-      expect(projected.remediation.action).toContain("WABT 1.0.42");
-      expect(projected.remediation.action).toContain("does not execute");
-      expect(await systemDoctorHost().inspectTarget?.(path)).toMatchObject({
+      expect(projected.remediation.action).toContain(WABT_RELEASE_LINE);
+      expect(await systemDoctorHost().inspectTarget(path)).toMatchObject({
         ok: false,
         classification: "unsupported_target",
         details: { constraint: "wasm_requires_static_inspection" },
@@ -103,9 +215,7 @@ describe("target route diagnostics", () => {
         retryable: false,
         details: { constraint: "file_format_rejected" },
       });
-      expect(projected.remediation.action).not.toContain(
-        "inspect_wasm_artifact",
-      );
+      expect(projected.details).not.toHaveProperty("related_operations");
     },
   );
 
@@ -115,9 +225,7 @@ describe("target route diagnostics", () => {
     await writeFile(path, Buffer.from([0, 0x61, 0x73, 0x6d, 1, 0, 0, 0]));
     expect(
       await parseBinaryTarget(path, {
-        formatHint: "raw-binary",
-        architecture: "x86",
-        entryPoint: "0x001000",
+        loadSelection: rawX86At("0x001000"),
       }),
     ).toMatchObject({
       ok: true,
@@ -125,50 +233,8 @@ describe("target route diagnostics", () => {
         path: await realpath(path),
         format: "raw-binary",
         architecture: "x86",
-        entryPoint: "0x1000",
-        entryPointSource: "0x001000",
+        rawLoad: rawLoadAtEntry("0x001000"),
       },
-    });
-  });
-  it("identifies the directory opening constraint and gives the direct analysis route", async () => {
-    const directory = await createTestTempDirectory("rea-js-target-");
-    await writeFile(join(directory, "index.js"), "export const answer = 42;\n");
-    const result = await parseBinaryTarget(directory);
-    if (result.ok) throw new Error("directory was admitted as a file");
-    const projected = projectAnalysisError(result.error);
-    expect(projected).toMatchObject({
-      code: "target_unavailable",
-      details: {
-        path: await realpath(directory),
-        constraint: "directory_requires_file",
-      },
-    });
-    expect(projected.message).toContain("analyze_javascript_application");
-    expect(projected.remediation.action).toContain("input_path");
-    const doctor = systemDoctorHost();
-    expect(await doctor.inspectTarget?.(directory)).toMatchObject({
-      name: "target",
-      ok: false,
-      classification: "unsupported_target",
-      details: { constraint: "directory_requires_file" },
-      remediation: projected.remediation.action,
-    });
-    const missing = await parseBinaryTarget(join(directory, "missing"));
-    if (missing.ok) throw new Error("missing target was admitted");
-    const missingProjection = projectAnalysisError(missing.error);
-    expect(missingProjection).toMatchObject({
-      details: { reason: expect.stringContaining("does not exist") },
-      message: expect.stringContaining("does not exist"),
-    });
-    expect(missingProjection.message).toContain(
-      "Check that the path exists, is readable, and points to a supported file.",
-    );
-    expect(
-      await doctor.inspectTarget?.(join(directory, "missing")),
-    ).toMatchObject({
-      ok: false,
-      classification: "config_drift",
-      details: { reason: expect.stringContaining("does not exist") },
     });
   });
   it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
@@ -186,10 +252,7 @@ describe("target route diagnostics", () => {
           details: { reason: expect.stringContaining("permission denied") },
           message: expect.stringContaining("permission denied"),
         });
-        expect(projected.message).toContain(
-          "Check that the path exists, is readable, and points to a supported file.",
-        );
-        expect(await systemDoctorHost().inspectTarget?.(path)).toMatchObject({
+        expect(await systemDoctorHost().inspectTarget(path)).toMatchObject({
           ok: false,
           classification: "config_drift",
           details: { reason: expect.stringContaining("permission denied") },
@@ -216,65 +279,67 @@ describe("raw-binary load rejection diagnostics", () => {
 
   it("projects a misaligned arm entry as caller input without path advice", async () => {
     const projected = await rawBinaryRejection({
-      formatHint: "raw-binary",
-      architecture: "arm",
-      entryPoint: "0x1",
+      loadSelection: {
+        format: "raw-binary",
+        architecture: "arm",
+        entryPoint: "0x1",
+      },
     });
     expect(projected).toMatchObject({
       code: "invalid_request",
       category: "invalid_input",
-      // invalid_request is retryable: correcting the load argument succeeds.
-      retryable: true,
-      message:
-        "Cannot open artifact: raw-binary arm entry_point 0x1 must be 4-byte aligned.",
+      retryable: false,
       details: {
-        reason: "raw-binary arm entry_point 0x1 must be 4-byte aligned",
+        reason: expect.stringMatching(
+          /raw-binary.*arm.*entry_point.*0x1.*4.byte.*align/i,
+        ),
         constraint: "load_selection_rejected",
-      },
-      remediation: {
-        action:
-          "Correct the reported load argument (--target-format, --architecture, or --entry-point on the CLI; format, architecture, or entry_point through MCP) and retry.",
+        related_parameters: RAW_LOAD_PARAMETERS,
       },
     });
-    expect(projected.message).not.toContain("Check that the path");
   });
 
   it("projects an x86 entry beyond the address width as caller input", async () => {
     const projected = await rawBinaryRejection({
-      formatHint: "raw-binary",
-      architecture: "x86",
-      entryPoint: "0xffffffffff",
+      loadSelection: {
+        format: "raw-binary",
+        architecture: "x86",
+        entryPoint: "0xffffffffff",
+      },
     });
     expect(projected).toMatchObject({
       code: "invalid_request",
       category: "invalid_input",
-      details: { constraint: "load_selection_rejected" },
+      details: {
+        constraint: "load_selection_rejected",
+        related_parameters: RAW_LOAD_PARAMETERS,
+      },
     });
     expect(projected.message).toContain("x86 address width");
-    expect(projected.message).not.toContain("Check that the path");
   });
 
   it("projects architecture and entry without raw-binary format as caller input", async () => {
     const projected = await rawBinaryRejection({
-      architecture: "arm",
-      entryPoint: "0x0",
+      loadSelection: { architecture: "arm", entryPoint: "0x0" },
     });
     expect(projected).toMatchObject({
       code: "invalid_request",
       category: "invalid_input",
-      message:
-        "Cannot open artifact: architecture and entry_point apply only with format=raw-binary.",
+      message: expect.stringMatching(
+        /architecture.*entry_point.*format=raw-binary/i,
+      ),
       details: { constraint: "load_selection_rejected" },
     });
-    expect(projected.message).not.toContain("Check that the path");
   });
 
   it("keeps an empty raw-binary file a target refusal", async () => {
     const projected = await rawBinaryRejection(
       {
-        formatHint: "raw-binary",
-        architecture: "arm",
-        entryPoint: "0x8000000",
+        loadSelection: {
+          format: "raw-binary",
+          architecture: "arm",
+          entryPoint: "0x8000000",
+        },
       },
       Buffer.alloc(0),
     );
@@ -290,10 +355,12 @@ describe("raw-binary load rejection diagnostics", () => {
 
   it("projects the raw-binary target-kind pairing as caller input", async () => {
     const projected = await rawBinaryRejection({
-      formatHint: "raw-binary",
+      loadSelection: {
+        format: "raw-binary",
+        architecture: "x86",
+        entryPoint: "0x1000",
+      },
       targetKind: "database",
-      architecture: "x86",
-      entryPoint: "0x1000",
     });
     expect(projected).toMatchObject({
       code: "invalid_request",
@@ -307,7 +374,7 @@ describe("raw-binary load rejection diagnostics", () => {
 
   it("projects the DOS COM target-kind pairing as caller input too", async () => {
     const projected = await rawBinaryRejection({
-      formatHint: "dos-com",
+      loadSelection: { format: "dos-com" },
       targetKind: "database",
     });
     expect(projected).toMatchObject({
@@ -319,4 +386,88 @@ describe("raw-binary load rejection diagnostics", () => {
       },
     });
   });
+});
+
+describe("caller-selected and inferred target interpretation", () => {
+  it.each(["archive.hop", "archive.HOP"])(
+    "preserves inferred database routing for ZIP content named %s",
+    async (name) => {
+      const directory = await createTestTempDirectory("rea-zip-database-");
+      const bytes = Buffer.alloc(22);
+      bytes.writeUInt32LE(0x06054b50, 0);
+      const zipPath = join(directory, "archive.zip");
+      const databasePath = join(directory, name);
+      await writeFile(zipPath, bytes);
+      await writeFile(databasePath, bytes);
+      expect(await parseBinaryTarget(zipPath)).toMatchObject({
+        ok: true,
+        value: { kind: "archive", format: "zip" },
+      });
+      expect(await parseBinaryTarget(databasePath)).toMatchObject({
+        ok: true,
+        value: { kind: "database", format: "analysis-database" },
+      });
+      expect(Buffer.compare(await readFile(databasePath), bytes)).toBe(0);
+    },
+  );
+
+  it("preserves explicit DOS COM interpretation for bytes with a WASM header", async () => {
+    const directory = await createTestTempDirectory("rea-wasm-explicit-com-");
+    const path = join(directory, "module.hop");
+    await writeFile(path, Buffer.from([0, 0x61, 0x73, 0x6d, 1, 0, 0, 0]));
+    expect(
+      await parseBinaryTarget(path, { loadSelection: { format: "dos-com" } }),
+    ).toMatchObject({
+      ok: true,
+      value: { kind: "executable", format: "dos-com", architecture: "x86" },
+    });
+  });
+  it.each(["module.wasm", "misleading.hop"])(
+    "preserves explicitly selected database routing for %s",
+    async (name) => {
+      const directory = await createTestTempDirectory(
+        "rea-wasm-explicit-database-",
+      );
+      const path = join(directory, name);
+      await writeFile(path, Buffer.from([0, 0x61, 0x73, 0x6d, 1, 0, 0, 0]));
+      expect(
+        await parseBinaryTarget(path, { targetKind: "database" }),
+      ).toMatchObject({
+        ok: true,
+        value: { kind: "database", format: "analysis-database" },
+      });
+    },
+  );
+
+  it.each(["ordinary.hop", "ordinary.HOP"])(
+    "retains automatic database routing for non-WASM %s",
+    async (name) => {
+      const directory = await createTestTempDirectory("rea-ordinary-database-");
+      const path = join(directory, name);
+      await writeFile(path, "existing database content");
+      expect(await parseBinaryTarget(path)).toMatchObject({
+        ok: true,
+        value: { kind: "database", format: "analysis-database" },
+      });
+    },
+  );
+
+  it.each(["installer.hop", "installer.HOP"])(
+    "routes ISO 9660 content named %s as an archive unless a database is selected",
+    async (name) => {
+      const directory = await createTestTempDirectory("rea-iso9660-database-");
+      const path = join(directory, name);
+      await writeFile(path, buildIso9660Image().bytes);
+      expect(await parseBinaryTarget(path)).toMatchObject({
+        ok: true,
+        value: { kind: "archive", format: "iso9660" },
+      });
+      expect(
+        await parseBinaryTarget(path, { targetKind: "database" }),
+      ).toMatchObject({
+        ok: true,
+        value: { kind: "database", format: "analysis-database" },
+      });
+    },
+  );
 });

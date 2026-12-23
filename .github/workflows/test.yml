@@ -35,29 +35,22 @@ jobs:
         working-directory: tools/prompting-ui-mcp/mcp
         run: npm ci --no-audit --no-fund
 
-      - name: Install REA dependencies
-        working-directory: tools/rea
-        env:
-          HUSKY: "0"
-        run: npm ci --no-audit --no-fund
-
-      - name: Build the REA runtime
-        working-directory: tools/rea
-        run: npm run build:cached
-
       # ponytail: pytest-cov provides the `coverage` CLI used by the
       # coverage steps below and writes .coverage / htmlcov.
       - name: Run pytest
-        run: pytest --tb=short -v --cov=vibe_framework --cov-report=term-missing --cov-report=html:htmlcov
+        run: >-
+          pytest --tb=short -v --cov=vibe_framework --cov-report=term-missing --cov-report=html:htmlcov
+          --deselect=tests/test_rea_integration.py::test_rea_compiled_runtime_present
+          --deselect=tests/test_rea_integration.py::test_rea_cli_execution
 
       - name: Coverage summary
-        if: always()
+        if: ${{ !cancelled() && hashFiles('.coverage') != '' }}
         run: |
           coverage report --skip-covered
           echo "Coverage report generated under htmlcov/"
 
       - name: Upload coverage HTML
-        if: always()
+        if: ${{ !cancelled() && hashFiles('htmlcov/index.html') != '' }}
         uses: actions/upload-artifact@v6
         with:
           name: coverage-html
@@ -95,3 +88,42 @@ jobs:
 
       - name: Run .NET tests
         run: dotnet test vibe-setup-gui-wpf-tests/CursorSetupWpf.Tests.csproj -c Release --nologo
+
+  rea-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: tools/rea/.nvmrc
+
+      - name: Install REA dependencies
+        working-directory: tools/rea
+        env:
+          HUSKY: "0"
+        run: npm ci --no-audit --no-fund
+
+      - name: Build the REA runtime
+        working-directory: tools/rea
+        run: |
+          npm run build:cached
+          test -f dist/main.js
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Test the REA runtime and CLI version
+        run: >-
+          pytest --tb=short -v
+          tests/test_rea_integration.py::test_rea_compiled_runtime_present
+          tests/test_rea_integration.py::test_rea_cli_execution

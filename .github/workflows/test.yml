@@ -1,6 +1,7 @@
 name: tests
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, master, develop]
   pull_request:
@@ -68,6 +69,10 @@ jobs:
         run: |
           dotnet --version
           dotnet build -c Release --nologo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $exe = "bin/Release/net8.0-windows/win-x64/VibeCodeEnterpriseFramework.exe"
           if (-not (Test-Path $exe)) { throw "expected build output $exe" }
           Write-Host "OK: GUI built at $exe"
+
+      - name: Run .NET tests
+        run: dotnet test vibe-setup-gui-wpf-tests/CursorSetupWpf.Tests.csproj -c Release --nologo

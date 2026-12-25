@@ -7,7 +7,7 @@ import struct
 from abc import ABC, abstractmethod
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional, Sequence, Set
+from typing import Any, Dict, Iterator, List, Optional, Sequence, Set, Tuple
 
 from .config import SecondBrainConfig, load_config
 from .embeddings import fold_vietnamese, tokenize_multilingual
@@ -52,6 +52,86 @@ def _lexical_overlap_score(query: str, text: str) -> float:
     return overlap / math.sqrt(len(q_tokens) * min(len(t_tokens), len(q_tokens) * 6))
 
 
+def _apply_rrf_and_mmr(
+    candidates: List[Tuple[SearchHit, Sequence[float], int]],
+    top_k: int,
+    hybrid_alpha: float = 0.7,
+    rrf_k: int = 60,
+    mmr_lambda: Optional[float] = 0.75,
+) -> List[SearchHit]:
+    """
+    Re-rank passing candidates via Reciprocal Rank Fusion (vector rank + lexical rank)
+    and select a diverse top-k set using Maximal Marginal Relevance (MMR).
+
+    Each candidate is `(hit, vector, fts_rank_or_0)`. Preserves calibrated `hit.score`
+    in [0, 1] while improving ordering stability and eliminating near-duplicate chunks.
+    """
+    if not candidates:
+        return []
+
+    alpha = max(0.0, min(1.0, hybrid_alpha))
+    n = len(candidates)
+
+    # 1. Compute vector ranks (1-based)
+    vec_order = sorted(range(n), key=lambda i: candidates[i][0].vector_score, reverse=True)
+    vec_rank = {idx: rank for rank, idx in enumerate(vec_order, start=1)}
+
+    # 2. Compute lexical ranks (1-based, preferring FTS5 BM25 rank when available)
+    lex_order = sorted(
+        range(n),
+        key=lambda i: (candidates[i][0].lexical_score, -candidates[i][2] if candidates[i][2] > 0 else -9999),
+        reverse=True,
+    )
+    lex_rank = {idx: rank for rank, idx in enumerate(lex_order, start=1)}
+
+    max_rrf = 1.0 / (rrf_k + 1)
+    fused_scores: Dict[int, float] = {}
+    for i in range(n):
+        hit = candidates[i][0]
+        rrf = alpha / (rrf_k + vec_rank[i]) + (1.0 - alpha) / (rrf_k + lex_rank[i])
+        rrf_norm = rrf / max_rrf
+        # Blend calibrated relevance with rank-fused signal for stable ordering
+        fused_scores[i] = 0.65 * hit.score + 0.35 * rrf_norm
+
+    ranked_indices = sorted(
+        range(n),
+        key=lambda i: (fused_scores[i], candidates[i][0].score, candidates[i][0].vector_score),
+        reverse=True,
+    )
+
+    if mmr_lambda is None or mmr_lambda >= 1.0 or len(ranked_indices) <= 1:
+        return [candidates[i][0] for i in ranked_indices[:top_k]]
+
+    # 3. MMR diversity selection over top candidate pool
+    lam = max(0.0, min(1.0, mmr_lambda))
+    pool = ranked_indices[: max(top_k * 4, 20)]
+    selected: List[int] = [pool[0]]
+    remaining = pool[1:]
+
+    while len(selected) < top_k and remaining:
+        best_idx: Optional[int] = None
+        best_val = -1e9
+        for cand_idx in remaining:
+            cand_vec = candidates[cand_idx][1]
+            max_sim = max(
+                _cosine_similarity(cand_vec, candidates[s][1])
+                for s in selected
+            )
+            # Hard skip near-identical duplicate chunks (same content overlap)
+            if max_sim >= 0.96 and len(remaining) > (top_k - len(selected)):
+                continue
+            mmr_val = lam * fused_scores[cand_idx] - (1.0 - lam) * max_sim
+            if mmr_val > best_val:
+                best_val = mmr_val
+                best_idx = cand_idx
+        if best_idx is None:
+            break
+        selected.append(best_idx)
+        remaining.remove(best_idx)
+
+    return [candidates[i][0] for i in selected]
+
+
 class VectorStore(ABC):
     backend_name: str
 
@@ -85,6 +165,9 @@ class VectorStore(ABC):
         tags: Optional[List[str]] = None,
         min_score: float = 0.0,
         hybrid_alpha: float = 0.7,
+        mmr_lambda: Optional[float] = 0.75,
+        rrf_k: int = 60,
+        include_superseded: bool = False,
     ) -> List[SearchHit]:
         raise NotImplementedError
 
@@ -94,6 +177,28 @@ class VectorStore(ABC):
 
     def get_document_metadata(self, doc_id: str) -> Optional[Dict[str, Any]]:
         return None
+
+    def get_chunk(self, chunk_id: str) -> Optional[Dict[str, Any]]:
+        """Retrieve a full chunk by ID (Progressive Disclosure Layer 2)."""
+        return None
+
+    def supersede_document(self, old_doc_id: str, new_doc_id: str) -> bool:
+        """Mark an older document as superseded by a newer document."""
+        return False
+
+    def archive_document(self, doc_id: str) -> bool:
+        """Archive a document so it is excluded from active retrieval."""
+        return False
+
+    def touch_documents(self, doc_ids: Sequence[str]) -> None:
+        """Update access timestamp & hit count for retrieved documents."""
+        return None
+
+    def prune_stale_session_memories(
+        self, max_age_days: int = 30, min_hits: int = 0
+    ) -> Dict[str, Any]:
+        """Archive old, rarely-used temporary ai-session notes while protecting durable decisions."""
+        return {"archived_count": 0, "archived_doc_ids": []}
 
     def get_session_delivered_chunks(self, session_id: str) -> Dict[str, str]:
         """Return {chunk_id: content_hash} already delivered in this AI session."""
@@ -105,9 +210,13 @@ class VectorStore(ABC):
         """Record chunks delivered to an AI session to prevent repetition."""
         return None
 
+    def increment_metric(self, metric_key: str, delta: int = 1) -> None:
+        """Increment an advisor telemetry counter."""
+        return None
+
 
 class SQLiteVectorStore(VectorStore):
-    """Persistent zero-infrastructure Vector DB backed by SQLite + Cosine + FTS5 BM25 hybrid."""
+    """Persistent zero-infrastructure Vector DB backed by SQLite (WAL) + NumPy Cache + RRF/MMR + FTS5 BM25."""
 
     backend_name = "sqlite"
 
@@ -115,12 +224,18 @@ class SQLiteVectorStore(VectorStore):
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._fts_enabled = False
+        self._write_gen = 0
+        self._matrix_cache_key: Optional[Tuple[int, int, int]] = None
+        self._matrix_cache_rows: List[Dict[str, Any]] = []
+        self._matrix_cache_vecs: Any = None  # np.ndarray (N, D) normalized when numpy available
+        self._matrix_cache_dim: int = 0
         self._init_schema()
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
-        conn = sqlite3.connect(str(self.db_path))
+        conn = sqlite3.connect(str(self.db_path), timeout=3.0)
         conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA busy_timeout = 3000;")
         conn.execute("PRAGMA foreign_keys = ON;")
         try:
             with conn:
@@ -128,8 +243,20 @@ class SQLiteVectorStore(VectorStore):
         finally:
             conn.close()
 
+    def _invalidate_cache(self) -> None:
+        self._write_gen += 1
+        self._matrix_cache_key = None
+        self._matrix_cache_rows = []
+        self._matrix_cache_vecs = None
+        self._matrix_cache_dim = 0
+
     def _init_schema(self) -> None:
         with self._connect() as conn:
+            try:
+                conn.execute("PRAGMA journal_mode = WAL;")
+                conn.execute("PRAGMA synchronous = NORMAL;")
+            except sqlite3.OperationalError:
+                pass
             conn.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS documents (
@@ -145,6 +272,10 @@ class SQLiteVectorStore(VectorStore):
                     captured_at TEXT,
                     content_hash TEXT NOT NULL,
                     source_file_hash TEXT NOT NULL DEFAULT '',
+                    status TEXT NOT NULL DEFAULT 'active',
+                    superseded_by TEXT NOT NULL DEFAULT '',
+                    last_accessed_at TEXT NOT NULL DEFAULT '',
+                    hit_count INTEGER NOT NULL DEFAULT 0,
                     embed_model TEXT NOT NULL,
                     updated_at TEXT NOT NULL
                 );
@@ -188,15 +319,20 @@ class SQLiteVectorStore(VectorStore):
                 CREATE INDEX IF NOT EXISTS idx_session_deliveries_sid ON session_deliveries(session_id);
                 """
             )
-            # Lightweight forward-compatible migration for existing DBs created before source_file_hash
             cols = {
                 row["name"]
                 for row in conn.execute("PRAGMA table_info(documents)").fetchall()
             }
-            if "source_file_hash" not in cols:
-                conn.execute(
-                    "ALTER TABLE documents ADD COLUMN source_file_hash TEXT NOT NULL DEFAULT ''"
-                )
+            migrations = [
+                ("source_file_hash", "TEXT NOT NULL DEFAULT ''"),
+                ("status", "TEXT NOT NULL DEFAULT 'active'"),
+                ("superseded_by", "TEXT NOT NULL DEFAULT ''"),
+                ("last_accessed_at", "TEXT NOT NULL DEFAULT ''"),
+                ("hit_count", "INTEGER NOT NULL DEFAULT 0"),
+            ]
+            for col_name, col_def in migrations:
+                if col_name not in cols:
+                    conn.execute(f"ALTER TABLE documents ADD COLUMN {col_name} {col_def}")
 
             try:
                 conn.execute(
@@ -214,6 +350,70 @@ class SQLiteVectorStore(VectorStore):
             except sqlite3.OperationalError:
                 self._fts_enabled = False
 
+    def _current_db_fingerprint(self) -> Tuple[int, int, int]:
+        try:
+            st = self.db_path.stat()
+            wal_path = Path(str(self.db_path) + "-wal")
+            wal_sig = wal_path.stat().st_mtime_ns if wal_path.exists() else 0
+            return (st.st_mtime_ns ^ wal_sig, st.st_size, self._write_gen)
+        except OSError:
+            return (0, 0, self._write_gen)
+
+    def _ensure_chunk_cache(self, conn: sqlite3.Connection) -> None:
+        fp = self._current_db_fingerprint()
+        if self._matrix_cache_key == fp and self._matrix_cache_rows is not None:
+            return
+
+        rows = conn.execute(
+            "SELECT c.*, d.content_hash AS doc_content_hash, d.captured_at AS doc_captured_at, "
+            "COALESCE(d.status, 'active') AS doc_status "
+            "FROM chunks c LEFT JOIN documents d ON c.doc_id = d.doc_id"
+        ).fetchall()
+
+        cached_rows: List[Dict[str, Any]] = []
+        raw_vecs: List[List[float]] = []
+        dims: Set[int] = set()
+
+        for row in rows:
+            dim = int(row["embedding_dim"])
+            dims.add(dim)
+            vec = _unpack_vector(row["embedding_blob"], dim)
+            raw_vecs.append(vec)
+            row_tags = json.loads(row["tags_json"]) if row["tags_json"] else []
+            cached_rows.append(
+                {
+                    "chunk_id": row["chunk_id"],
+                    "doc_id": row["doc_id"],
+                    "chunk_index": int(row["chunk_index"]),
+                    "title": row["title"],
+                    "heading_path": row["heading_path"],
+                    "text": row["text"],
+                    "embed_text": row["embed_text"],
+                    "source_type": row["source_type"],
+                    "source_system": row["source_system"],
+                    "source_ref": row["source_ref"],
+                    "tags": row_tags,
+                    "tags_lower": {t.lower() for t in row_tags},
+                    "wikilinks": json.loads(row["wikilinks_json"]) if row["wikilinks_json"] else [],
+                    "doc_content_hash": str(row["doc_content_hash"] or ""),
+                    "doc_captured_at": str(row["doc_captured_at"] or ""),
+                    "doc_status": str(row["doc_status"] or "active"),
+                    "vector": vec,
+                }
+            )
+
+        self._matrix_cache_rows = cached_rows
+        if np is not None and raw_vecs and len(dims) == 1:
+            mat = np.asarray(raw_vecs, dtype=np.float32)
+            norms = np.linalg.norm(mat, axis=1, keepdims=True)
+            norms = np.where(norms > 0.0, norms, 1.0)
+            self._matrix_cache_vecs = mat / norms
+            self._matrix_cache_dim = next(iter(dims))
+        else:
+            self._matrix_cache_vecs = None
+            self._matrix_cache_dim = 0
+        self._matrix_cache_key = fp
+
     def get_document_hashes(self) -> Dict[str, str]:
         with self._connect() as conn:
             rows = conn.execute("SELECT doc_id, content_hash FROM documents").fetchall()
@@ -223,15 +423,118 @@ class SQLiteVectorStore(VectorStore):
         with self._connect() as conn:
             row = conn.execute(
                 "SELECT doc_id, title, source_type, source_system, source_ref, vault_path, "
-                "captured_at, content_hash, source_file_hash, updated_at FROM documents WHERE doc_id = ?",
+                "captured_at, content_hash, source_file_hash, status, superseded_by, "
+                "last_accessed_at, hit_count, updated_at FROM documents WHERE doc_id = ?",
                 (doc_id,),
             ).fetchone()
             return dict(row) if row else None
 
+    def supersede_document(self, old_doc_id: str, new_doc_id: str) -> bool:
+        if not old_doc_id or not new_doc_id or old_doc_id == new_doc_id:
+            return False
+        with self._connect() as conn:
+            cur = conn.execute(
+                "UPDATE documents SET status = 'superseded', superseded_by = ?, updated_at = ? "
+                "WHERE doc_id = ? AND status = 'active'",
+                (new_doc_id, utc_now_iso(), old_doc_id),
+            )
+            changed = cur.rowcount > 0
+        if changed:
+            self._invalidate_cache()
+        return changed
+
+    def archive_document(self, doc_id: str) -> bool:
+        if not doc_id:
+            return False
+        with self._connect() as conn:
+            cur = conn.execute(
+                "UPDATE documents SET status = 'archived', updated_at = ? WHERE doc_id = ? AND status != 'archived'",
+                (utc_now_iso(), doc_id),
+            )
+            changed = cur.rowcount > 0
+        if changed:
+            self._invalidate_cache()
+        return changed
+
+    def touch_documents(self, doc_ids: Sequence[str]) -> None:
+        unique = [d for d in dict.fromkeys(doc_ids) if d]
+        if not unique:
+            return
+        now = utc_now_iso()
+        with self._connect() as conn:
+            for doc_id in unique:
+                conn.execute(
+                    "UPDATE documents SET last_accessed_at = ?, hit_count = hit_count + 1 WHERE doc_id = ?",
+                    (now, doc_id),
+                )
+
+    def prune_stale_session_memories(
+        self, max_age_days: int = 30, min_hits: int = 0
+    ) -> Dict[str, Any]:
+        """Archive old unused temporary ai-session notes while permanently protecting ADRs/decisions/specs."""
+        from datetime import datetime, timedelta, timezone
+
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=max(0, max_age_days))).isoformat()
+        archived_ids: List[str] = []
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT doc_id FROM documents
+                WHERE status = 'active'
+                  AND source_system = 'ai-session'
+                  AND source_type NOT IN ('decision', 'adr', 'spec')
+                  AND hit_count <= ?
+                  AND COALESCE(NULLIF(last_accessed_at, ''), updated_at) <= ?
+                """,
+                (int(min_hits), cutoff),
+            ).fetchall()
+            archived_ids = [r["doc_id"] for r in rows]
+            if archived_ids:
+                now = utc_now_iso()
+                for doc_id in archived_ids:
+                    conn.execute(
+                        "UPDATE documents SET status = 'archived', updated_at = ? WHERE doc_id = ?",
+                        (now, doc_id),
+                    )
+        if archived_ids:
+            self._invalidate_cache()
+        return {"archived_count": len(archived_ids), "archived_doc_ids": archived_ids}
+
+    def get_chunk(self, chunk_id: str) -> Optional[Dict[str, Any]]:
+        with self._connect() as conn:
+            row = conn.execute(
+                "SELECT c.chunk_id, c.doc_id, c.chunk_index, c.title, c.heading_path, c.text, "
+                "c.source_type, c.source_system, c.source_ref, c.tags_json, c.wikilinks_json, "
+                "d.content_hash, d.source_file_hash, d.captured_at, d.vault_path "
+                "FROM chunks c LEFT JOIN documents d ON c.doc_id = d.doc_id "
+                "WHERE c.chunk_id = ?",
+                (chunk_id,),
+            ).fetchone()
+            if not row:
+                return None
+            return {
+                "chunk_id": row["chunk_id"],
+                "doc_id": row["doc_id"],
+                "chunk_index": int(row["chunk_index"]),
+                "title": row["title"],
+                "heading_path": row["heading_path"],
+                "text": row["text"],
+                "source_type": row["source_type"],
+                "source_system": row["source_system"],
+                "source_ref": row["source_ref"],
+                "tags": json.loads(row["tags_json"]) if row["tags_json"] else [],
+                "wikilinks": json.loads(row["wikilinks_json"]) if row["wikilinks_json"] else [],
+                "content_hash": str(row["content_hash"] or ""),
+                "source_file_hash": str(row["source_file_hash"] or ""),
+                "captured_at": str(row["captured_at"] or ""),
+                "vault_path": row["vault_path"],
+            }
+
     def find_by_content_hash(self, content_hash: str) -> Optional[Dict[str, Any]]:
         with self._connect() as conn:
             row = conn.execute(
-                "SELECT doc_id, title, source_type, source_ref, vault_path FROM documents WHERE content_hash = ? LIMIT 1",
+                "SELECT doc_id, title, source_type, source_ref, vault_path FROM documents "
+                "WHERE content_hash = ? AND COALESCE(status, 'active') = 'active' LIMIT 1",
                 (content_hash,),
             ).fetchone()
             return dict(row) if row else None
@@ -245,6 +548,19 @@ class SQLiteVectorStore(VectorStore):
                 (session_id,),
             ).fetchall()
             return {row["chunk_id"]: row["content_hash"] for row in rows}
+
+    def increment_metric(self, metric_key: str, delta: int = 1) -> None:
+        if delta <= 0:
+            return
+        with self._connect() as conn:
+            conn.execute(
+                """
+                INSERT INTO advisor_metrics (metric_key, metric_value)
+                VALUES (?, ?)
+                ON CONFLICT(metric_key) DO UPDATE SET metric_value = metric_value + excluded.metric_value
+                """,
+                (metric_key, int(delta)),
+            )
 
     def record_session_deliveries(
         self, session_id: str, chunk_hashes: Dict[str, str], tokens_saved: int = 0
@@ -372,6 +688,7 @@ class SQLiteVectorStore(VectorStore):
                         "INSERT INTO chunks_fts (chunk_id, title, heading_path, text, folded_text) VALUES (?, ?, ?, ?, ?)",
                         (chunk.chunk_id, chunk.title, chunk.heading_path, chunk.text, folded),
                     )
+        self._invalidate_cache()
 
     def delete_document(self, doc_id: str) -> None:
         with self._connect() as conn:
@@ -381,25 +698,29 @@ class SQLiteVectorStore(VectorStore):
                     (doc_id,),
                 )
             conn.execute("DELETE FROM documents WHERE doc_id = ?", (doc_id,))
+        self._invalidate_cache()
 
-    def _fts_bm25_scores(self, conn: sqlite3.Connection, query: str) -> Dict[str, float]:
+    def _fts_bm25_ranks(self, conn: sqlite3.Connection, query: str) -> Tuple[Dict[str, float], Dict[str, int]]:
         if not self._fts_enabled:
-            return {}
+            return {}, {}
         tokens = [t for t in set(tokenize_multilingual(query)) if len(t) >= 2]
         if not tokens:
-            return {}
+            return {}, {}
         fts_query = " OR ".join(f'"{t.replace(chr(34), "")}"' for t in tokens[:16])
         try:
             rows = conn.execute(
-                "SELECT chunk_id, bm25(chunks_fts) AS rank FROM chunks_fts WHERE chunks_fts MATCH ? ORDER BY rank LIMIT 50",
+                "SELECT chunk_id, bm25(chunks_fts) AS rank FROM chunks_fts WHERE chunks_fts MATCH ? ORDER BY rank LIMIT 80",
                 (fts_query,),
             ).fetchall()
         except sqlite3.OperationalError:
-            return {}
+            return {}, {}
         scores: Dict[str, float] = {}
+        ranks: Dict[str, int] = {}
         for idx, row in enumerate(rows, start=1):
-            scores[row["chunk_id"]] = 1.0 / (1.0 + 0.25 * (idx - 1))
-        return scores
+            cid = row["chunk_id"]
+            scores[cid] = 1.0 / (1.0 + 0.25 * (idx - 1))
+            ranks[cid] = idx
+        return scores, ranks
 
     def search(
         self,
@@ -411,68 +732,87 @@ class SQLiteVectorStore(VectorStore):
         tags: Optional[List[str]] = None,
         min_score: float = 0.0,
         hybrid_alpha: float = 0.7,
+        mmr_lambda: Optional[float] = 0.75,
+        rrf_k: int = 60,
+        include_superseded: bool = False,
     ) -> List[SearchHit]:
-        where_clauses: List[str] = []
-        params: List[Any] = []
-        if source_type:
-            where_clauses.append("c.source_type = ?")
-            params.append(source_type.strip().lower())
-        if source_system:
-            where_clauses.append("c.source_system = ?")
-            params.append(source_system.strip().lower())
-
-        sql = (
-            "SELECT c.*, d.content_hash AS doc_content_hash, d.captured_at AS doc_captured_at "
-            "FROM chunks c LEFT JOIN documents d ON c.doc_id = d.doc_id"
-        )
-        if where_clauses:
-            sql += " WHERE " + " AND ".join(where_clauses)
-
+        src_type_f = source_type.strip().lower() if source_type else None
+        src_sys_f = source_system.strip().lower() if source_system else None
         required_tags: Set[str] = {t.strip().lstrip("#").lower() for t in (tags or []) if t.strip()}
 
         with self._connect() as conn:
-            rows = conn.execute(sql, params).fetchall()
-            fts_scores = self._fts_bm25_scores(conn, query)
+            self._ensure_chunk_cache(conn)
+            fts_scores, fts_ranks = self._fts_bm25_ranks(conn, query)
 
-        scored: List[SearchHit] = []
+        rows = self._matrix_cache_rows
+        if not rows:
+            return []
+
+        # Vectorized cosine scoring via cached NumPy matrix when dimensions match
+        vec_scores_arr: Optional[Sequence[float]] = None
+        if (
+            np is not None
+            and self._matrix_cache_vecs is not None
+            and len(query_vector) == self._matrix_cache_dim
+        ):
+            qv = np.asarray(query_vector, dtype=np.float32)
+            qnorm = float(np.linalg.norm(qv))
+            if qnorm > 0.0:
+                dots = self._matrix_cache_vecs @ (qv / qnorm)
+                vec_scores_arr = np.maximum(0.0, dots).tolist()
+
         alpha = max(0.0, min(1.0, hybrid_alpha))
+        candidates: List[Tuple[SearchHit, Sequence[float], int]] = []
 
-        for row in rows:
-            row_tags = json.loads(row["tags_json"]) if row["tags_json"] else []
-            if required_tags and not required_tags.issubset({t.lower() for t in row_tags}):
+        for idx, row in enumerate(rows):
+            if not include_superseded and row.get("doc_status", "active") != "active":
+                continue
+            if src_type_f and row["source_type"] != src_type_f:
+                continue
+            if src_sys_f and row["source_system"] != src_sys_f:
+                continue
+            if required_tags and not required_tags.issubset(row["tags_lower"]):
                 continue
 
-            vec = _unpack_vector(row["embedding_blob"], int(row["embedding_dim"]))
-            vec_score = max(0.0, _cosine_similarity(query_vector, vec))
-            lex_score = fts_scores.get(row["chunk_id"], _lexical_overlap_score(query, row["embed_text"]))
+            if vec_scores_arr is not None:
+                vec_score = float(vec_scores_arr[idx])
+            else:
+                vec_score = max(0.0, _cosine_similarity(query_vector, row["vector"]))
+
+            cid = row["chunk_id"]
+            lex_score = fts_scores.get(cid, _lexical_overlap_score(query, row["embed_text"]))
             combined = alpha * vec_score + (1.0 - alpha) * lex_score
 
             if combined < min_score:
                 continue
 
-            scored.append(
-                SearchHit(
-                    chunk_id=row["chunk_id"],
-                    doc_id=row["doc_id"],
-                    title=row["title"],
-                    heading_path=row["heading_path"],
-                    text=row["text"],
-                    score=combined,
-                    vector_score=vec_score,
-                    lexical_score=lex_score,
-                    source_type=row["source_type"],
-                    source_system=row["source_system"],
-                    source_ref=row["source_ref"],
-                    tags=row_tags,
-                    wikilinks=json.loads(row["wikilinks_json"]) if row["wikilinks_json"] else [],
-                    chunk_index=int(row["chunk_index"]),
-                    content_hash=str(row["doc_content_hash"] or ""),
-                    captured_at=str(row["doc_captured_at"] or ""),
-                )
+            hit = SearchHit(
+                chunk_id=cid,
+                doc_id=row["doc_id"],
+                title=row["title"],
+                heading_path=row["heading_path"],
+                text=row["text"],
+                score=combined,
+                vector_score=vec_score,
+                lexical_score=lex_score,
+                source_type=row["source_type"],
+                source_system=row["source_system"],
+                source_ref=row["source_ref"],
+                tags=list(row["tags"]),
+                wikilinks=list(row["wikilinks"]),
+                chunk_index=row["chunk_index"],
+                content_hash=row["doc_content_hash"],
+                captured_at=row["doc_captured_at"],
             )
+            candidates.append((hit, row["vector"], fts_ranks.get(cid, 0)))
 
-        scored.sort(key=lambda h: (h.score, h.vector_score), reverse=True)
-        return scored[:top_k]
+        return _apply_rrf_and_mmr(
+            candidates=candidates,
+            top_k=top_k,
+            hybrid_alpha=alpha,
+            rrf_k=rrf_k,
+            mmr_lambda=mmr_lambda,
+        )
 
     def stats(self) -> Dict[str, Any]:
         with self._connect() as conn:
@@ -501,17 +841,31 @@ class SQLiteVectorStore(VectorStore):
             tracked_sessions = conn.execute(
                 "SELECT COUNT(DISTINCT session_id) FROM session_deliveries"
             ).fetchone()[0]
+            superseded_docs = conn.execute(
+                "SELECT COUNT(*) FROM documents WHERE status = 'superseded'"
+            ).fetchone()[0]
+            archived_docs = conn.execute(
+                "SELECT COUNT(*) FROM documents WHERE status = 'archived'"
+            ).fetchone()[0]
         return {
             "backend": self.backend_name,
             "db_path": str(self.db_path),
             "fts5_enabled": self._fts_enabled,
+            "wal_enabled": True,
+            "numpy_cache_enabled": np is not None,
             "documents": doc_count,
+            "active_documents": doc_count - superseded_docs - archived_docs,
+            "superseded_documents": superseded_docs,
+            "archived_documents": archived_docs,
             "chunks": chunk_count,
             "by_source_type": by_type,
             "by_source_system": by_system,
             "embed_models": models,
             "tokens_saved": metrics.get("tokens_saved", 0),
             "suggestions_served": metrics.get("suggestions_served", 0),
+            "duplicates_blocked": metrics.get("duplicates_blocked", 0),
+            "stale_hits": metrics.get("stale_hits", 0),
+            "contradictions_caught": metrics.get("contradictions_caught", 0),
             "tracked_sessions": tracked_sessions,
         }
 
@@ -617,6 +971,30 @@ class QdrantVectorStore(VectorStore):
             del hashes[doc_id]
             self._save_hashes(hashes)
 
+    def get_chunk(self, chunk_id: str) -> Optional[Dict[str, Any]]:
+        import uuid
+
+        pid = str(uuid.uuid5(uuid.NAMESPACE_URL, chunk_id))
+        pts = self.client.retrieve(collection_name=self.collection_name, ids=[pid])
+        if not pts:
+            return None
+        payload = pts[0].payload or {}
+        return {
+            "chunk_id": str(payload.get("chunk_id", chunk_id)),
+            "doc_id": str(payload.get("doc_id", "")),
+            "chunk_index": int(payload.get("chunk_index", 0)),
+            "title": str(payload.get("title", "")),
+            "heading_path": str(payload.get("heading_path", "")),
+            "text": str(payload.get("text", "")),
+            "source_type": str(payload.get("source_type", "note")),
+            "source_system": str(payload.get("source_system", "vault")),
+            "source_ref": str(payload.get("source_ref", "")),
+            "tags": list(payload.get("tags", [])),
+            "wikilinks": list(payload.get("wikilinks", [])),
+            "content_hash": str(payload.get("content_hash", "")),
+            "captured_at": str(payload.get("captured_at", "")),
+        }
+
     def search(
         self,
         query: str,
@@ -627,6 +1005,9 @@ class QdrantVectorStore(VectorStore):
         tags: Optional[List[str]] = None,
         min_score: float = 0.0,
         hybrid_alpha: float = 0.7,
+        mmr_lambda: Optional[float] = 0.75,
+        rrf_k: int = 60,
+        include_superseded: bool = False,
     ) -> List[SearchHit]:
         from qdrant_client.models import FieldCondition, Filter, MatchValue
 
@@ -643,10 +1024,11 @@ class QdrantVectorStore(VectorStore):
             collection_name=self.collection_name,
             query_vector=query_vector,
             query_filter=qfilter,
-            limit=max(top_k * 2, 10),
+            limit=max(top_k * 3, 15),
+            with_vectors=True,
         )
 
-        hits: List[SearchHit] = []
+        candidates: List[Tuple[SearchHit, Sequence[float], int]] = []
         alpha = max(0.0, min(1.0, hybrid_alpha))
         for res in results:
             payload = res.payload or {}
@@ -655,28 +1037,34 @@ class QdrantVectorStore(VectorStore):
             combined = alpha * vec_score + (1.0 - alpha) * lex_score
             if combined < min_score:
                 continue
-            hits.append(
-                SearchHit(
-                    chunk_id=str(payload.get("chunk_id", res.id)),
-                    doc_id=str(payload.get("doc_id", "")),
-                    title=str(payload.get("title", "")),
-                    heading_path=str(payload.get("heading_path", "")),
-                    text=str(payload.get("text", "")),
-                    score=combined,
-                    vector_score=vec_score,
-                    lexical_score=lex_score,
-                    source_type=str(payload.get("source_type", "note")),
-                    source_system=str(payload.get("source_system", "vault")),
-                    source_ref=str(payload.get("source_ref", "")),
-                    tags=list(payload.get("tags", [])),
-                    wikilinks=list(payload.get("wikilinks", [])),
-                    chunk_index=int(payload.get("chunk_index", 0)),
-                    content_hash=str(payload.get("content_hash", "")),
-                    captured_at=str(payload.get("captured_at", "")),
-                )
+            hit = SearchHit(
+                chunk_id=str(payload.get("chunk_id", res.id)),
+                doc_id=str(payload.get("doc_id", "")),
+                title=str(payload.get("title", "")),
+                heading_path=str(payload.get("heading_path", "")),
+                text=str(payload.get("text", "")),
+                score=combined,
+                vector_score=vec_score,
+                lexical_score=lex_score,
+                source_type=str(payload.get("source_type", "note")),
+                source_system=str(payload.get("source_system", "vault")),
+                source_ref=str(payload.get("source_ref", "")),
+                tags=list(payload.get("tags", [])),
+                wikilinks=list(payload.get("wikilinks", [])),
+                chunk_index=int(payload.get("chunk_index", 0)),
+                content_hash=str(payload.get("content_hash", "")),
+                captured_at=str(payload.get("captured_at", "")),
             )
-        hits.sort(key=lambda h: (h.score, h.vector_score), reverse=True)
-        return hits[:top_k]
+            vec = list(res.vector) if isinstance(res.vector, (list, tuple)) else []
+            candidates.append((hit, vec, 0))
+
+        return _apply_rrf_and_mmr(
+            candidates=candidates,
+            top_k=top_k,
+            hybrid_alpha=alpha,
+            rrf_k=rrf_k,
+            mmr_lambda=mmr_lambda,
+        )
 
     def stats(self) -> Dict[str, Any]:
         info = self.client.get_collection(self.collection_name)

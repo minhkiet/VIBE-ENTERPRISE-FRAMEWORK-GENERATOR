@@ -56,13 +56,15 @@ def retrieve_context(
     tags: Optional[List[str]] = None,
     min_score: Optional[float] = None,
     hybrid_alpha: Optional[float] = None,
+    mmr_lambda: Optional[float] = None,
+    rrf_k: Optional[int] = None,
     path_depth: int = 2,
     use_graph: Optional[bool] = None,
     config: Optional[SecondBrainConfig] = None,
     embedder: Optional[EmbeddingProvider] = None,
     store: Optional[VectorStore] = None,
 ) -> RetrieveResult:
-    """Stage 3 — Retrieve: embed query -> semantic + hybrid BM25 search -> optional GraphRAG."""
+    """Stage 3 — Retrieve: embed query -> semantic + hybrid BM25 (RRF + MMR) -> optional GraphRAG."""
     cfg = config or load_config()
     emb = embedder or create_embedding_provider(cfg)
     vs = store or create_vector_store(cfg, vector_size=emb.dimension)
@@ -70,6 +72,8 @@ def retrieve_context(
     k = top_k if top_k is not None else cfg.default_top_k
     threshold = min_score if min_score is not None else cfg.min_score
     alpha = hybrid_alpha if hybrid_alpha is not None else cfg.hybrid_alpha
+    lam = cfg.mmr_lambda if mmr_lambda is None else mmr_lambda
+    rk = cfg.rrf_k if rrf_k is None else rrf_k
 
     query_vector = emb.embed_query(question)
     hits = vs.search(
@@ -81,6 +85,8 @@ def retrieve_context(
         tags=tags,
         min_score=threshold,
         hybrid_alpha=alpha,
+        mmr_lambda=lam,
+        rrf_k=rk,
     )
 
     graph_context: List[str] = []

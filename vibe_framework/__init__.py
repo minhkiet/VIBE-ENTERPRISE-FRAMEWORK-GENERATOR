@@ -171,6 +171,7 @@ _LAZY_EXPORTS = {
     "AISuggestionResult": "vibe_framework.second_brain",
     "NoveltyCheckResult": "vibe_framework.second_brain",
     "suggest_for_ai": "vibe_framework.second_brain",
+    "get_chunk_details": "vibe_framework.second_brain",
     "remember_if_novel": "vibe_framework.second_brain",
     "verify_claim": "vibe_framework.second_brain",
     "retrieve_context": "vibe_framework.second_brain",

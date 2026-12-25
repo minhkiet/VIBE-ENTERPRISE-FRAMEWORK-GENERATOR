@@ -125,5 +125,34 @@ def project_usage(root):
                         metrics[name] = value
         except sqlite3.Error:
             errors += 1
+    sb_metrics = {
+        "documents": 0,
+        "chunks": 0,
+        "tokens_saved": 0,
+        "suggestions_served": 0,
+        "duplicates_blocked": 0,
+        "stale_hits": 0,
+        "contradictions_caught": 0,
+        "tracked_sessions": 0,
+    }
+    sb_db = project / ".second_brain/vectors.db"
+    if sb_db.is_file():
+        try:
+            with closing(sqlite3.connect(sb_db.as_uri() + "?mode=ro", uri=True)) as db:
+                sb_metrics["documents"] = int(db.execute("SELECT COUNT(*) FROM documents").fetchone()[0])
+                sb_metrics["chunks"] = int(db.execute("SELECT COUNT(*) FROM chunks").fetchone()[0])
+                try:
+                    for name, value in db.execute("SELECT metric_key, metric_value FROM advisor_metrics"):
+                        if name in sb_metrics and type(value) is int:
+                            sb_metrics[name] = value
+                    sb_metrics["tracked_sessions"] = int(
+                        db.execute("SELECT COUNT(DISTINCT session_id) FROM session_deliveries").fetchone()[0]
+                    )
+                except sqlite3.Error:
+                    pass
+        except sqlite3.Error:
+            errors += 1
+
     return dict(totals, sessions=len(sessions), measured_sessions=len(samples),
-                turns=sum(s[1] for s in sessions.values()), read_errors=errors, **metrics)
+                turns=sum(s[1] for s in sessions.values()), read_errors=errors,
+                second_brain=sb_metrics, **metrics)

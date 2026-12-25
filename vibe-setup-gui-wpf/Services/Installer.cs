@@ -307,10 +307,10 @@ namespace CursorSetupWpf.Services
                 "Token-saving grounded RAG, freshness verification, and anti-repetition AI suggestions.",
                 new[]
                 {
-                    "second_brain_suggest", "second_brain_verify", "second_brain_remember",
-                    "second_brain_search", "second_brain_ask", "second_brain_capture_note",
-                    "second_brain_capture_url", "second_brain_capture_file",
-                    "second_brain_ingest", "second_brain_stats"
+                    "second_brain_suggest", "second_brain_get_chunk", "second_brain_verify",
+                    "second_brain_remember", "second_brain_supersede", "second_brain_search",
+                    "second_brain_ask", "second_brain_capture_note", "second_brain_capture_url",
+                    "second_brain_capture_file", "second_brain_ingest", "second_brain_stats"
                 }
             ),
         };

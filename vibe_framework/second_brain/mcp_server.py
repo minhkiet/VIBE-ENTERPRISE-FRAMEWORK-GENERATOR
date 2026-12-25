@@ -4,7 +4,14 @@ import json
 import sys
 from typing import Any, Dict, List, Optional
 
-from .advisor import remember_if_novel, suggest_for_ai, verify_claim
+from .advisor import (
+    get_chunk_details,
+    remember_if_novel,
+    run_memory_hygiene,
+    suggest_for_ai,
+    supersede_knowledge,
+    verify_claim,
+)
 from .capture import capture_file, capture_note, capture_url
 from .config import SecondBrainConfig, load_config
 from .embeddings import create_embedding_provider
@@ -29,16 +36,42 @@ MCP_TOOLS: List[Dict[str, Any]] = [
                 "query": {"type": "string", "description": "Current user prompt, task, or topic"},
                 "max_tokens": {"type": "integer", "default": 600, "minimum": 100, "maximum": 4000},
                 "top_k": {"type": "integer", "default": 5, "minimum": 1, "maximum": 20},
+                "detail_top_k": {
+                    "type": "integer",
+                    "default": 2,
+                    "minimum": 1,
+                    "maximum": 10,
+                    "description": "Progressive disclosure: number of top hits to expand with snippets (rest return 1-line index pointers)",
+                },
                 "session_id": {
                     "type": "string",
                     "description": "Optional AI session ID to avoid repeating previously delivered chunks",
                 },
                 "skip_seen": {"type": "boolean", "default": True},
+                "respect_session_memory": {
+                    "type": "boolean",
+                    "default": True,
+                    "description": "Skip chunks from local files already freshly read in SessionMemory",
+                },
                 "source_type": {"type": "string"},
                 "source_system": {"type": "string"},
                 "tags": {"type": "array", "items": {"type": "string"}},
             },
             "required": ["query"],
+        },
+    },
+    {
+        "name": "second_brain_get_chunk",
+        "description": (
+            "Progressive Disclosure Layer 2: expand a single chunk_id returned as [index_only] "
+            "by second_brain_suggest into its full grounded text and live source freshness status."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "chunk_id": {"type": "string", "description": "Chunk ID from second_brain_suggest or second_brain_search"},
+            },
+            "required": ["chunk_id"],
         },
     },
     {
@@ -63,7 +96,8 @@ MCP_TOOLS: List[Dict[str, Any]] = [
         "name": "second_brain_remember",
         "description": (
             "Save a verified decision, root cause, or fact into Second Brain ONLY if it is novel "
-            "(deduplicates exact and near-duplicate entries automatically to avoid memory bloat)."
+            "(deduplicates exact and near-duplicate entries, flags potential conflicts with older "
+            "notes, and optionally supersedes outdated conflicting docs)."
         ),
         "inputSchema": {
             "type": "object",
@@ -75,8 +109,33 @@ MCP_TOOLS: List[Dict[str, Any]] = [
                 "source_system": {"type": "string", "default": "ai-session"},
                 "dedup_threshold": {"type": "number", "default": 0.88},
                 "force": {"type": "boolean", "default": False},
+                "auto_supersede": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Automatically mark conflicting outdated docs as superseded by this new entry",
+                },
+                "supersede_doc_ids": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Explicit list of outdated doc_ids to mark as superseded",
+                },
             },
             "required": ["title", "content"],
+        },
+    },
+    {
+        "name": "second_brain_supersede",
+        "description": (
+            "Explicitly mark an outdated Second Brain document as superseded by a newer document "
+            "so stale or contradicted facts no longer appear in active retrieval."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "old_doc_id": {"type": "string", "description": "Outdated document ID to retire"},
+                "new_doc_id": {"type": "string", "description": "Replacement document ID"},
+            },
+            "required": ["old_doc_id", "new_doc_id"],
         },
     },
     {
@@ -194,14 +253,19 @@ def execute_tool(
             query=str(arguments["query"]),
             max_tokens=arguments.get("max_tokens"),
             top_k=arguments.get("top_k"),
+            detail_top_k=arguments.get("detail_top_k"),
             session_id=arguments.get("session_id"),
             skip_seen=bool(arguments.get("skip_seen", True)),
+            respect_session_memory=bool(arguments.get("respect_session_memory", True)),
             source_type=arguments.get("source_type"),
             source_system=arguments.get("source_system"),
             tags=arguments.get("tags"),
             config=cfg,
         )
         return result.to_dict()
+
+    if name == "second_brain_get_chunk":
+        return get_chunk_details(chunk_id=str(arguments["chunk_id"]), config=cfg)
 
     if name == "second_brain_verify":
         return verify_claim(
@@ -222,9 +286,18 @@ def execute_tool(
             source_system=str(arguments.get("source_system") or "ai-session"),
             dedup_threshold=arguments.get("dedup_threshold"),
             force=bool(arguments.get("force", False)),
+            auto_supersede=bool(arguments.get("auto_supersede", False)),
+            supersede_doc_ids=arguments.get("supersede_doc_ids"),
             config=cfg,
         )
         return res.to_dict()
+
+    if name == "second_brain_supersede":
+        return supersede_knowledge(
+            old_doc_id=str(arguments["old_doc_id"]),
+            new_doc_id=str(arguments["new_doc_id"]),
+            config=cfg,
+        )
 
     if name == "second_brain_search":
         retrieved = retrieve_context(
@@ -335,7 +408,7 @@ def handle_jsonrpc_message(
             "result": {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "second-brain-mcp", "version": "2.1.0"},
+                "serverInfo": {"name": "second-brain-mcp", "version": "2.3.0"},
             },
         }
 

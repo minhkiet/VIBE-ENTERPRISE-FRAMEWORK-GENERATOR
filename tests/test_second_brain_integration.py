@@ -325,8 +325,10 @@ class TestFrameworkMcpCliAndSkillIntegration(unittest.TestCase):
             tool_names = {t["name"] for t in list_msg["result"]["tools"]}
             expected = {
                 "second_brain_suggest",
+                "second_brain_get_chunk",
                 "second_brain_verify",
                 "second_brain_remember",
+                "second_brain_supersede",
                 "second_brain_search",
                 "second_brain_ask",
                 "second_brain_capture_note",

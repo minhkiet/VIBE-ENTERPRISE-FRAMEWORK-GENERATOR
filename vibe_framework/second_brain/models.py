@@ -205,6 +205,8 @@ class AISuggestionItem:
     source_ref: str
     tags: List[str] = field(default_factory=list)
     already_delivered: bool = False
+    already_read_in_session: bool = False
+    index_only: bool = False
     updated_since_seen: bool = False
     tokens: int = 0
 
@@ -221,6 +223,8 @@ class AISuggestionItem:
             "source_ref": self.source_ref,
             "tags": self.tags,
             "already_delivered": self.already_delivered,
+            "already_read_in_session": self.already_read_in_session,
+            "index_only": self.index_only,
             "updated_since_seen": self.updated_since_seen,
             "tokens": self.tokens,
         }
@@ -233,6 +237,8 @@ class AISuggestionResult:
     brief: str
     suggestions: List[AISuggestionItem] = field(default_factory=list)
     already_seen_refs: List[str] = field(default_factory=list)
+    session_read_refs: List[str] = field(default_factory=list)
+    index_only_refs: List[str] = field(default_factory=list)
     stale_warnings: List[str] = field(default_factory=list)
     anti_repetition_hints: List[str] = field(default_factory=list)
     raw_tokens: int = 0
@@ -249,6 +255,8 @@ class AISuggestionResult:
             "brief": self.brief,
             "suggestions": [s.to_dict() for s in self.suggestions],
             "already_seen_refs": self.already_seen_refs,
+            "session_read_refs": self.session_read_refs,
+            "index_only_refs": self.index_only_refs,
             "stale_warnings": self.stale_warnings,
             "anti_repetition_hints": self.anti_repetition_hints,
             "raw_tokens": self.raw_tokens,
@@ -272,6 +280,8 @@ class NoveltyCheckResult:
     duplicate_doc_id: Optional[str] = None
     duplicate_title: Optional[str] = None
     similarity: float = 0.0
+    potential_conflicts: List[Dict[str, Any]] = field(default_factory=list)
+    superseded_doc_ids: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -285,4 +295,6 @@ class NoveltyCheckResult:
             "duplicate_doc_id": self.duplicate_doc_id,
             "duplicate_title": self.duplicate_title,
             "similarity": round(self.similarity, 4),
+            "potential_conflicts": self.potential_conflicts,
+            "superseded_doc_ids": self.superseded_doc_ids,
         }

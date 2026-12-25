@@ -2,7 +2,14 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Literal, Optional
 
-from .advisor import remember_if_novel, suggest_for_ai, verify_claim
+from .advisor import (
+    get_chunk_details,
+    remember_if_novel,
+    run_memory_hygiene,
+    suggest_for_ai,
+    supersede_knowledge,
+    verify_claim,
+)
 from .capture import (
     capture_file,
     capture_logseq,
@@ -69,8 +76,10 @@ def create_app(config: Optional[SecondBrainConfig] = None):
         query: str = Field(..., min_length=1)
         max_tokens: Optional[int] = Field(default=None, ge=100, le=4000)
         top_k: Optional[int] = Field(default=None, ge=1, le=20)
+        detail_top_k: Optional[int] = Field(default=None, ge=1, le=10)
         session_id: Optional[str] = None
         skip_seen: bool = True
+        respect_session_memory: bool = True
         source_type: Optional[str] = None
         source_system: Optional[str] = None
         tags: Optional[List[str]] = None
@@ -82,7 +91,17 @@ def create_app(config: Optional[SecondBrainConfig] = None):
         source_type: str = Field(default="decision")
         source_system: str = Field(default="ai-session")
         dedup_threshold: Optional[float] = Field(default=None, ge=0.5, le=1.0)
+        auto_supersede: bool = False
+        supersede_doc_ids: Optional[List[str]] = None
         force: bool = False
+
+    class SupersedeRequest(BaseModel):
+        old_doc_id: str = Field(..., min_length=1)
+        new_doc_id: str = Field(..., min_length=1)
+
+    class HygieneRequest(BaseModel):
+        max_age_days: int = Field(default=30, ge=0)
+        min_hits: int = Field(default=0, ge=0)
 
     class VerifyRequest(BaseModel):
         claim: str = Field(..., min_length=1)
@@ -129,14 +148,24 @@ def create_app(config: Optional[SecondBrainConfig] = None):
             query=req.query,
             max_tokens=req.max_tokens,
             top_k=req.top_k,
+            detail_top_k=req.detail_top_k,
             session_id=req.session_id,
             skip_seen=req.skip_seen,
+            respect_session_memory=req.respect_session_memory,
             source_type=req.source_type,
             source_system=req.source_system,
             tags=req.tags,
             config=cfg,
         )
         return res.to_dict()
+
+    @app.get("/chunks/{chunk_id}")
+    def api_get_chunk(chunk_id: str) -> Dict[str, Any]:
+        cfg = _cfg()
+        res = get_chunk_details(chunk_id, config=cfg)
+        if not res.get("found"):
+            raise HTTPException(status_code=404, detail=f"Chunk not found: {chunk_id}")
+        return res
 
     @app.post("/remember")
     def api_remember(req: RememberRequest) -> Dict[str, Any]:
@@ -148,10 +177,26 @@ def create_app(config: Optional[SecondBrainConfig] = None):
             source_type=req.source_type,
             source_system=req.source_system,
             dedup_threshold=req.dedup_threshold,
+            auto_supersede=req.auto_supersede,
+            supersede_doc_ids=req.supersede_doc_ids,
             force=req.force,
             config=cfg,
         )
         return res.to_dict()
+
+    @app.post("/supersede")
+    def api_supersede(req: SupersedeRequest) -> Dict[str, Any]:
+        cfg = _cfg()
+        return supersede_knowledge(req.old_doc_id, req.new_doc_id, config=cfg)
+
+    @app.post("/hygiene")
+    def api_hygiene(req: HygieneRequest) -> Dict[str, Any]:
+        cfg = _cfg()
+        return run_memory_hygiene(
+            max_age_days=req.max_age_days,
+            min_hits=req.min_hits,
+            config=cfg,
+        )
 
     @app.post("/verify")
     def api_verify(req: VerifyRequest) -> Dict[str, Any]:

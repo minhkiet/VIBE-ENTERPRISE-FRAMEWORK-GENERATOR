@@ -185,6 +185,79 @@ class OllamaEmbeddingProvider(EmbeddingProvider):
             return vectors
 
 
+class FastEmbedProvider(EmbeddingProvider):
+    """
+    Offline multilingual dense embedding provider powered by ONNX (`fastembed`).
+
+    Default model `intfloat/multilingual-e5-small` (384-dim) handles Vietnamese & English
+    semantic synonyms offline without PyTorch or external API calls.
+    """
+
+    def __init__(
+        self,
+        model_id: str = "intfloat/multilingual-e5-small",
+        dimension: int = 384,
+        cache_dir: Optional[str] = None,
+        _model_instance: Optional[object] = None,
+    ) -> None:
+        self.model_id = model_id
+        self.dimension = dimension
+        self.cache_dir = cache_dir
+        self._model = _model_instance
+
+    def _get_model(self):
+        if self._model is not None:
+            return self._model
+        try:
+            from fastembed import TextEmbedding  # type: ignore
+        except ImportError as exc:
+            raise ImportError(
+                "FastEmbedProvider requires the optional `fastembed` package. "
+                "Install it via `pip install fastembed` or set EMBED_PROVIDER=local."
+            ) from exc
+        kwargs = {"model_name": self.model_id}
+        if self.cache_dir:
+            kwargs["cache_dir"] = self.cache_dir
+        self._model = TextEmbedding(**kwargs)
+        return self._model
+
+    @staticmethod
+    def is_available() -> bool:
+        try:
+            import fastembed  # type: ignore  # noqa: F401
+            return True
+        except ImportError:
+            return False
+
+    def embed_texts(self, texts: List[str]) -> List[List[float]]:
+        if not texts:
+            return []
+        model = self._get_model()
+        # E5 multilingual models perform best with passage:/query: prefixes
+        prefixed = (
+            [f"passage: {t}" if not t.startswith(("passage:", "query:")) else t for t in texts]
+            if "e5" in self.model_id.lower()
+            else texts
+        )
+        vectors = [[float(x) for x in emb] for emb in model.embed(prefixed)]
+        if vectors:
+            self.dimension = len(vectors[0])
+        return vectors
+
+    def embed_query(self, text: str) -> List[float]:
+        model = self._get_model()
+        query_text = (
+            f"query: {text}"
+            if "e5" in self.model_id.lower() and not text.startswith(("query:", "passage:"))
+            else text
+        )
+        vectors = [[float(x) for x in emb] for emb in model.embed([query_text])]
+        if vectors:
+            self.dimension = len(vectors[0])
+            return vectors[0]
+        return [0.0] * self.dimension
+
+
 def create_embedding_provider(config: Optional[SecondBrainConfig] = None) -> EmbeddingProvider:
     cfg = config or load_config()
     if cfg.embed_provider == "openai":
@@ -202,4 +275,18 @@ def create_embedding_provider(config: Optional[SecondBrainConfig] = None) -> Emb
             base_url=cfg.ollama_base_url,
             dimension=cfg.embed_dim,
         )
+    if cfg.embed_provider == "fastembed":
+        return FastEmbedProvider(
+            model_id=cfg.embed_model,
+            dimension=cfg.embed_dim,
+            cache_dir=str(cfg.state_dir / "fastembed_cache"),
+        )
+    if cfg.embed_provider == "auto-local":
+        if FastEmbedProvider.is_available():
+            return FastEmbedProvider(
+                model_id=cfg.embed_model,
+                dimension=cfg.embed_dim,
+                cache_dir=str(cfg.state_dir / "fastembed_cache"),
+            )
+        return LocalHybridEmbedder(dimension=512, model_id="local-hybrid-hash-v1")
     return LocalHybridEmbedder(dimension=cfg.embed_dim, model_id=cfg.embed_model)

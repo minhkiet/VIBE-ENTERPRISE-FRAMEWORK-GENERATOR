@@ -38,9 +38,11 @@ Equip AI assistants with a local, zero-infrastructure **Second Brain** (`SQLite 
 ## 3. MCP Tools (`second-brain`)
 | Tool | Role |
 | :--- | :--- |
-| `second_brain_suggest` | Compact token-budgeted AI brief with freshness check & session anti-repetition |
-| `second_brain_verify` | Fact-check claim against grounded evidence + staleness warnings |
-| `second_brain_remember` | Novelty-checked capture (skips exact & near-duplicates) |
+| `second_brain_suggest` | Compact 2-tier Progressive Disclosure AI brief (RRF+MMR, freshness check, SessionMemory & session anti-repetition) |
+| `second_brain_get_chunk` | Progressive Disclosure Layer 2: expand an `[index_only]` `chunk_id` to full text + live freshness status |
+| `second_brain_verify` | Fact-check claim against grounded evidence + numeric/negation contradiction guard + staleness warnings |
+| `second_brain_remember` | Novelty-checked capture (dedup, conflict detection, optional `auto_supersede`) |
+| `second_brain_supersede` | Explicitly retire an outdated `old_doc_id` in favor of `new_doc_id` |
 | `second_brain_search` | Hybrid semantic + FTS5 BM25 search with metadata filters |
 | `second_brain_ask` | Full grounded RAG synthesis with `[1][2]` citations |
 | `second_brain_capture_note` | Save & index markdown note into central vault |

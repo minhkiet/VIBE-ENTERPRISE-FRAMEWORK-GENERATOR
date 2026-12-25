@@ -28,7 +28,7 @@ class SecondBrainConfig:
     chunk_overlap: int
 
     # Embeddings & Vector DB
-    embed_provider: str  # "openai" | "ollama" | "local"
+    embed_provider: str  # "openai" | "ollama" | "fastembed" | "auto-local" | "local"
     embed_model: str
     embed_dim: int
     vector_backend: str  # "sqlite" | "qdrant" | "neo4j"
@@ -50,9 +50,12 @@ class SecondBrainConfig:
     min_score: float
     hybrid_alpha: float  # weight of vector similarity vs lexical BM25 RRF
 
-    # Token-saving & Anti-repetition defaults
+    # Token-saving, Ranking & Anti-repetition defaults
     suggest_max_tokens: int = 600
+    suggest_detail_top_k: int = 2
     dedup_threshold: float = 0.88
+    mmr_lambda: float = 0.75
+    rrf_k: int = 60
 
     # Optional GraphRAG (Neo4j + LlamaIndex)
     graph_enabled: bool = False
@@ -114,6 +117,9 @@ def load_config(base_dir: Optional[str | Path] = None) -> SecondBrainConfig:
     elif raw_embed_provider == "openai":
         embed_model = os.getenv("OPENAI_EMBED_MODEL", "text-embedding-3-small")
         default_dim = 1536
+    elif raw_embed_provider in {"fastembed", "auto-local"}:
+        embed_model = os.getenv("FASTEMBED_MODEL", "intfloat/multilingual-e5-small")
+        default_dim = 384
     else:
         embed_model = os.getenv("LOCAL_EMBED_MODEL", "local-hybrid-hash-v1")
         default_dim = 512
@@ -148,7 +154,10 @@ def load_config(base_dir: Optional[str | Path] = None) -> SecondBrainConfig:
         min_score=float(os.getenv("RETRIEVE_MIN_SCORE", "0.08")),
         hybrid_alpha=float(os.getenv("HYBRID_ALPHA", "0.7")),
         suggest_max_tokens=int(os.getenv("SECOND_BRAIN_SUGGEST_MAX_TOKENS", "600")),
+        suggest_detail_top_k=int(os.getenv("SECOND_BRAIN_DETAIL_TOP_K", "2")),
         dedup_threshold=float(os.getenv("SECOND_BRAIN_DEDUP_THRESHOLD", "0.88")),
+        mmr_lambda=float(os.getenv("SECOND_BRAIN_MMR_LAMBDA", "0.75")),
+        rrf_k=int(os.getenv("SECOND_BRAIN_RRF_K", "60")),
         graph_enabled=graph_enabled,
         neo4j_uri=os.getenv("NEO4J_URI", "bolt://localhost:7687"),
         neo4j_user=os.getenv("NEO4J_USER", "neo4j"),

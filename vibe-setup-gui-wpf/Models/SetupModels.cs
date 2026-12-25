@@ -320,7 +320,7 @@ namespace CursorSetupWpf.Models
                 Command = "python",
                 Args = "mcp/second_brain_server.py",
                 Cwd = "${CURSOR_PROJECT}",
-                ToolCount = 10
+                ToolCount = 12
             }
         };
     }

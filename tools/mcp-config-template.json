@@ -85,7 +85,7 @@
   "_meta": {
     "version": "1.0.0",
     "framework_version": "4.10.0",
-    "total_tools": 60,
+    "total_tools": 62,
     "description": "Vibe Enterprise Framework MCP stack - registry + autopilot + memory + Second Brain + REA + code graph + Pinterest image search + file operations"
   }
 }

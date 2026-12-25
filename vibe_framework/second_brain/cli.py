@@ -7,7 +7,15 @@ import json
 import sys
 from typing import List, Optional
 
-from .advisor import remember_if_novel, suggest_for_ai, verify_claim
+from .advisor import (
+    get_chunk_details,
+    remember_if_novel,
+    run_memory_hygiene,
+    suggest_for_ai,
+    supersede_knowledge,
+    verify_claim,
+)
+from .hooks import handle_pre_compact, handle_user_prompt_submit
 from .capture import (
     capture_file,
     capture_logseq,
@@ -51,12 +59,20 @@ def build_parser() -> argparse.ArgumentParser:
     sug.add_argument("query")
     sug.add_argument("--max-tokens", type=int, default=600)
     sug.add_argument("--top-k", type=int, default=5)
+    sug.add_argument("--detail-top-k", type=int, default=2)
     sug.add_argument("--session-id", default=None)
     sug.add_argument("--no-skip-seen", action="store_true")
+    sug.add_argument("--ignore-session-memory", action="store_true")
     sug.add_argument("--source-type", default=None)
     sug.add_argument("--source-system", default=None)
     sug.add_argument("--tags", default="")
     sug.add_argument("--json", dest="as_json", action="store_true")
+
+    gc = subparsers.add_parser(
+        "get-chunk",
+        help="Progressive Disclosure Layer 2: fetch full text & freshness for a chunk_id",
+    )
+    gc.add_argument("chunk_id")
 
     ver = subparsers.add_parser(
         "verify",
@@ -79,7 +95,22 @@ def build_parser() -> argparse.ArgumentParser:
     rem.add_argument("--type", dest="source_type", default="decision")
     rem.add_argument("--system", dest="source_system", default="ai-session")
     rem.add_argument("--dedup-threshold", type=float, default=None)
+    rem.add_argument("--auto-supersede", action="store_true")
+    rem.add_argument("--supersede", default="", help="Comma-separated old doc_ids to supersede")
     rem.add_argument("--force", action="store_true")
+
+    sup = subparsers.add_parser("supersede", help="Mark an outdated document as superseded by a newer one")
+    sup.add_argument("old_doc_id")
+    sup.add_argument("new_doc_id")
+
+    hyg = subparsers.add_parser("hygiene", help="Archive stale unused temporary ai-session notes")
+    hyg.add_argument("--max-age-days", type=int, default=30)
+    hyg.add_argument("--min-hits", type=int, default=0)
+
+    hk = subparsers.add_parser("hook", help="Run JSON stdin/stdout hook handler (user-prompt | pre-compact)")
+    hk.add_argument("event", choices=["user-prompt", "pre-compact"])
+    hk.add_argument("--min-score", type=float, default=0.38)
+    hk.add_argument("--max-tokens", type=int, default=320)
 
     # ---- STAGE 1: CAPTURE ----
     cap = subparsers.add_parser(
@@ -173,8 +204,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             query=args.query,
             max_tokens=args.max_tokens,
             top_k=args.top_k,
+            detail_top_k=args.detail_top_k,
             session_id=args.session_id,
             skip_seen=not args.no_skip_seen,
+            respect_session_memory=not args.ignore_session_memory,
             source_type=args.source_type,
             source_system=args.source_system,
             tags=_parse_tags(args.tags) or None,
@@ -186,8 +219,13 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(res.brief or "No grounded suggestions found in Second Brain.")
             print(
                 f"\n[Tokens: {res.budgeted_tokens}/{res.max_tokens}, saved={res.tokens_saved}, "
-                f"grounded={res.grounded}, seen_skipped={len(res.already_seen_refs)}]"
+                f"grounded={res.grounded}, seen_skipped={len(res.already_seen_refs)}, "
+                f"index_only={len(res.index_only_refs)}]"
             )
+        return 0
+
+    if args.command == "get-chunk":
+        print(json.dumps(get_chunk_details(args.chunk_id, config=cfg), ensure_ascii=False, indent=2))
         return 0
 
     if args.command == "verify":
@@ -203,6 +241,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
     if args.command == "remember":
+        supersede_ids = [s.strip() for s in args.supersede.split(",") if s.strip()] if args.supersede else None
         res = remember_if_novel(
             title=args.title,
             content=args.content,
@@ -210,10 +249,54 @@ def main(argv: Optional[List[str]] = None) -> int:
             source_type=args.source_type,
             source_system=args.source_system,
             dedup_threshold=args.dedup_threshold,
+            auto_supersede=args.auto_supersede,
+            supersede_doc_ids=supersede_ids,
             force=args.force,
             config=cfg,
         )
         print(json.dumps(res.to_dict(), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "supersede":
+        print(
+            json.dumps(
+                supersede_knowledge(args.old_doc_id, args.new_doc_id, config=cfg),
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 0
+
+    if args.command == "hygiene":
+        print(
+            json.dumps(
+                run_memory_hygiene(
+                    max_age_days=args.max_age_days,
+                    min_hits=args.min_hits,
+                    config=cfg,
+                ),
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 0
+
+    if args.command == "hook":
+        raw_stdin = sys.stdin.read().strip()
+        try:
+            payload = json.loads(raw_stdin) if raw_stdin else {}
+        except json.JSONDecodeError:
+            payload = {}
+        if args.event == "user-prompt":
+            out = handle_user_prompt_submit(
+                payload,
+                config=cfg,
+                min_score=args.min_score,
+                max_tokens=args.max_tokens,
+            )
+        else:
+            out = handle_pre_compact(payload, config=cfg)
+        print(json.dumps(out, ensure_ascii=False))
         return 0
 
     if args.command == "capture":

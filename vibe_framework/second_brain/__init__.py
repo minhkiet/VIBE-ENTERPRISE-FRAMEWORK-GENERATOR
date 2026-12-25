@@ -10,7 +10,15 @@ Integrated into Vibe Enterprise Framework to:
 
 from __future__ import annotations
 
-from .advisor import remember_if_novel, suggest_for_ai, verify_claim
+from .advisor import (
+    get_chunk_details,
+    remember_if_novel,
+    run_memory_hygiene,
+    suggest_for_ai,
+    supersede_knowledge,
+    verify_claim,
+)
+from .hooks import extract_distillable_decisions, handle_pre_compact, handle_user_prompt_submit
 from .capture import (
     capture_audio,
     capture_email,
@@ -27,6 +35,7 @@ from .chunker import chunk_document, load_markdown_document
 from .config import SecondBrainConfig, load_config
 from .embeddings import (
     EmbeddingProvider,
+    FastEmbedProvider,
     LocalHybridEmbedder,
     OllamaEmbeddingProvider,
     OpenAIEmbeddingProvider,
@@ -61,6 +70,7 @@ __all__ = [
     "AISuggestionResult",
     "NoveltyCheckResult",
     "EmbeddingProvider",
+    "FastEmbedProvider",
     "LocalHybridEmbedder",
     "OpenAIEmbeddingProvider",
     "OllamaEmbeddingProvider",
@@ -88,6 +98,12 @@ __all__ = [
     "synthesize_answer",
     "NO_CONTEXT_MESSAGE",
     "suggest_for_ai",
+    "get_chunk_details",
     "remember_if_novel",
+    "supersede_knowledge",
+    "run_memory_hygiene",
     "verify_claim",
+    "extract_distillable_decisions",
+    "handle_user_prompt_submit",
+    "handle_pre_compact",
 ]

@@ -218,6 +218,10 @@ class Workflow:
                 memories=cached.get("memories", []),
                 persona=cached.get("persona"),
                 canvas=cached.get("canvas"),
+                second_brain_brief=cached.get("second_brain_brief"),
+                second_brain_tokens_saved=cached.get("second_brain_tokens_saved", 0),
+                stale_warnings=cached.get("stale_warnings", []),
+                anti_repetition_hints=cached.get("anti_repetition_hints", []),
             )
         return None
 
@@ -376,3 +380,58 @@ class Workflow:
         idx = self._ensure_index()
         self.store.save(self.memory)
         return self.stats()
+
+    # === Second Brain Grounded Recall, Verification & Anti-Repetition ===
+
+    def _second_brain_config(self):
+        from .second_brain import load_config
+
+        return getattr(self.builder, "_second_brain_config", None) or load_config(
+            base_dir=self.root.parent
+        )
+
+    def suggest_from_brain(
+        self,
+        query: str,
+        session_id: Optional[str] = None,
+        max_tokens: int = 600,
+        skip_seen: bool = True,
+    ):
+        """Proactively suggest grounded, token-budgeted Second Brain facts for AI."""
+        from .second_brain import suggest_for_ai
+
+        return suggest_for_ai(
+            query=query,
+            max_tokens=max_tokens,
+            session_id=session_id,
+            skip_seen=skip_seen,
+            config=self._second_brain_config(),
+        )
+
+    def remember_fact(
+        self,
+        title: str,
+        content: str,
+        tags: Optional[list[str]] = None,
+        source_type: str = "decision",
+    ):
+        """Store a decision/fact into Second Brain only if novel (deduplicated)."""
+        from .second_brain import remember_if_novel
+
+        return remember_if_novel(
+            title=title,
+            content=content,
+            tags=tags,
+            source_type=source_type,
+            config=self._second_brain_config(),
+        )
+
+    def verify_fact(self, claim: str, min_confidence: float = 0.22) -> dict[str, Any]:
+        """Verify a claim against Second Brain sources with freshness & citations."""
+        from .second_brain import verify_claim
+
+        return verify_claim(
+            claim=claim,
+            min_confidence=min_confidence,
+            config=self._second_brain_config(),
+        )

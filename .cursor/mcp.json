@@ -109,6 +109,18 @@
         "PYTHONPATH": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR"
       },
       "description": "File Operations MCP - search, read, copy and manage workspace files"
+    },
+    "second-brain": {
+      "command": "C:\\Python312\\python.exe",
+      "args": [
+        "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\mcp\\second_brain_server.py"
+      ],
+      "cwd": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR",
+      "env": {
+        "PYTHONPATH": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR",
+        "SECOND_BRAIN_ROOT": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR"
+      },
+      "description": "Second Brain MCP - token-saving grounded RAG, source freshness verification, and anti-repetition AI suggestions"
     }
   },
   "version": "1.0",

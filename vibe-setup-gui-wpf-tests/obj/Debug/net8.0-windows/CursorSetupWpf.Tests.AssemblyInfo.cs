@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CursorSetupWpf.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6d2ece51767e92810d91176d8ed905128a4c33cb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ae556fb59f8e57dd6969983d75a54a59f42d7545")]
 [assembly: System.Reflection.AssemblyProductAttribute("CursorSetupWpf.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CursorSetupWpf.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

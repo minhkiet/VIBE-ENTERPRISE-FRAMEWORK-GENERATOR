@@ -83,6 +83,9 @@ class McpConfigGenerator:
         # Code graph is a baseline capability; use the vendored framework
         # server instead of relying on a globally installed `codegraph` CLI.
         self.add_codegraph()
+        # Second Brain provides grounded personal/project RAG, token savings,
+        # freshness verification, and anti-repetition suggestions to AI agents.
+        self.add_second_brain()
 
     def _resolve_python_cmd(self, python_cmd: Optional[str], target: str) -> str:
         """Resolve python command, handling Windows execution alias avoidance for Cursor."""
@@ -309,6 +312,28 @@ class McpConfigGenerator:
             description="Code Graph MCP - scan project dependencies and find related files",
         ).to_dict()
 
+    def add_second_brain(self):
+        """Add local Second Brain MCP server for token-saving grounded RAG and anti-repetition."""
+        mcp_dir = self.workspace_root / "mcp"
+        server_script = mcp_dir / "second_brain_server.py"
+        if not server_script.exists():
+            return
+
+        workspace = self._to_target_path(self.workspace_root)
+        self.config.mcpServers["second-brain"] = McpServer(
+            command=self.python_cmd,
+            args=[self._to_target_path(server_script)],
+            cwd=workspace,
+            env={
+                "PYTHONPATH": workspace,
+                "SECOND_BRAIN_ROOT": workspace,
+            },
+            description=(
+                "Second Brain MCP - token-saving grounded RAG, source freshness verification, "
+                "and anti-repetition AI suggestions"
+            ),
+        ).to_dict()
+
     def add_gflow(self, read_only: bool = False):
         """Add gflow-cli MCP server for Google Flow image/video generation.
 
@@ -491,7 +516,8 @@ def main():
         dest="add_servers",
         choices=[
             "vercel", "browser", "zalo", "telegram", "facebook", "google",
-            "shopee", "rea", "pinterest", "file-ops", "codegraph", "gflow", "gflow-readonly",
+            "shopee", "rea", "pinterest", "file-ops", "codegraph", "second-brain",
+            "gflow", "gflow-readonly",
         ],
         help="Add additional MCP servers"
     )
@@ -522,6 +548,7 @@ def main():
         print("  pinterest - Pinterest image/video search and download")
         print("  file-ops - Local workspace file operations")
         print("  codegraph - Local code graph backed by vibe framework")
+        print("  second-brain - Grounded RAG, token-saving briefs & anti-repetition advisor")
         print("  gflow    - gflow-cli MCP for Google Flow image/video generation")
         print("  gflow-readonly - gflow-cli MCP without spend/generate tools")
         return 0
@@ -554,6 +581,8 @@ def main():
                 generator.add_file_ops()
             elif server == "codegraph":
                 generator.add_codegraph()
+            elif server == "second-brain":
+                generator.add_second_brain()
             elif server == "gflow":
                 generator.add_gflow()
             elif server == "gflow-readonly":

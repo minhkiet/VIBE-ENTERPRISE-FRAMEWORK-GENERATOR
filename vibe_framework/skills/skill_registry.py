@@ -163,6 +163,7 @@ class CrossAgentSkillRegistry:
         "stability",
         "data-quality",
         "code-graph-analysis",
+        "second-brain",
         "karpathy",
         # Superpowers v7.0.2 Methodology Skills
         "using-superpowers",
@@ -207,6 +208,7 @@ class CrossAgentSkillRegistry:
             "bazi",
             "document-ocr",
             # AI & RAG
+            "second-brain",
             "weknora-kb",
             "weknora-agent",
             "video-generation",
@@ -217,6 +219,7 @@ class CrossAgentSkillRegistry:
             # Performance
             "code-graph-analysis",
             # Quality
+            "second-brain",
             "test-analysis",
             "perf-optimization",
             "stability",
@@ -253,6 +256,7 @@ class CrossAgentSkillRegistry:
             "security-review",
             "vietnam-payment-review",
             # Quality
+            "second-brain",
             "test-analysis",
             "perf-optimization",
             "stability",
@@ -288,6 +292,7 @@ class CrossAgentSkillRegistry:
             "security-review",
             "vietnam-payment-review",
             # Quality
+            "second-brain",
             "test-analysis",
             "perf-optimization",
             "stability",
@@ -321,6 +326,7 @@ class CrossAgentSkillRegistry:
             # Security
             "security-review",
             # Quality
+            "second-brain",
             "test-analysis",
             "perf-optimization",
             # Meta
@@ -529,6 +535,14 @@ class CrossAgentSkillRegistry:
                 "post_gates": ["U.5", "U.6", "U.7", "§X"],
             },
             # ── AI & RAG ───────────────────────────────────────────────────
+            "second-brain": {
+                "version": "2.1.0",
+                "description": "4-Stage Personal RAG, Token-Saving Advisor, Citation Verification & Anti-Repetition",
+                "tags": ["second-brain", "rag", "memory", "token-optimization", "anti-hallucination", "anti-repetition"],
+                "triggers": ["second-brain", "second brain", "verify claim", "remember", "tiết kiệm token", "tránh lặp lại"],
+                "pre_gates": ["U.1", "U.2", "U.3", "U.4"],
+                "post_gates": ["U.5", "U.6", "U.7", "§X"],
+            },
             "weknora-kb": {
                 "version": "1.0.0",
                 "description": "Knowledge base scaffold - RAG implementation, hybrid search",

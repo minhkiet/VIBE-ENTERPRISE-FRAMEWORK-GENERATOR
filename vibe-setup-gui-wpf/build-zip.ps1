@@ -174,7 +174,7 @@ try {
         Copy-Item -Path $mcpSource -Destination (Join-Path $stagedMcp $mcp) -Recurse -Force
         Write-Host "  [OK] Staged MCP: $mcp" -ForegroundColor Green
     }
-    foreach ($mcpScript in @("pinterest_server.py", "file_server.py", "framework_server.py", "mcp_runtime.py")) {
+    foreach ($mcpScript in @("pinterest_server.py", "file_server.py", "framework_server.py", "second_brain_server.py", "mcp_runtime.py")) {
         $mcpScriptSource = Join-Path $RepoRoot "mcp\$mcpScript"
         if (-not (Test-Path $mcpScriptSource -PathType Leaf)) {
             Write-Host "  [WARN] MCP script not found: $mcpScriptSource" -ForegroundColor Yellow
@@ -315,7 +315,7 @@ foreach ($mcp in $mcps) {
         Write-Host "  [SKIP] $mcp not found in archive (will be added during build)" -ForegroundColor Gray
     }
 }
-foreach ($mcpScript in @("pinterest_server.py", "file_server.py", "framework_server.py", "mcp_runtime.py")) {
+foreach ($mcpScript in @("pinterest_server.py", "file_server.py", "framework_server.py", "second_brain_server.py", "mcp_runtime.py")) {
     $mcpScriptPath = Join-Path $verifyDir "mcp\$mcpScript"
     if (Test-Path $mcpScriptPath -PathType Leaf) {
         Write-Host "  [OK] $mcpScript present in archive" -ForegroundColor Green

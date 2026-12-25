@@ -20,6 +20,17 @@
       },
       "description": "File operations - Search, copy, move, delete, tree view"
     },
+    "second-brain": {
+      "command": "python",
+      "args": [
+        "${workspaceFolder}/mcp/second_brain_server.py"
+      ],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}",
+        "SECOND_BRAIN_ROOT": "${workspaceFolder}"
+      },
+      "description": "Second Brain MCP - Token-saving grounded RAG, freshness verification, and anti-repetition AI suggestions"
+    },
     "rea": {
       "command": "node",
       "args": [

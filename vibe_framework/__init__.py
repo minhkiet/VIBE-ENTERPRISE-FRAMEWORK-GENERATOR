@@ -162,10 +162,29 @@ _LAZY_EXPORTS = {
     "HarnessInfo": "vibe_framework.ecc_integration",
     "ECCComponent": "vibe_framework.ecc_integration",
     "HarnessInstallStatus": "vibe_framework.ecc_integration",
+
+    # Second Brain (4-Stage Personal RAG, Token-Saving Advisor & Anti-Repetition)
+    "second_brain": "vibe_framework.second_brain",
+    "SecondBrainConfig": "vibe_framework.second_brain",
+    "load_second_brain_config": "vibe_framework.second_brain.config",
+    "AISuggestionItem": "vibe_framework.second_brain",
+    "AISuggestionResult": "vibe_framework.second_brain",
+    "NoveltyCheckResult": "vibe_framework.second_brain",
+    "suggest_for_ai": "vibe_framework.second_brain",
+    "remember_if_novel": "vibe_framework.second_brain",
+    "verify_claim": "vibe_framework.second_brain",
+    "retrieve_context": "vibe_framework.second_brain",
+    "query_second_brain": "vibe_framework.second_brain",
+    "ingest_directory": "vibe_framework.second_brain",
+    "capture_note": "vibe_framework.second_brain",
 }
 
 
 def __getattr__(name: str):
+    if name == "load_second_brain_config":
+        from vibe_framework.second_brain import load_config
+        globals()[name] = load_config
+        return load_config
     module_name = _LAZY_EXPORTS.get(name)
     if module_name is None:
         raise AttributeError(f"module 'vibe_framework' has no attribute {name!r}")

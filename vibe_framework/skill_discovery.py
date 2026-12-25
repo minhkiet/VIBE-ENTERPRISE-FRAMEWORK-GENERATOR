@@ -311,6 +311,29 @@ class SkillRegistry:
                     "mẫu 01", "mẫu 02", "đề án 05", "chuẩn hóa web tmđt"
                 ],
             ),
+            SkillMetadata(
+                name="second-brain",
+                version="2.1.0",
+                description=(
+                    "4-Stage Personal RAG, Token-Saving Advisor & Anti-Repetition Engine "
+                    "(Capture -> Organize & Embed -> Retrieve -> Synthesize + suggest/verify/remember). "
+                    "Saves tokens, grounds AI facts with citations and freshness checks, and avoids repeating work."
+                ),
+                tags=[
+                    "second-brain", "rag", "memory", "knowledge", "token-optimization",
+                    "anti-hallucination", "anti-repetition", "obsidian", "logseq", "notion", "mcp"
+                ],
+                path=".cursor/skills/ai_second-brain/SKILL.md",
+                pre_review_sections=["second-brain-pre-recall"],
+                post_review_sections=["second-brain-post-remember"],
+                trigger_keywords=[
+                    "second-brain", "second brain", "/second-brain", "bộ não thứ 2",
+                    "bo nao thu 2", "tiết kiệm token", "tiet kiem token", "xác thực thông tin",
+                    "xac thuc thong tin", "tránh lặp lại", "tranh lap lai", "vault",
+                    "obsidian", "logseq", "notion", "remember fact", "verify claim",
+                    "second_brain_suggest", "second_brain_verify", "second_brain_remember"
+                ],
+            ),
             # Marketing umbrella — single entry representing 47 marketingskills
             # concept-refs (sync 2026-07-15 with coreyhaines31/marketingskills,
             # 39k stars). Per skill-registry.mdc §9, NO SKILL.md file is
@@ -1003,6 +1026,11 @@ class SkillDiscovery:
             "secondary": [],
             "gates": ["compliance-pre", "compliance-post"],
         },
+        "second_brain_task": {
+            "primary": "second-brain",
+            "secondary": ["perf-optimization"],
+            "gates": ["second-brain-pre-recall", "second-brain-post-remember"],
+        },
         "security_task": {
             "primary": "security-review",
             "secondary": [],
@@ -1147,6 +1175,8 @@ class SkillDiscovery:
             return "pay2s_task"
         elif any(kw in request_lower for kw in ["bct-compliance", "/bct-compliance", "online.gov.vn", "bộ công thương", "bo cong thuong", "248/2026"]):
             return "bct_compliance_task"
+        elif any(kw in request_lower for kw in ["second-brain", "second brain", "/second-brain", "bộ não thứ 2", "bo nao thu 2", "second_brain_suggest", "second_brain_verify", "second_brain_remember"]):
+            return "second_brain_task"
         elif any(kw in request_lower for kw in ["momo", "payment", "vietqr"]):
             return "payment_task"
         elif any(kw in request_lower for kw in ["security", "vulnerability"]):
@@ -1294,6 +1324,7 @@ class CrossAgentSkillDiscovery:
             "payos",
             "pay2s",
             "bct-compliance",
+            "second-brain",
             "vietnam-address",
             "bazi",
             "document-ocr",
@@ -1314,11 +1345,13 @@ class CrossAgentSkillDiscovery:
             "payos",
             "pay2s",
             "bct-compliance",
+            "second-brain",
             "reverse-engineer-anything",
         ],
         "claude-code": [
             "claude-specific",
             "bct-compliance",
+            "second-brain",
         ],
         "grok": [
             "grok-specific",

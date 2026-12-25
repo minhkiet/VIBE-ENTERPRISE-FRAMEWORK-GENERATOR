@@ -310,6 +310,17 @@ namespace CursorSetupWpf.Models
                 Args = "mcp/file_server.py",
                 Cwd = "${CURSOR_PROJECT}",
                 ToolCount = 9
+            },
+            new McpServerStatus
+            {
+                Name = "second-brain",
+                DisplayName = "Second Brain MCP",
+                Description = "Token-saving grounded RAG, source freshness verification, and anti-repetition AI advisor",
+                ServerKey = "second-brain",
+                Command = "python",
+                Args = "mcp/second_brain_server.py",
+                Cwd = "${CURSOR_PROJECT}",
+                ToolCount = 10
             }
         };
     }

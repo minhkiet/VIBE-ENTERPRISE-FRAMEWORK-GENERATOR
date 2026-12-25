@@ -327,6 +327,12 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Output raw JSON",
     )
 
+    # brain: Second Brain CLI — suggest, verify, remember, capture, ingest, search, ask, stats, mcp
+    sub.add_parser(
+        "brain",
+        help="Second Brain grounded RAG, token-saving advisor & anti-repetition CLI (`vibe-framework brain --help`)",
+    )
+
     return parser
 
 
@@ -1128,6 +1134,9 @@ def main(argv: list[str] | None = None) -> int:
     if argv and argv[0] == "tdam":
         from .tdam_cli import main as tdam_main
         return tdam_main()
+    if argv and argv[0] == "brain":
+        from .second_brain.cli import main as brain_main
+        return brain_main(argv[1:])
 
     parser = _build_parser()
     args = parser.parse_args(argv)

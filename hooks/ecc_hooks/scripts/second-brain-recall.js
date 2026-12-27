@@ -64,6 +64,14 @@ function run(rawInput, context = {}, env = process.env) {
     5000
   );
 
+  const portableRoot = path.resolve(__dirname, '..');
+  const childEnv = { ...env };
+  if (fs.existsSync(path.join(portableRoot, 'vibe_framework', '__init__.py'))) {
+    childEnv.PYTHONPATH = childEnv.PYTHONPATH
+      ? `${portableRoot}${path.delimiter}${childEnv.PYTHONPATH}`
+      : portableRoot;
+  }
+
   try {
     const stdout = execFileSync(
       resolvePython(env),
@@ -73,6 +81,7 @@ function run(rawInput, context = {}, env = process.env) {
         encoding: 'utf8',
         timeout: timeoutMs,
         windowsHide: true,
+        env: childEnv,
         stdio: ['pipe', 'pipe', 'pipe'],
       }
     );

@@ -1,20 +1,20 @@
 {
   "root": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\.cursor",
-  "scanned_at": "2026-11-16T17:08:10",
+  "scanned_at": "2026-12-26T19:02:16",
   "totals": {
-    "agents": 21,
-    "commands": 42,
+    "agents": 24,
+    "commands": 54,
     "hooks": 15,
     "knowledge": 330,
     "memory": 14,
     "prompts": 31,
     "references": 4,
-    "rules": 54,
-    "scripts": 41,
-    "skills": 122,
+    "rules": 56,
+    "scripts": 40,
+    "skills": 209,
     "templates": 6,
     "workflows": 11,
-    "grand_total": 691
+    "grand_total": 794
   },
   "categories": {
     "agents": [
@@ -58,6 +58,16 @@
         "size_bytes": 5654
       },
       {
+        "name": "antigravity-coordinator.md",
+        "path": "agents\\antigravity-coordinator.md",
+        "category": "agents",
+        "kind": "file",
+        "description": "Specialist coordinator for Google Antigravity and Gemini CLI workspaces. Manages GEMINI.md, .gemini/config.json, .agents/skills/, .agents/agents/, .agents/plugins/, and markdown artifacts.",
+        "version": "",
+        "tags": [],
+        "size_bytes": 1131
+      },
+      {
         "name": "api-designer.md",
         "path": "agents\\api-designer.md",
         "category": "agents",
@@ -86,6 +96,16 @@
         "version": "",
         "tags": [],
         "size_bytes": 7339
+      },
+      {
+        "name": "codex-runner.md",
+        "path": "agents\\codex-runner.md",
+        "category": "agents",
+        "kind": "file",
+        "description": "Specialist runner for OpenAI Codex workspaces. Manages AGENTS.md, .codex/config.toml, .codex/rules/, .codex/skills/, .codex/agents/*.toml, and .codex-plugin/plugin.json.",
+        "version": "",
+        "tags": [],
+        "size_bytes": 1098
       },
       {
         "name": "database-reviewer.md",
@@ -218,6 +238,16 @@
         "size_bytes": 7215
       },
       {
+        "name": "vibe-orchestrator.md",
+        "path": "agents\\vibe-orchestrator.md",
+        "category": "agents",
+        "kind": "file",
+        "description": "Coordinates the end-to-end Vibe Enterprise Framework lifecycle (/spec -> /plan -> /build -> /test -> /review -> /ship) across Antigravity, Codex, Cursor, Claude Code, Windsurf, and other vibe coding t",
+        "version": "",
+        "tags": [],
+        "size_bytes": 1319
+      },
+      {
         "name": "web-cloner.md",
         "path": "agents\\web-cloner.md",
         "category": "agents",
@@ -257,7 +287,7 @@
         "description": "ADR - Tạo Architecture Decision Record",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1373
+        "size_bytes": 1371
       },
       {
         "name": "command.md",
@@ -267,7 +297,7 @@
         "description": "Audit - Security, Performance, Architecture, Database audit",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1900
+        "size_bytes": 1898
       },
       {
         "name": "bazi.md",
@@ -277,7 +307,7 @@
         "description": "Bazi / 四柱 — tính tứ trụ deterministic bằng calculator vendored, đọc references theo câu hỏi, trả lời có trích dẫn và phản chứng",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 9782
+        "size_bytes": 9780
       },
       {
         "name": "command.md",
@@ -287,7 +317,27 @@
         "description": "Bazi - Tính Bát Tự (Four Pillars of Destiny)",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1414
+        "size_bytes": 1412
+      },
+      {
+        "name": "bct-compliance.md",
+        "path": "commands\\bct-compliance.md",
+        "category": "commands",
+        "kind": "file",
+        "description": "BCT Compliance - Chuẩn hóa website TMĐT Việt Nam theo Luật TMĐT & Nghị định 248/2026/NĐ-CP và nộp hồ sơ online.gov.vn",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 1049
+      },
+      {
+        "name": "command.md",
+        "path": "commands\\bct-compliance\\command.md",
+        "category": "commands",
+        "kind": "file",
+        "description": "BCT Compliance - Chuẩn hóa website TMĐT Việt Nam theo Luật TMĐT & Nghị định 248/2026/NĐ-CP và nộp hồ sơ online.gov.vn",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 2527
       },
       {
         "name": "command.md",
@@ -337,7 +387,7 @@
         "description": "Deploy - Deployment workflow từ build đến production",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1708
+        "size_bytes": 1706
       },
       {
         "name": "command.md",
@@ -367,7 +417,17 @@
         "description": "Doc - Tạo tài liệu (README, API docs, inline docs)",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1471
+        "size_bytes": 1469
+      },
+      {
+        "name": "command.md",
+        "path": "commands\\fast\\command.md",
+        "category": "commands",
+        "kind": "file",
+        "description": "Speed up this app by porting its hottest functions to Rust (fast-anything)",
+        "version": "1.5.1",
+        "tags": [],
+        "size_bytes": 838
       },
       {
         "name": "command.md",
@@ -377,7 +437,7 @@
         "description": "Fix Bug - Sửa lỗi bug với root cause analysis",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1895
+        "size_bytes": 1893
       },
       {
         "name": "command.md",
@@ -387,7 +447,7 @@
         "description": "Frontend - Frontend tasks (build landing, redesign, review, full-output)",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 2205
+        "size_bytes": 2203
       },
       {
         "name": "command.md",
@@ -397,7 +457,7 @@
         "description": "Fullstack Web Development Command - Xây dựng, chỉnh sửa, debug web app end-to-end với ASP.NET Core Web API + React TypeScript",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 2360
+        "size_bytes": 2358
       },
       {
         "name": "command.md",
@@ -407,7 +467,7 @@
         "description": "Generate - Generate code (PDF, API, migration, boilerplate)",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1629
+        "size_bytes": 1627
       },
       {
         "name": "graph.md",
@@ -437,7 +497,7 @@
         "description": "Memory - Quản lý memory system (build, query, update memory)",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1365
+        "size_bytes": 1363
       },
       {
         "name": "command.md",
@@ -447,7 +507,7 @@
         "description": "Numerology - Thần Số Học (Numerology)",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1244
+        "size_bytes": 1242
       },
       {
         "name": "command.md",
@@ -460,14 +520,64 @@
         "size_bytes": 1469
       },
       {
+        "name": "omega.md",
+        "path": "commands\\omega.md",
+        "category": "commands",
+        "kind": "file",
+        "description": "Omega Agent Framework (@future-agi/omega) - Build, run, govern, test, and migrate TypeScript autonomous multi-agent teams and workflows",
+        "version": "1.14.1",
+        "tags": [],
+        "size_bytes": 1650
+      },
+      {
+        "name": "pay2s.md",
+        "path": "commands\\pay2s.md",
+        "category": "commands",
+        "kind": "file",
+        "description": "Pay2S - Tích hợp biến động số dư ngân hàng và tra cứu tài khoản Pay2S (Webhook Bearer Token, get-recipient-name API)",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 830
+      },
+      {
+        "name": "command.md",
+        "path": "commands\\pay2s\\command.md",
+        "category": "commands",
+        "kind": "file",
+        "description": "Pay2S - Tích hợp biến động số dư ngân hàng và tra cứu tài khoản Pay2S (Webhook Bearer Token, get-recipient-name API)",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 2117
+      },
+      {
         "name": "command.md",
         "path": "commands\\payment\\command.md",
         "category": "commands",
         "kind": "file",
-        "description": "Payment - Review payment integration Việt Nam (MoMo, SePay, PayOS, ZaloPay, VNPay, VietQR)",
+        "description": "",
+        "version": "",
+        "tags": [],
+        "size_bytes": 5400
+      },
+      {
+        "name": "payos.md",
+        "path": "commands\\payos.md",
+        "category": "commands",
+        "kind": "file",
+        "description": "PayOS - Tích hợp cổng thanh toán VietQR PayOS (Open Banking Gateway, Payment Links, Webhook Checksum)",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1897
+        "size_bytes": 720
+      },
+      {
+        "name": "command.md",
+        "path": "commands\\payos\\command.md",
+        "category": "commands",
+        "kind": "file",
+        "description": "PayOS - Tích hợp cổng thanh toán VietQR PayOS (Open Banking Gateway, Payment Links, Webhook Checksum)",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 2661
       },
       {
         "name": "pentest.md",
@@ -477,7 +587,7 @@
         "description": "Pentest / OSINT — run real tools via AKCodez/hackingtool-plugin (nmap, nuclei, subfinder, sherlock, maigret, sqlmap, impacket, etc.) with framework gates",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 6478
+        "size_bytes": 6476
       },
       {
         "name": "command.md",
@@ -487,7 +597,7 @@
         "description": "Perf - Performance audit và optimization",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1654
+        "size_bytes": 1652
       },
       {
         "name": "command.md",
@@ -497,17 +607,17 @@
         "description": "RAG - Xây dựng RAG system với embedding và retrieval",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1711
+        "size_bytes": 1709
       },
       {
         "name": "rea.md",
         "path": "commands\\rea.md",
         "category": "commands",
         "kind": "file",
-        "description": "REA (Reverse Engineer Anything) — Reverse engineer native binaries, .NET assemblies, Electron/JS apps, Android APKs, WASM, EVM bytecode, and network/runtime behavior with REA MCP and CLI",
-        "version": "1.0.0",
+        "description": "REA (Reverse Engineer Anything) — Reverse engineer native binaries, .NET assemblies, Electron/JS apps, Android APKs, WASM, EVM bytecode, firmware, packaged formats, and network/runtime behavior with R",
+        "version": "1.1.0",
         "tags": [],
-        "size_bytes": 4580
+        "size_bytes": 6533
       },
       {
         "name": "README.md",
@@ -517,7 +627,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 5260
+        "size_bytes": 5258
       },
       {
         "name": "command.md",
@@ -527,7 +637,7 @@
         "description": "Refactor - Refactor code với design patterns và best practices",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1525
+        "size_bytes": 1523
       },
       {
         "name": "command.md",
@@ -537,7 +647,17 @@
         "description": "Report - Tạo report (security, performance, architecture, audit)",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1509
+        "size_bytes": 1507
+      },
+      {
+        "name": "reverse-api-engineer.md",
+        "path": "commands\\reverse-api-engineer.md",
+        "category": "commands",
+        "kind": "file",
+        "description": "Reverse API Engineer (rae) - Capture real website network traffic and generate typed, runnable API clients in Python, TypeScript, Go, Java, C#, PHP, Ruby, C, or PowerShell",
+        "version": "0.19.0",
+        "tags": [],
+        "size_bytes": 1529
       },
       {
         "name": "reverse.md",
@@ -545,9 +665,9 @@
         "category": "commands",
         "kind": "file",
         "description": "REA Reverse Engineering Command - Alias for /rea",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "tags": [],
-        "size_bytes": 427
+        "size_bytes": 566
       },
       {
         "name": "command.md",
@@ -557,7 +677,7 @@
         "description": "Review Code - Review code quality, correctness, performance",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1840
+        "size_bytes": 1838
       },
       {
         "name": "scan.md",
@@ -590,6 +710,16 @@
         "size_bytes": 2595
       },
       {
+        "name": "second-brain.md",
+        "path": "commands\\second-brain.md",
+        "category": "commands",
+        "kind": "file",
+        "description": "Second Brain - Tối ưu tiết kiệm token, xác thực thông tin có trích dẫn nguồn và đề xuất ngữ cảnh cho AI tránh lặp lại",
+        "version": "2.1.0",
+        "tags": [],
+        "size_bytes": 1124
+      },
+      {
         "name": "command.md",
         "path": "commands\\security\\command.md",
         "category": "commands",
@@ -597,7 +727,27 @@
         "description": "Security - Security review (OWASP, vulnerabilities, authentication, authorization)",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1825
+        "size_bytes": 1823
+      },
+      {
+        "name": "sepay.md",
+        "path": "commands\\sepay.md",
+        "category": "commands",
+        "kind": "file",
+        "description": "SePay - Tích hợp thanh toán SePay (Bank Transfer, Webhook, VietQR, VA, e-Invoice, Gateway)",
+        "version": "1.0.3",
+        "tags": [],
+        "size_bytes": 727
+      },
+      {
+        "name": "command.md",
+        "path": "commands\\sepay\\command.md",
+        "category": "commands",
+        "kind": "file",
+        "description": "SePay - Tích hợp thanh toán SePay (Bank Transfer, Webhook, VietQR, VA, e-Invoice, Gateway)",
+        "version": "1.0.3",
+        "tags": [],
+        "size_bytes": 3358
       },
       {
         "name": "skills.md",
@@ -627,7 +777,7 @@
         "description": "Test - Chiến lược và implementation testing",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1546
+        "size_bytes": 1544
       },
       {
         "name": "command.md",
@@ -637,7 +787,7 @@
         "description": "Tuvi - Tính Tử Vi (Vietnamese Astrology)",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1256
+        "size_bytes": 1254
       },
       {
         "name": "command.md",
@@ -647,7 +797,7 @@
         "description": "vbsec Security Scanner - Quét lỗ hổng bảo mật 21 rule cross-language với L1-L4 data flow analysis, optional --sca (OSV.dev CVE) và --auto-fix",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 8370
+        "size_bytes": 8368
       },
       {
         "name": "warm.md",
@@ -667,7 +817,7 @@
         "description": "Workflow - Execute standard workflows",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1505
+        "size_bytes": 1503
       }
     ],
     "hooks": [
@@ -679,7 +829,7 @@
         "description": "On-Failure Hook - Analyze error và suggest fix khi CI/CD fail",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1838
+        "size_bytes": 1836
       },
       {
         "name": "hook.md",
@@ -689,7 +839,7 @@
         "description": "Post-Build Hook - Verify artifacts sau khi build",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1205
+        "size_bytes": 1203
       },
       {
         "name": "hook.md",
@@ -699,7 +849,7 @@
         "description": "Post-Deploy Hook - Health check và notify sau deploy",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1412
+        "size_bytes": 1410
       },
       {
         "name": "hook.md",
@@ -709,7 +859,7 @@
         "description": "Pre-Build Hook - Verify dependencies trước khi build",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1291
+        "size_bytes": 1289
       },
       {
         "name": "hook.md",
@@ -719,7 +869,7 @@
         "description": "Pre-Deploy Hook - Final checks trước khi deploy",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1492
+        "size_bytes": 1490
       },
       {
         "name": "hook.md",
@@ -729,7 +879,7 @@
         "description": "After-Task Hook - Update memory va summarize sau khi hoan thanh task",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1449
+        "size_bytes": 1447
       },
       {
         "name": "hook.md",
@@ -739,7 +889,7 @@
         "description": "Before-Task Hook - Load context va check memory truoc khi lam task",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1540
+        "size_bytes": 1538
       },
       {
         "name": "hook.md",
@@ -749,7 +899,7 @@
         "description": "On-Error Hook - Analyze error và suggest fix khi có error",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 2054
+        "size_bytes": 2052
       },
       {
         "name": "hook.md",
@@ -759,7 +909,7 @@
         "description": "Commit-Msg Hook - Validate commit message format",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 2291
+        "size_bytes": 2289
       },
       {
         "name": "hook.md",
@@ -769,7 +919,7 @@
         "description": "Post-Checkout Hook - Update workspace context sau checkout",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1228
+        "size_bytes": 1226
       },
       {
         "name": "hook.md",
@@ -779,7 +929,7 @@
         "description": "Post-Commit Hook - Update session summary sau commit",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1168
+        "size_bytes": 1166
       },
       {
         "name": "hook.md",
@@ -789,7 +939,7 @@
         "description": "Pre-Commit Hook - Lint, format, type check trước khi commit",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1631
+        "size_bytes": 1629
       },
       {
         "name": "hook.md",
@@ -799,7 +949,7 @@
         "description": "Pre-Push Hook - Run tests và security scan trước khi push",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1625
+        "size_bytes": 1623
       },
       {
         "name": "hook.md",
@@ -809,7 +959,7 @@
         "description": "Pre-Rebase Hook - Check conflicts truoc khi rebase",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1102
+        "size_bytes": 1100
       },
       {
         "name": "README.md",
@@ -819,7 +969,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1995
+        "size_bytes": 1993
       }
     ],
     "knowledge": [
@@ -964,7 +1114,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 14683
+        "size_bytes": 14681
       },
       {
         "name": "checklist.md",
@@ -974,7 +1124,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 6596
+        "size_bytes": 6594
       },
       {
         "name": "cloudwatch-observability.md",
@@ -1003,7 +1153,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 14450
+        "size_bytes": 14448
       },
       {
         "name": "ec2-deployment.md",
@@ -1069,7 +1219,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 12325
+        "size_bytes": 12323
       },
       {
         "name": "glossary.md",
@@ -1165,7 +1315,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 15752
+        "size_bytes": 15750
       },
       {
         "name": "checklist.md",
@@ -1175,7 +1325,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 9069
+        "size_bytes": 9067
       },
       {
         "name": "decision-tree.md",
@@ -1185,7 +1335,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 17470
+        "size_bytes": 17468
       },
       {
         "name": "faq.md",
@@ -1195,7 +1345,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 16125
+        "size_bytes": 16123
       },
       {
         "name": "glossary.md",
@@ -1415,7 +1565,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 6092
+        "size_bytes": 6090
       },
       {
         "name": "anti-pattern.md",
@@ -1679,7 +1829,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 15286
+        "size_bytes": 15284
       },
       {
         "name": "checklist.md",
@@ -1689,7 +1839,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 9650
+        "size_bytes": 9648
       },
       {
         "name": "decision-tree.md",
@@ -1699,7 +1849,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 15457
+        "size_bytes": 15455
       },
       {
         "name": "faq.md",
@@ -1709,7 +1859,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 16329
+        "size_bytes": 16327
       },
       {
         "name": "glossary.md",
@@ -1869,7 +2019,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 14878
+        "size_bytes": 14876
       },
       {
         "name": "checklist.md",
@@ -1879,7 +2029,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 10621
+        "size_bytes": 10619
       },
       {
         "name": "decision-tree.md",
@@ -1889,7 +2039,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 17719
+        "size_bytes": 17717
       },
       {
         "name": "faq.md",
@@ -1899,7 +2049,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 17409
+        "size_bytes": 17407
       },
       {
         "name": "glossary.md",
@@ -1926,7 +2076,7 @@
           "\"llm\"",
           "\"vertex-ai\""
         ],
-        "size_bytes": 39657
+        "size_bytes": 39655
       },
       {
         "name": "architecture.md",
@@ -1971,7 +2121,7 @@
           "\"vertex-ai\"",
           "\"prompt-engineering\""
         ],
-        "size_bytes": 49402
+        "size_bytes": 49400
       },
       {
         "name": "checklist.md",
@@ -2168,7 +2318,7 @@
           "\"etcd\"",
           "\"networking\""
         ],
-        "size_bytes": 51771
+        "size_bytes": 51769
       },
       {
         "name": "best-practice.md",
@@ -2178,7 +2328,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 16626
+        "size_bytes": 16624
       },
       {
         "name": "checklist.md",
@@ -2188,7 +2338,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 10107
+        "size_bytes": 10105
       },
       {
         "name": "decision-tree.md",
@@ -2198,7 +2348,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 23673
+        "size_bytes": 23671
       },
       {
         "name": "faq.md",
@@ -2208,7 +2358,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 18136
+        "size_bytes": 18134
       },
       {
         "name": "glossary.md",
@@ -2387,7 +2537,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 61411
+        "size_bytes": 61409
       },
       {
         "name": "faq.md",
@@ -2407,7 +2557,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 48876
+        "size_bytes": 48872
       },
       {
         "name": "architecture.md",
@@ -2564,7 +2714,7 @@
           "xtrabackup",
           "point-in-time"
         ],
-        "size_bytes": 38555
+        "size_bytes": 38553
       },
       {
         "name": "best-practice.md",
@@ -2630,7 +2780,7 @@
           "b-tree",
           "query-performance"
         ],
-        "size_bytes": 30761
+        "size_bytes": 30759
       },
       {
         "name": "innodb-deep-dive.md",
@@ -2647,7 +2797,7 @@
           "transaction",
           "locking"
         ],
-        "size_bytes": 26883
+        "size_bytes": 26881
       },
       {
         "name": "mysql-8-features.md",
@@ -2665,7 +2815,7 @@
           "roles",
           "innodb-cluster"
         ],
-        "size_bytes": 36235
+        "size_bytes": 36233
       },
       {
         "name": "performance-schema.md",
@@ -2681,7 +2831,7 @@
           "profiling",
           "sys-schema"
         ],
-        "size_bytes": 36631
+        "size_bytes": 36629
       },
       {
         "name": "replication-topology.md",
@@ -2697,7 +2847,7 @@
           "failover",
           "high-availability"
         ],
-        "size_bytes": 32033
+        "size_bytes": 32031
       },
       {
         "name": "sharding-patterns.md",
@@ -2713,7 +2863,7 @@
           "distributed-database",
           "consistent-hashing"
         ],
-        "size_bytes": 39689
+        "size_bytes": 39687
       },
       {
         "name": "anti-pattern.md",
@@ -3062,7 +3212,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 6212
+        "size_bytes": 6210
       },
       {
         "name": "open-design-setup.md",
@@ -3092,7 +3242,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 2069
+        "size_bytes": 2067
       },
       {
         "name": "anti-pattern.md",
@@ -3119,7 +3269,7 @@
           "python",
           "enterprise"
         ],
-        "size_bytes": 58603
+        "size_bytes": 58601
       },
       {
         "name": "architecture.md",
@@ -3147,7 +3297,7 @@
           "typescript",
           "python"
         ],
-        "size_bytes": 73360
+        "size_bytes": 73358
       },
       {
         "name": "best-practice.md",
@@ -3174,7 +3324,7 @@
           "typescript",
           "python"
         ],
-        "size_bytes": 70835
+        "size_bytes": 70833
       },
       {
         "name": "checklist.md",
@@ -3212,7 +3362,7 @@
           "typescript",
           "python"
         ],
-        "size_bytes": 67612
+        "size_bytes": 67610
       },
       {
         "name": "faq.md",
@@ -3239,7 +3389,7 @@
           "typescript",
           "python"
         ],
-        "size_bytes": 63251
+        "size_bytes": 63249
       },
       {
         "name": "glossary.md",
@@ -3266,7 +3416,7 @@
           "typescript",
           "python"
         ],
-        "size_bytes": 71814
+        "size_bytes": 71812
       },
       {
         "name": "vision-multimodal.md",
@@ -3284,7 +3434,7 @@
           "typescript",
           "python"
         ],
-        "size_bytes": 63041
+        "size_bytes": 63039
       },
       {
         "name": "anti-pattern.md",
@@ -3299,7 +3449,7 @@
           "\"performance\"",
           "\"security\"",
           "\"best-practices\"",
-          "\"vibe-framework\""
+          "\"cursor-enterprise-framework\""
         ],
         "size_bytes": 38683
       },
@@ -3320,7 +3470,7 @@
           "\"jsPDF\"",
           "\"questpdf\"",
           "\"ironpdf\"",
-          "\"vibe-framework\""
+          "\"cursor-enterprise-framework\""
         ],
         "size_bytes": 40449
       },
@@ -3337,7 +3487,7 @@
           "\"performance\"",
           "\"optimization\"",
           "\"accessibility\"",
-          "\"vibe-framework\""
+          "\"cursor-enterprise-framework\""
         ],
         "size_bytes": 39969
       },
@@ -3354,7 +3504,7 @@
           "\"deployment\"",
           "\"production\"",
           "\"quality-assurance\"",
-          "\"vibe-framework\""
+          "\"cursor-enterprise-framework\""
         ],
         "size_bytes": 23529
       },
@@ -3370,7 +3520,7 @@
           "\"decision-tree\"",
           "\"architecture\"",
           "\"technology-selection\"",
-          "\"vibe-framework\""
+          "\"cursor-enterprise-framework\""
         ],
         "size_bytes": 30460
       },
@@ -3386,7 +3536,7 @@
           "\"faq\"",
           "\"troubleshooting\"",
           "\"questions\"",
-          "\"vibe-framework\""
+          "\"cursor-enterprise-framework\""
         ],
         "size_bytes": 39958
       },
@@ -3403,7 +3553,7 @@
           "\"terminology\"",
           "\"pdf-a\"",
           "\"pdf-ua\"",
-          "\"vibe-framework\""
+          "\"cursor-enterprise-framework\""
         ],
         "size_bytes": 26553
       },
@@ -3483,7 +3633,7 @@
           "\"pgvector\"",
           "\"performance\""
         ],
-        "size_bytes": 27865
+        "size_bytes": 27861
       },
       {
         "name": "anti-pattern.md",
@@ -3550,7 +3700,7 @@
           "\"postgresql\"",
           "\"vector-embedding\""
         ],
-        "size_bytes": 21696
+        "size_bytes": 21692
       },
       {
         "name": "faq.md",
@@ -3586,7 +3736,7 @@
           "\"rrf\"",
           "\"reciprocal-rank-fusion\""
         ],
-        "size_bytes": 29311
+        "size_bytes": 29307
       },
       {
         "name": "production-deployment.md",
@@ -3603,7 +3753,7 @@
           "\"backup\"",
           "\"connection-pooling\""
         ],
-        "size_bytes": 28758
+        "size_bytes": 28754
       },
       {
         "name": "rag-pgvector.md",
@@ -3620,7 +3770,7 @@
           "\"embedding\"",
           "\"chunking\""
         ],
-        "size_bytes": 34055
+        "size_bytes": 34051
       },
       {
         "name": "similarity-metrics.md",
@@ -3637,7 +3787,7 @@
           "\"pgvector\"",
           "\"distance-metrics\""
         ],
-        "size_bytes": 25850
+        "size_bytes": 25846
       },
       {
         "name": "vector-indexing.md",
@@ -3654,7 +3804,7 @@
           "\"postgresql\"",
           "\"vector-search\""
         ],
-        "size_bytes": 18175
+        "size_bytes": 18171
       },
       {
         "name": "pixelrag.json",
@@ -3879,7 +4029,7 @@
           "\"auto-merging\"",
           "\"knowledge-graph\""
         ],
-        "size_bytes": 49757
+        "size_bytes": 49753
       },
       {
         "name": "anti-pattern.md",
@@ -3935,7 +4085,7 @@
           "\"retrieval\"",
           "\"embedding\""
         ],
-        "size_bytes": 49172
+        "size_bytes": 49168
       },
       {
         "name": "decision-tree.md",
@@ -3962,7 +4112,7 @@
           "\"llm\"",
           "\"model-selection\""
         ],
-        "size_bytes": 47272
+        "size_bytes": 47268
       },
       {
         "name": "evaluation-metrics.md",
@@ -3979,7 +4129,7 @@
           "\"relevance\"",
           "\"llm-evaluation\""
         ],
-        "size_bytes": 37240
+        "size_bytes": 37236
       },
       {
         "name": "faq.md",
@@ -4016,7 +4166,7 @@
           "\"layout-aware\"",
           "\"vision\""
         ],
-        "size_bytes": 45271
+        "size_bytes": 45267
       },
       {
         "name": "query-processing.md",
@@ -4032,7 +4182,7 @@
           "\"query-rewriting\"",
           "\"retrieval\""
         ],
-        "size_bytes": 44312
+        "size_bytes": 44308
       },
       {
         "name": "reranking-strategies.md",
@@ -4049,7 +4199,7 @@
           "\"search\"",
           "\"rank-fusion\""
         ],
-        "size_bytes": 39574
+        "size_bytes": 39570
       },
       {
         "name": "anti-pattern.md",
@@ -4275,7 +4425,7 @@
           "\"anti-patterns\"",
           "\"database\""
         ],
-        "size_bytes": 27081
+        "size_bytes": 27077
       },
       {
         "name": "architecture.md",
@@ -4302,7 +4452,7 @@
           "\"database\"",
           "\"supabase\""
         ],
-        "size_bytes": 25858
+        "size_bytes": 25852
       },
       {
         "name": "checklist.md",
@@ -4319,7 +4469,7 @@
           "\"database\"",
           "\"deployment\""
         ],
-        "size_bytes": 18698
+        "size_bytes": 18694
       },
       {
         "name": "decision-tree.md",
@@ -4336,7 +4486,7 @@
           "\"architecture\"",
           "\"database\""
         ],
-        "size_bytes": 43757
+        "size_bytes": 43751
       },
       {
         "name": "faq.md",
@@ -4758,7 +4908,7 @@
           "\"deduplication\"",
           "\"classification\""
         ],
-        "size_bytes": 63648
+        "size_bytes": 63644
       },
       {
         "name": "approximate-nearest-neighbor.md",
@@ -4775,7 +4925,7 @@
           "\"hamming\"",
           "\"binary-embedding\""
         ],
-        "size_bytes": 30096
+        "size_bytes": 30092
       },
       {
         "name": "best-practice.md",
@@ -4844,7 +4994,7 @@
           "\"diskann\"",
           "\"ann\""
         ],
-        "size_bytes": 36095
+        "size_bytes": 36091
       },
       {
         "name": "metadata-filtering.md",
@@ -4860,7 +5010,7 @@
           "\"hybrid-filtering\"",
           "\"vector-search\""
         ],
-        "size_bytes": 37303
+        "size_bytes": 37299
       },
       {
         "name": "quantization-techniques.md",
@@ -4876,7 +5026,7 @@
           "\"binary-quantization\"",
           "\"vector-search\""
         ],
-        "size_bytes": 34515
+        "size_bytes": 34511
       },
       {
         "name": "serving-architecture.md",
@@ -4893,7 +5043,7 @@
           "\"caching\"",
           "\"horizontal-scaling\""
         ],
-        "size_bytes": 43977
+        "size_bytes": 43973
       },
       {
         "name": "vector-db-comparison.md",
@@ -4911,7 +5061,7 @@
           "\"pgvector\"",
           "\"comparison\""
         ],
-        "size_bytes": 25160
+        "size_bytes": 25156
       },
       {
         "name": "vietnam-address.json",
@@ -5047,7 +5197,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 6911
+        "size_bytes": 6909
       },
       {
         "name": "anti-pattern.md",
@@ -5281,7 +5431,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1442
+        "size_bytes": 1440
       },
       {
         "name": "ai-integration.prompt.md",
@@ -5291,7 +5441,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 903
+        "size_bytes": 901
       },
       {
         "name": "api-review.prompt.md",
@@ -5301,7 +5451,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 994
+        "size_bytes": 992
       },
       {
         "name": "architecture-review.prompt.md",
@@ -5311,7 +5461,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1464
+        "size_bytes": 1462
       },
       {
         "name": "bazi-calculation.prompt.md",
@@ -5321,7 +5471,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1211
+        "size_bytes": 1209
       },
       {
         "name": "bug-fix.prompt.md",
@@ -5331,7 +5481,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 2949
+        "size_bytes": 2945
       },
       {
         "name": "code-review.prompt.md",
@@ -5341,7 +5491,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1438
+        "size_bytes": 1436
       },
       {
         "name": "cost-reduction.prompt.md",
@@ -5351,7 +5501,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1316
+        "size_bytes": 1314
       },
       {
         "name": "cqrs-implementation.prompt.md",
@@ -5361,7 +5511,7 @@
         "description": "Prompt chuan de implement CQRS - commands, queries, event bus, projection",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 2080
+        "size_bytes": 2078
       },
       {
         "name": "crm-saas-review.prompt.md",
@@ -5371,7 +5521,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 844
+        "size_bytes": 842
       },
       {
         "name": "database-design.prompt.md",
@@ -5381,7 +5531,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1230
+        "size_bytes": 1228
       },
       {
         "name": "ddd-design.prompt.md",
@@ -5391,7 +5541,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1220
+        "size_bytes": 1218
       },
       {
         "name": "deployment.prompt.md",
@@ -5401,7 +5551,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1087
+        "size_bytes": 1085
       },
       {
         "name": "docker-review.prompt.md",
@@ -5411,7 +5561,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 762
+        "size_bytes": 760
       },
       {
         "name": "ecommerce-review.prompt.md",
@@ -5421,7 +5571,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 877
+        "size_bytes": 875
       },
       {
         "name": "erp-review.prompt.md",
@@ -5431,7 +5581,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 784
+        "size_bytes": 782
       },
       {
         "name": "feature-build.prompt.md",
@@ -5441,7 +5591,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 3414
+        "size_bytes": 3410
       },
       {
         "name": "frontend-optimization.prompt.md",
@@ -5451,7 +5601,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1084
+        "size_bytes": 1082
       },
       {
         "name": "monitoring-setup.prompt.md",
@@ -5461,7 +5611,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 888
+        "size_bytes": 886
       },
       {
         "name": "multi-tenant-setup.prompt.md",
@@ -5471,7 +5621,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1150
+        "size_bytes": 1148
       },
       {
         "name": "nestjs-review.prompt.md",
@@ -5481,7 +5631,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 764
+        "size_bytes": 762
       },
       {
         "name": "numerology-calculation.prompt.md",
@@ -5491,7 +5641,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1153
+        "size_bytes": 1151
       },
       {
         "name": "pdf-optimization.prompt.md",
@@ -5501,7 +5651,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1150
+        "size_bytes": 1148
       },
       {
         "name": "performance-audit.prompt.md",
@@ -5511,7 +5661,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 2530
+        "size_bytes": 2528
       },
       {
         "name": "queue-audit.prompt.md",
@@ -5521,7 +5671,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1003
+        "size_bytes": 1001
       },
       {
         "name": "rag-design.prompt.md",
@@ -5531,7 +5681,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1674
+        "size_bytes": 1672
       },
       {
         "name": "refactor.prompt.md",
@@ -5541,7 +5691,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1113
+        "size_bytes": 1111
       },
       {
         "name": "security-audit.prompt.md",
@@ -5551,7 +5701,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 3304
+        "size_bytes": 3302
       },
       {
         "name": "supabase-review.prompt.md",
@@ -5561,7 +5711,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1509
+        "size_bytes": 1507
       },
       {
         "name": "testing-strategy.prompt.md",
@@ -5571,7 +5721,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1116
+        "size_bytes": 1114
       },
       {
         "name": "tuvi-calculation.prompt.md",
@@ -5581,7 +5731,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1097
+        "size_bytes": 1095
       }
     ],
     "references": [
@@ -5678,6 +5828,24 @@
         "size_bytes": 49947
       },
       {
+        "name": "design-linear.mdc",
+        "path": "rules\\design-linear.mdc",
+        "category": "rules",
+        "kind": "file",
+        "description": "Quy tắc thiết kế Linear Design System (Dark mode cinematic, hairline borders, lavender accent #5e6ad2) cho frontend, React, Vue và Tailwind CSS.",
+        "version": "1.0.0",
+        "tags": [
+          "ui",
+          "design-system",
+          "linear",
+          "dark-mode",
+          "tailwind",
+          "frontend",
+          "components"
+        ],
+        "size_bytes": 5445
+      },
+      {
         "name": "git-workflow.mdc",
         "path": "rules\\git-workflow.mdc",
         "category": "rules",
@@ -5702,7 +5870,7 @@
         "path": "rules\\llm-providers.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "LLM Providers - hợp nhất từ OpenAI, Gemini, Claude trong Vibe Enterprise Framework",
+        "description": "LLM Providers - hợp nhất từ OpenAI, Gemini, Claude trong Cursor Enterprise Framework",
         "version": "1.0.0",
         "tags": [
           "llm",
@@ -5766,7 +5934,7 @@
         "path": "rules\\meta_billing.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Nguyên tắc và best practices cho Billing Implementation trong Vibe Enterprise Framework",
+        "description": "Nguyên tắc và best practices cho Billing Implementation trong Cursor Enterprise Framework",
         "version": "1.0.0",
         "tags": [
           "billing",
@@ -5825,7 +5993,7 @@
         "path": "rules\\meta_cloud-providers.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Cloud Providers - hợp nhất từ AWS, Azure, GCP trong Vibe Enterprise Framework",
+        "description": "Cloud Providers - hợp nhất từ AWS, Azure, GCP trong Cursor Enterprise Framework",
         "version": "1.0.0",
         "tags": [
           "cloud",
@@ -5842,7 +6010,7 @@
         "path": "rules\\meta_cloudflare.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Cloudflare & CDN - hợp nhất từ cloudflare.mdc và cdn.mdc. Nguyên tắc và best practices cho Cloudflare edge platform và CDN content delivery trong Vibe Enterprise Framework",
+        "description": "Cloudflare & CDN - hợp nhất từ cloudflare.mdc và cdn.mdc. Nguyên tắc và best practices cho Cloudflare edge platform và CDN content delivery trong Cursor Enterprise Framework",
         "version": "1.1.0",
         "tags": [
           "cloudflare",
@@ -5863,7 +6031,7 @@
         "path": "rules\\meta_coding-standards.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Tiêu chuẩn viết code thống nhất cho Vibe Enterprise Framework",
+        "description": "Tiêu chuẩn viết code thống nhất cho Cursor Enterprise Framework",
         "version": "1.0.0",
         "tags": [
           "coding",
@@ -5879,7 +6047,7 @@
         "path": "rules\\meta_container-orchestration.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Container Orchestration - hợp nhất từ Docker và Kubernetes trong Vibe Enterprise Framework",
+        "description": "Container Orchestration - hợp nhất từ Docker và Kubernetes trong Cursor Enterprise Framework",
         "version": "1.0.0",
         "tags": [
           "docker",
@@ -5919,7 +6087,7 @@
         "path": "rules\\meta_crm-saas.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Nguyên tắc và best practices cho CRM SaaS Implementation trong Vibe Enterprise Framework",
+        "description": "Nguyên tắc và best practices cho CRM SaaS Implementation trong Cursor Enterprise Framework",
         "version": "1.0.0",
         "tags": [
           "crm",
@@ -5956,7 +6124,7 @@
         "path": "rules\\meta_multi-tenant.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Nguyên tắc và best practices cho Multi-Tenant Architecture trong Vibe Enterprise Framework",
+        "description": "Nguyên tắc và best practices cho Multi-Tenant Architecture trong Cursor Enterprise Framework",
         "version": "1.0.0",
         "tags": [
           "multi-tenant",
@@ -5993,7 +6161,7 @@
         "path": "rules\\meta_operations.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Operations - hợp nhất từ Alerting và Incident Response trong Vibe Enterprise Framework",
+        "description": "Operations - hợp nhất từ Alerting và Incident Response trong Cursor Enterprise Framework",
         "version": "1.0.0",
         "tags": [
           "operations",
@@ -6051,7 +6219,7 @@
         "path": "rules\\meta_security.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Security - hợp nhất từ security.mdc, web-security.mdc, secrets-management.mdc. Nguyên tắc và best practices cho bảo mật trong Vibe Enterprise Framework",
+        "description": "Security - hợp nhất từ security.mdc, web-security.mdc, secrets-management.mdc. Nguyên tắc và best practices cho bảo mật trong Cursor Enterprise Framework",
         "version": "1.1.0",
         "tags": [
           "security",
@@ -6237,7 +6405,7 @@
         "path": "rules\\ref_api-patterns.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "API Patterns - hợp nhất từ GraphQL, API Gateway, Service Mesh, REST API trong Vibe Enterprise Framework",
+        "description": "API Patterns - hợp nhất từ GraphQL, API Gateway, Service Mesh, REST API trong Cursor Enterprise Framework",
         "version": "2.0.0",
         "tags": [
           "api",
@@ -6255,7 +6423,7 @@
         "path": "rules\\ref_architecture-patterns.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Architecture Patterns - hợp nhất từ Clean Architecture, Hexagonal Architecture (Ports & Adapters), CQRS Pattern, Event Sourcing, và Domain-Driven Design trong Vibe Enterprise Framework",
+        "description": "Architecture Patterns - hợp nhất từ Clean Architecture, Hexagonal Architecture (Ports & Adapters), CQRS Pattern, Event Sourcing, và Domain-Driven Design trong Cursor Enterprise Framework",
         "version": "2.0.0",
         "tags": [
           "architecture",
@@ -6274,7 +6442,7 @@
         "path": "rules\\ref_backend-frameworks.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Backend Frameworks - hợp nhất từ NestJS, Laravel, ASP.NET Core trong Vibe Enterprise Framework",
+        "description": "Backend Frameworks - hợp nhất từ NestJS, Laravel, ASP.NET Core trong Cursor Enterprise Framework",
         "version": "1.0.0",
         "tags": [
           "backend",
@@ -6311,7 +6479,7 @@
         "path": "rules\\ref_frontend-frameworks.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Frontend Frameworks - hợp nhất từ Next.js, Nuxt.js, Vue.js, Frontend Architecture trong Vibe Enterprise Framework",
+        "description": "Frontend Frameworks - hợp nhất từ Next.js, Nuxt.js, Vue.js, Frontend Architecture trong Cursor Enterprise Framework",
         "version": "1.0.0",
         "tags": [
           "frontend",
@@ -6411,7 +6579,7 @@
         "path": "rules\\rule_skill-integration.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Hướng dẫn skill auto-discovery và execution cho Vibe Enterprise Framework. Định tuyến tự động đến skills phù hợp với pre-review và post-review gates. Mọi task phải pass qua cả hai gates trước khi de",
+        "description": "Hướng dẫn skill auto-discovery và execution cho Cursor Enterprise Framework. Định tuyến tự động đến skills phù hợp với pre-review và post-review gates. Mọi task phải pass qua cả hai gates trước khi de",
         "version": "1.3.0",
         "tags": [
           "skill",
@@ -6446,6 +6614,8 @@
           "agent-skills",
           "chatbotx",
           "chatbot-marketing",
+          "ai-chatbot",
+          "web-grounding",
           "superpowers",
           "methodology",
           "marketingskills",
@@ -6454,7 +6624,7 @@
           "anti-slop",
           "design"
         ],
-        "size_bytes": 127615
+        "size_bytes": 130183
       },
       {
         "name": "rule_task-analyzer.mdc",
@@ -6485,7 +6655,17 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 22278
+        "size_bytes": 22272
+      },
+      {
+        "name": "second-brain-recall.mdc",
+        "path": "rules\\second-brain-recall.mdc",
+        "category": "rules",
+        "kind": "file",
+        "description": "Second Brain Recall, Verification & Anti-Repetition Protocol (Token Optimization)",
+        "version": "",
+        "tags": [],
+        "size_bytes": 1293
       },
       {
         "name": "security.mdc",
@@ -6530,7 +6710,7 @@
         "path": "rules\\supabase.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Nguyên tắc và best practices cho Supabase trong Vibe Enterprise Framework",
+        "description": "Nguyên tắc và best practices cho Supabase trong Cursor Enterprise Framework",
         "version": "1.0.0",
         "tags": [
           "supabase",
@@ -6546,7 +6726,7 @@
         "path": "rules\\ui-visual-design.mdc",
         "category": "rules",
         "kind": "file",
-        "description": "Nguyên tắc và best practices cho UI/Visual Design trong Vibe Enterprise Framework - hướng dẫn tạo giao diện đẹp mắt, chuyên nghiệp như các theme thương mại cao cấp. Tích hợp Hallmark anti-slop desig",
+        "description": "Nguyên tắc và best practices cho UI/Visual Design trong Cursor Enterprise Framework - hướng dẫn tạo giao diện đẹp mắt, chuyên nghiệp như các theme thương mại cao cấp. Tích hợp Hallmark anti-slop desig",
         "version": "1.1.0",
         "tags": [
           "ui",
@@ -6713,7 +6893,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 29661
+        "size_bytes": 29647
       },
       {
         "name": "create-compatibility-layer.ps1",
@@ -6734,16 +6914,6 @@
         "version": "",
         "tags": [],
         "size_bytes": 889
-      },
-      {
-        "name": "cursor-setup.exe",
-        "path": "scripts\\dist\\cursor-setup.exe",
-        "category": "scripts",
-        "kind": "file",
-        "description": "",
-        "version": "",
-        "tags": [],
-        "size_bytes": 8046998
       },
       {
         "name": "build-embeddings.ps1",
@@ -6793,7 +6963,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 11598
+        "size_bytes": 11594
       },
       {
         "name": "packager.ps1",
@@ -6803,7 +6973,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 7558
+        "size_bytes": 7539
       },
       {
         "name": "build-index.ps1",
@@ -6833,7 +7003,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1806
+        "size_bytes": 1804
       },
       {
         "name": "setup-local.md",
@@ -6843,7 +7013,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 4803
+        "size_bytes": 4801
       },
       {
         "name": "setup-local.ps1",
@@ -6853,7 +7023,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 15754
+        "size_bytes": 15752
       },
       {
         "name": "setup_exe_builder.py",
@@ -6863,7 +7033,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 11095
+        "size_bytes": 11091
       },
       {
         "name": "setup_local_installer.py",
@@ -6873,7 +7043,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 6972
+        "size_bytes": 6970
       },
       {
         "name": "skill-dependencies.json",
@@ -6883,7 +7053,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 24493
+        "size_bytes": 24494
       },
       {
         "name": "skill-installer.py",
@@ -6893,7 +7063,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 17833
+        "size_bytes": 17831
       },
       {
         "name": "sync-2026.ps1",
@@ -6923,7 +7093,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 71992
+        "size_bytes": 71988
       },
       {
         "name": "task-analyzer.ps1",
@@ -6933,7 +7103,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 15550
+        "size_bytes": 15546
       },
       {
         "name": "update-references.ps1",
@@ -6978,14 +7148,174 @@
     ],
     "skills": [
       {
-        "name": "adbc",
-        "path": "skills\\adbc",
+        "name": "ai_brainstorming",
+        "path": "skills\\ai_brainstorming",
         "category": "skills",
         "kind": "directory",
-        "description": "Connect to and work with databases using Arrow Database Connectivity (ADBC). Use whenever the user needs to use a database.",
+        "description": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a",
         "version": "",
         "tags": [],
-        "size_bytes": 588
+        "size_bytes": 80409
+      },
+      {
+        "name": "ai_dispatching-parallel-agents",
+        "path": "skills\\ai_dispatching-parallel-agents",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+        "version": "",
+        "tags": [],
+        "size_bytes": 6081
+      },
+      {
+        "name": "ai_enterprise-ai-chatbot-integration",
+        "path": "skills\\ai_enterprise-ai-chatbot-integration",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Tích hợp chatbot và dịch vụ AI xử lý thông tin cho các phân hệ doanh nghiệp gồm CRM, HRM, Sales (Saler) và Hỗ trợ giải quyết sự cố hệ thống qua GPT-AI API (POST /chat/v14 và /chat/v1-v15). Sử dụng khi",
+        "version": "",
+        "tags": [],
+        "size_bytes": 7384
+      },
+      {
+        "name": "ai_executing-plans",
+        "path": "skills\\ai_executing-plans",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available",
+        "version": "",
+        "tags": [],
+        "size_bytes": 21539
+      },
+      {
+        "name": "ai_image-enhancer",
+        "path": "skills\\ai_image-enhancer",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Improves the quality of images, especially screenshots, by enhancing",
+        "version": "",
+        "tags": [],
+        "size_bytes": 2761
+      },
+      {
+        "name": "ai_image-finder",
+        "path": "skills\\ai_image-finder",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Tìm ảnh stock miễn phí và tạo ảnh/video bằng AI (Google Flow, Unsplash,",
+        "version": "",
+        "tags": [],
+        "size_bytes": 18985
+      },
+      {
+        "name": "ai_image-generator",
+        "path": "skills\\ai_image-generator",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Tạo ảnh và video theo yêu cầu bằng AI (DALL-E, Google Flow, Midjourney,",
+        "version": "",
+        "tags": [],
+        "size_bytes": 17134
+      },
+      {
+        "name": "ai_image-workflow",
+        "path": "skills\\ai_image-workflow",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Workflow kết hợp image-finder + image-generator + web-cloner. Tìm/tạo",
+        "version": "",
+        "tags": [],
+        "size_bytes": 14517
+      },
+      {
+        "name": "ai_mcp-builder",
+        "path": "skills\\ai_mcp-builder",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Guide for creating high-quality MCP (Model Context Protocol) servers",
+        "version": "",
+        "tags": [],
+        "size_bytes": 36612
+      },
+      {
+        "name": "ai_omega-core",
+        "path": "skills\\ai_omega-core",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Build, run and test agents with Omega, the TypeScript agent framework (@future-agi/omega-sdk, @future-agi/omega-core, @future-agi/omega CLI; workspace names @omega/sdk and @omega/core inside a monorep",
+        "version": "",
+        "tags": [],
+        "size_bytes": 738439
+      },
+      {
+        "name": "ai_omega-integration-author",
+        "path": "skills\\ai_omega-integration-author",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Add or document an Omega integration, such as a model provider, a memory backend, or a realtime, robotics or workflow runtime provider. It runs the conformance kit, writes a keyless tested example, fi",
+        "version": "",
+        "tags": [],
+        "size_bytes": 7793
+      },
+      {
+        "name": "ai_omega-migrate-from-genkit",
+        "path": "skills\\ai_omega-migrate-from-genkit",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Port a Genkit for JavaScript project (genkit(), defineTool, generate with tools, defineFlow, definePrompt, interrupts, chat sessions) to Omega, one working path at a time, with a keyless test for each",
+        "version": "",
+        "tags": [],
+        "size_bytes": 6682
+      },
+      {
+        "name": "ai_omega-migrate-from-langchain",
+        "path": "skills\\ai_omega-migrate-from-langchain",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Port a LangChain.js agent (createAgent, tool, middleware, checkpointer, responseFormat) to Omega, one working path at a time, with a keyless test for each port. Use when a project imports from \"langch",
+        "version": "",
+        "tags": [],
+        "size_bytes": 9991
+      },
+      {
+        "name": "ai_omega-migrate-from-langgraph",
+        "path": "skills\\ai_omega-migrate-from-langgraph",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Port a LangGraph.js graph (StateGraph, nodes and edges, interrupt and Command resume, checkpointers, thread_id) to an Omega workflow, one working path at a time, with a keyless test for each port. Use",
+        "version": "",
+        "tags": [],
+        "size_bytes": 8113
+      },
+      {
+        "name": "ai_omega-migrate-from-mastra",
+        "path": "skills\\ai_omega-migrate-from-mastra",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Port a Mastra project (Agent, createTool, the Mastra instance, memory, workflows with suspend and resume) to Omega, one working path at a time, with a keyless test for each port. Use when a project im",
+        "version": "",
+        "tags": [],
+        "size_bytes": 6600
+      },
+      {
+        "name": "ai_omega-migrate-from-openai-agents",
+        "path": "skills\\ai_omega-migrate-from-openai-agents",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Port an OpenAI Agents SDK for JavaScript project (Agent, run and Runner, tool with needsApproval, handoffs, guardrails, sessions) to Omega, one working path at a time, with a keyless test for each por",
+        "version": "",
+        "tags": [],
+        "size_bytes": 8598
+      },
+      {
+        "name": "ai_omega-migrate-from-vercel-ai-sdk",
+        "path": "skills\\ai_omega-migrate-from-vercel-ai-sdk",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Port server-side AI SDK code (generateText and streamText with tools, stopWhen and stepCountIs, generateObject, ToolLoopAgent, needsApproval) to Omega, one working path at a time, with a keyless test ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 6542
       },
       {
         "name": "ai_pixelrag",
@@ -7009,7 +7339,97 @@
           "charts",
           "diagrams"
         ],
-        "size_bytes": 10551
+        "size_bytes": 10549
+      },
+      {
+        "name": "ai_pytorch-patterns",
+        "path": "skills\\ai_pytorch-patterns",
+        "category": "skills",
+        "kind": "directory",
+        "description": "PyTorch deep learning patterns and best practices for building robust,",
+        "version": "",
+        "tags": [],
+        "size_bytes": 12936
+      },
+      {
+        "name": "ai_second-brain",
+        "path": "skills\\ai_second-brain",
+        "category": "skills",
+        "kind": "directory",
+        "description": ">-",
+        "version": "",
+        "tags": [],
+        "size_bytes": 5103
+      },
+      {
+        "name": "ai_spec-driven-development",
+        "path": "skills\\ai_spec-driven-development",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Master Spec-Driven Development (SDD) orchestrator inspired by GitHub Spec Kit. Enforces 7-phase structured workflow: Constitution -> Specify -> Clarify -> Plan -> Checklist -> Tasks -> Implement with ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 4029
+      },
+      {
+        "name": "ai_speckit-implement",
+        "path": "skills\\ai_speckit-implement",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Execute implementation tasks sequentially from tasks.md using strict TDD (Red-Green-Refactor) and automated verification, maintaining live task checklists.",
+        "version": "",
+        "tags": [],
+        "size_bytes": 1949
+      },
+      {
+        "name": "ai_speckit-plan",
+        "path": "skills\\ai_speckit-plan",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Generate technical blueprints and architecture plans (plan.md) mapping functional requirements into models, API contracts, dependencies, and testing strategies.",
+        "version": "",
+        "tags": [],
+        "size_bytes": 1734
+      },
+      {
+        "name": "ai_speckit-specify",
+        "path": "skills\\ai_speckit-specify",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Author high-fidelity feature specifications (spec.md) focusing on user problems, scope boundaries, and BDD Given/When/Then scenarios before technical planning.",
+        "version": "",
+        "tags": [],
+        "size_bytes": 1902
+      },
+      {
+        "name": "ai_speckit-tasks",
+        "path": "skills\\ai_speckit-tasks",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Decompose technical implementation plans into atomic, sequential, verifiable tasks (tasks.md) ordered by dependency and paired with automated test commands.",
+        "version": "",
+        "tags": [],
+        "size_bytes": 1844
+      },
+      {
+        "name": "ai_subagent-driven-development",
+        "path": "skills\\ai_subagent-driven-development",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Use when executing implementation plans with independent tasks in the current session",
+        "version": "",
+        "tags": [],
+        "size_bytes": 65829
+      },
+      {
+        "name": "ai_tensorflow-model-deployment",
+        "path": "skills\\ai_tensorflow-model-deployment",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Deploy and serve TensorFlow models",
+        "version": "",
+        "tags": [],
+        "size_bytes": 22881
       },
       {
         "name": "ai_video-generation",
@@ -7075,74 +7495,24 @@
         "size_bytes": 6443
       },
       {
-        "name": "aoti-debug",
-        "path": "skills\\aoti-debug",
+        "name": "ai_writing-plans",
+        "path": "skills\\ai_writing-plans",
         "category": "skills",
         "kind": "directory",
-        "description": "Debug AOTInductor (AOTI) errors and crashes. Use when encountering AOTI",
+        "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
         "version": "",
         "tags": [],
-        "size_bytes": 17118
+        "size_bytes": 10338
       },
       {
-        "name": "artifacts-builder",
-        "path": "skills\\artifacts-builder",
+        "name": "code_fastapi-martinholovsky",
+        "path": "skills\\code_fastapi-martinholovsky",
         "category": "skills",
         "kind": "directory",
-        "description": "Suite of tools for creating elaborate, multi-component HTML artifacts",
+        "description": "REST API and WebSocket development with FastAPI emphasizing security,",
         "version": "",
         "tags": [],
-        "size_bytes": 57385
-      },
-      {
-        "name": "aws-cognito-admin",
-        "path": "skills\\aws-cognito-admin",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Cognito user pool administration — look up users, confirm accounts, reset",
-        "version": "",
-        "tags": [],
-        "size_bytes": 7786
-      },
-      {
-        "name": "bazi",
-        "path": "skills\\bazi",
-        "category": "skills",
-        "kind": "directory",
-        "description": "确定性四柱八字排盘 + 证据优先的传统命理分析。Bằng cách chạy `python tools/bazi-plugin/scripts/calculate_bazi.py`",
-        "version": "",
-        "tags": [],
-        "size_bytes": 10939
-      },
-      {
-        "name": "brainstorming",
-        "path": "skills\\brainstorming",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Structured design brainstorming and requirement discovery before implementation. Explores user intent, trade-offs, edge cases, and architectural alternatives.",
-        "version": "",
-        "tags": [],
-        "size_bytes": 3512
-      },
-      {
-        "name": "browser-use",
-        "path": "skills\\browser-use",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Autonomous web browsing and agentic web automation using browser-use and Playwright. Enables AI agents to interact with websites, fill forms, execute multi-tab workflows, and extract structured data u",
-        "version": "",
-        "tags": [],
-        "size_bytes": 9774
-      },
-      {
-        "name": "canvas-design",
-        "path": "skills\\canvas-design",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create ori",
-        "version": "",
-        "tags": [],
-        "size_bytes": 781
+        "size_bytes": 35158
       },
       {
         "name": "code_full-output",
@@ -7152,7 +7522,27 @@
         "description": "Enforces complete, unabridged code generation. Overrides truncation behavior,",
         "version": "",
         "tags": [],
-        "size_bytes": 6184
+        "size_bytes": 6017
+      },
+      {
+        "name": "code_fullstack-web-development",
+        "path": "skills\\code_fullstack-web-development",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Build, modify, debug fullstack web apps using ASP.NET Core Web API, React",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 31799
+      },
+      {
+        "name": "code_graphql",
+        "path": "skills\\code_graphql",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Expert in GraphQL API development with type-safe patterns and optimization",
+        "version": "",
+        "tags": [],
+        "size_bytes": 13346
       },
       {
         "name": "code_karpathy",
@@ -7172,7 +7562,7 @@
           "cross-agent",
           "universal"
         ],
-        "size_bytes": 13526
+        "size_bytes": 13488
       },
       {
         "name": "code_ponytail",
@@ -7190,6 +7580,16 @@
           "code-reduction"
         ],
         "size_bytes": 9315
+      },
+      {
+        "name": "code_using-superpowers",
+        "path": "skills\\code_using-superpowers",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
+        "version": "",
+        "tags": [],
+        "size_bytes": 20635
       },
       {
         "name": "code_vibe-coding",
@@ -7210,46 +7610,6 @@
         "size_bytes": 9497
       },
       {
-        "name": "create-pull-request",
-        "path": "skills\\create-pull-request",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Create a GitHub pull request following project conventions. Use when the user asks to create a PR, submit changes for review, or open a pull request. Handles commit analysis, branch management, PR tem",
-        "version": "",
-        "tags": [],
-        "size_bytes": 763
-      },
-      {
-        "name": "csv-wrangling",
-        "path": "skills\\csv-wrangling",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Standard workflow order, tool selection matrix, and composition patterns for qsv CSV data wrangling",
-        "version": "",
-        "tags": [],
-        "size_bytes": 593
-      },
-      {
-        "name": "dashboard-ui",
-        "path": "skills\\dashboard-ui",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Dashboard & Form UI optimization skill. Professional component design với synchronized icons, consistent images, clear colors. Không AI-slop, không generic. Tối ưu cho dashboard, admin panel, forms, i",
-        "version": "",
-        "tags": [],
-        "size_bytes": 737
-      },
-      {
-        "name": "data-distributed-storage",
-        "path": "skills\\data-distributed-storage",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Use this skill when designing distributed storage for HDFS, S3, ADLS,",
-        "version": "",
-        "tags": [],
-        "size_bytes": 58390
-      },
-      {
         "name": "db_adbc",
         "path": "skills\\db_adbc",
         "category": "skills",
@@ -7257,7 +7617,17 @@
         "description": "Connect to and work with databases using Arrow Database Connectivity",
         "version": "",
         "tags": [],
-        "size_bytes": 58285
+        "size_bytes": 58288
+      },
+      {
+        "name": "db_data-distributed-storage",
+        "path": "skills\\db_data-distributed-storage",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Use this skill when designing distributed storage for HDFS, S3, ADLS,",
+        "version": "",
+        "tags": [],
+        "size_bytes": 58393
       },
       {
         "name": "db_data-quality",
@@ -7287,7 +7657,7 @@
         "description": "Plan and review MySQL/InnoDB schema, indexing, query tuning, transactions,",
         "version": "",
         "tags": [],
-        "size_bytes": 59828
+        "size_bytes": 59831
       },
       {
         "name": "db_mysql-patterns",
@@ -7297,7 +7667,7 @@
         "description": "MySQL and MariaDB schema, query, indexing, transaction, replication,",
         "version": "",
         "tags": [],
-        "size_bytes": 13325
+        "size_bytes": 13328
       },
       {
         "name": "db_redis-observability",
@@ -7307,7 +7677,7 @@
         "description": "Redis observability guidance — which metrics to monitor (memory, connections,",
         "version": "0.1.0",
         "tags": [],
-        "size_bytes": 7454
+        "size_bytes": 7457
       },
       {
         "name": "db_sql-server-table-reconciliation",
@@ -7317,7 +7687,17 @@
         "description": "Use when: comparing SQL Server tables across instances, data migration",
         "version": "",
         "tags": [],
-        "size_bytes": 20309
+        "size_bytes": 20312
+      },
+      {
+        "name": "db_tensorflow-data-pipelines",
+        "path": "skills\\db_tensorflow-data-pipelines",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Create efficient data pipelines with tf.data",
+        "version": "",
+        "tags": [],
+        "size_bytes": 21761
       },
       {
         "name": "doc_ai-copywriter",
@@ -7334,7 +7714,7 @@
           "anti-slop",
           "writing"
         ],
-        "size_bytes": 46684
+        "size_bytes": 46038
       },
       {
         "name": "doc_book-to-skill",
@@ -7344,7 +7724,7 @@
         "description": "Converts books and documents (PDF, EPUB, DOCX, HTML, Markdown, plain",
         "version": "",
         "tags": [],
-        "size_bytes": 7668
+        "size_bytes": 7371
       },
       {
         "name": "doc_microsoft-docs",
@@ -7354,7 +7734,17 @@
         "description": "This skill should be used to retrieve and cite current official Microsoft",
         "version": "",
         "tags": [],
-        "size_bytes": 22424
+        "size_bytes": 22428
+      },
+      {
+        "name": "doc_report-writing",
+        "path": "skills\\doc_report-writing",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Bug bounty report writing for H1/Bugcrowd/Intigriti/Immunefi — report templates, human tone guidelines, impact-first writing, CVSS 3.1 scoring, title formula, impact statement formula, severity decisi",
+        "version": "",
+        "tags": [],
+        "size_bytes": 21037
       },
       {
         "name": "doc_simple-english",
@@ -7364,157 +7754,17 @@
         "description": "Transforms complex technical content into clear, accessible Simple English",
         "version": "",
         "tags": [],
-        "size_bytes": 5342
+        "size_bytes": 5164
       },
       {
-        "name": "document-ocr",
-        "path": "skills\\document-ocr",
+        "name": "doc_writing-skills",
+        "path": "skills\\doc_writing-skills",
         "category": "skills",
         "kind": "directory",
-        "description": "Alias: document-ocr skill",
+        "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
         "version": "",
         "tags": [],
-        "size_bytes": 516
-      },
-      {
-        "name": "evondev-ui-ux",
-        "path": "skills\\evondev-ui-ux",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Gu UI/UX cho hệ thống app — dashboard, danh sách, bảng, form, cài đặt,",
-        "version": "",
-        "tags": [],
-        "size_bytes": 1305383
-      },
-      {
-        "name": "fastapi-martinholovsky",
-        "path": "skills\\fastapi-martinholovsky",
-        "category": "skills",
-        "kind": "directory",
-        "description": "REST API and WebSocket development with FastAPI emphasizing security,",
-        "version": "",
-        "tags": [],
-        "size_bytes": 35153
-      },
-      {
-        "name": "frontend-redesign",
-        "path": "skills\\frontend-redesign",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Upgrades existing websites and apps to premium quality. Audits current design, identifies generic AI patterns, and applies high-end design standards without breaking functionality. Includes mandatory ",
-        "version": "",
-        "tags": [],
-        "size_bytes": 797
-      },
-      {
-        "name": "frontend-review",
-        "path": "skills\\frontend-review",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Comprehensive frontend code review skill with mandatory pre-review scope analysis and post-review quality gates. Reviews for correctness, design quality, accessibility, performance, and taste. Use bef",
-        "version": "",
-        "tags": [],
-        "size_bytes": 747
-      },
-      {
-        "name": "frontend-taste",
-        "path": "skills\\frontend-taste",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Anti-slop frontend skill for landing pages, portfolios, and redesigns. Reads the brief, infers the design direction, sets three dials (VARIANCE/MOTION/DENSITY), and ships interfaces that do not look t",
-        "version": "",
-        "tags": [],
-        "size_bytes": 1098
-      },
-      {
-        "name": "full-output",
-        "path": "skills\\full-output",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Enforces complete, unabridged code generation. Overrides truncation behavior, bans placeholder patterns, handles token-limit splits cleanly. Applies before and after every code generation task. No TOD",
-        "version": "",
-        "tags": [],
-        "size_bytes": 740
-      },
-      {
-        "name": "full-site-clone",
-        "path": "skills\\full-site-clone",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Clone toàn bộ website bao gồm tất cả pages, routes, URLs. Kết hợp site-crawler,",
-        "version": "",
-        "tags": [],
-        "size_bytes": 12340
-      },
-      {
-        "name": "fullstack-web-development",
-        "path": "skills\\fullstack-web-development",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Build, modify, debug fullstack web apps using ASP.NET Core Web API, React",
-        "version": "1.0.0",
-        "tags": [],
-        "size_bytes": 31794
-      },
-      {
-        "name": "graphql",
-        "path": "skills\\graphql",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Expert in GraphQL API development with type-safe patterns and optimization",
-        "version": "",
-        "tags": [],
-        "size_bytes": 13341
-      },
-      {
-        "name": "hallmark",
-        "path": "skills\\hallmark",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Backward-compatible alias for Hallmark v2.0.0 anti-slop design skill. Redirects to ui_hallmark.",
-        "version": "",
-        "tags": [],
-        "size_bytes": 576
-      },
-      {
-        "name": "image-enhancer",
-        "path": "skills\\image-enhancer",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Improves the quality of images, especially screenshots, by enhancing",
-        "version": "",
-        "tags": [],
-        "size_bytes": 2758
-      },
-      {
-        "name": "image-finder",
-        "path": "skills\\image-finder",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Tìm ảnh stock miễn phí và tạo ảnh/video bằng AI (Google Flow, Unsplash,",
-        "version": "",
-        "tags": [],
-        "size_bytes": 8496
-      },
-      {
-        "name": "image-generator",
-        "path": "skills\\image-generator",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Tạo ảnh và video theo yêu cầu bằng AI (DALL-E, Google Flow, Midjourney,",
-        "version": "",
-        "tags": [],
-        "size_bytes": 8082
-      },
-      {
-        "name": "image-workflow",
-        "path": "skills\\image-workflow",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Workflow kết hợp image-finder + image-generator + web-cloner. Tìm/tạo",
-        "version": "",
-        "tags": [],
-        "size_bytes": 6495
+        "size_bytes": 109384
       },
       {
         "name": "infra_deploy-vercel",
@@ -7524,7 +7774,17 @@
         "description": "Deploy applications and websites to Vercel. Use when the user requests",
         "version": "3.0.0",
         "tags": [],
-        "size_bytes": 8255
+        "size_bytes": 8258
+      },
+      {
+        "name": "infra_finishing-a-development-branch",
+        "path": "skills\\infra_finishing-a-development-branch",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work",
+        "version": "",
+        "tags": [],
+        "size_bytes": 7787
       },
       {
         "name": "infra_prefect",
@@ -7540,87 +7800,17 @@
           "data-pipeline",
           "scheduling"
         ],
-        "size_bytes": 17734
+        "size_bytes": 17740
       },
       {
-        "name": "jq-json-processing",
-        "path": "skills\\jq-json-processing",
+        "name": "infra_using-git-worktrees",
+        "path": "skills\\infra_using-git-worktrees",
         "category": "skills",
         "kind": "directory",
-        "description": "jq JSON processing: query, filter, transform JSON. Use when parsing",
+        "description": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
         "version": "",
         "tags": [],
-        "size_bytes": 12427
-      },
-      {
-        "name": "karpathy-coding",
-        "path": "skills\\karpathy-coding",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Universal coding discipline overlay for all vibe coding agents (Cursor IDE, Codex, Claude Code, Grok). Think first, minimal code, surgical changes.",
-        "version": "",
-        "tags": [],
-        "size_bytes": 640
-      },
-      {
-        "name": "landing-page-pro",
-        "path": "skills\\landing-page-pro",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Professional Landing Page Skill cho SaaS, Products, E-commerce. Sections: Hero, Features, Products, Pricing, Blog, Contact, Auth. 3D effects, smooth animations, SEO content, image generation integrati",
-        "version": "",
-        "tags": [],
-        "size_bytes": 738
-      },
-      {
-        "name": "mcp-builder",
-        "path": "skills\\mcp-builder",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Guide for creating high-quality MCP (Model Context Protocol) servers",
-        "version": "",
-        "tags": [],
-        "size_bytes": 36609
-      },
-      {
-        "name": "microsoft-code-reference",
-        "path": "skills\\microsoft-code-reference",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Find working code samples, verify API signatures, and fix Microsoft SDK",
-        "version": "",
-        "tags": [],
-        "size_bytes": 23348
-      },
-      {
-        "name": "mysql",
-        "path": "skills\\mysql",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Plan and review MySQL/InnoDB schema, indexing, query tuning, transactions, and operations. Use when creating or modifying MySQL tables, indexes, or queries; diagnosing slow/locking behavior; planning ",
-        "version": "",
-        "tags": [],
-        "size_bytes": 767
-      },
-      {
-        "name": "mysql-patterns",
-        "path": "skills\\mysql-patterns",
-        "category": "skills",
-        "kind": "directory",
-        "description": "MySQL and MariaDB schema, query, indexing, transaction, replication, and connection-pool patterns for production backends.",
-        "version": "",
-        "tags": [],
-        "size_bytes": 617
-      },
-      {
-        "name": "open-design",
-        "path": "skills\\open-design",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Alias: open-design skill",
-        "version": "",
-        "tags": [],
-        "size_bytes": 510
+        "size_bytes": 6819
       },
       {
         "name": "perf_code-graph-analysis",
@@ -7630,7 +7820,7 @@
         "description": "Code Graph Analysis Skill skill",
         "version": "",
         "tags": [],
-        "size_bytes": 2916
+        "size_bytes": 2912
       },
       {
         "name": "perf_composition-patterns",
@@ -7640,7 +7830,7 @@
         "description": "React composition patterns that scale. Use when refactoring components",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 50499
+        "size_bytes": 50497
       },
       {
         "name": "perf_perf-optimization",
@@ -7668,107 +7858,117 @@
         "description": "React and Next.js performance optimization guidelines from Vercel Engineering.",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 119834
+        "size_bytes": 119832
       },
       {
-        "name": "pixelrag",
-        "path": "skills\\pixelrag",
+        "name": "sec_apk-redteam-pipeline",
+        "path": "skills\\sec_apk-redteam-pipeline",
         "category": "skills",
         "kind": "directory",
-        "description": "PixelRAG skill cho Visual Retrieval-Augmented Generation - đọc tài liệu bằng hình ảnh (PDF, website, bảng biểu, sơ đồ). Cải thiện độ chính xác retrieval 18.1% so với Text RAG truyền thống. Tích hợp pi",
+        "description": "End-to-end Android APK red-team pipeline — automated APK acquisition (Play Store + apkpure + apkmirror fallback), jadx decompilation, secret/URL/JWT/Firebase grep, pinned-cert extraction, exported-com",
         "version": "",
         "tags": [],
-        "size_bytes": 763
+        "size_bytes": 17758
       },
       {
-        "name": "ponytail",
-        "path": "skills\\ponytail",
+        "name": "sec_aws-cognito-admin",
+        "path": "skills\\sec_aws-cognito-admin",
         "category": "skills",
         "kind": "directory",
-        "description": "Ponytail 5 - Lazy Senior Dev Mode. Minimum code, maximum effect. The smallest change that fully solves the task with YAGNI optimization.",
+        "description": "Cognito user pool administration — look up users, confirm accounts, reset",
         "version": "",
         "tags": [],
-        "size_bytes": 493
+        "size_bytes": 7790
       },
       {
-        "name": "pytorch-patterns",
-        "path": "skills\\pytorch-patterns",
+        "name": "sec_bb-local-toolkit",
+        "path": "skills\\sec_bb-local-toolkit",
         "category": "skills",
         "kind": "directory",
-        "description": "PyTorch deep learning patterns and best practices for building robust,",
+        "description": "Use the full bug bounty workflow when you also need the local path of a tool, wordlist, or clone (SecLists, jhaddix, ffuf, dalfox, ghauri, trufflehog). Covers recon, pre-hunt research, source code aud",
         "version": "",
         "tags": [],
-        "size_bytes": 12933
+        "size_bytes": 73504
       },
       {
-        "name": "rea-analysis-optimization",
-        "path": "skills\\rea-analysis-optimization",
+        "name": "sec_bb-methodology",
+        "path": "skills\\sec_bb-methodology",
         "category": "skills",
         "kind": "directory",
-        "description": "Optimize REA providers and shared analysis workflows for agent context, latency, CPU, and memory while preserving correctness and Evidence. Use for analysis bottlenecks and cache or query design; CI/t",
+        "description": "Use at the START of any bug bounty hunting session, when switching targets, or when feeling lost about what to do next. Master orchestrator that combines the 5-phase non-linear hunting workflow with t",
         "version": "",
         "tags": [],
-        "size_bytes": 14565
+        "size_bytes": 29612
       },
       {
-        "name": "rea-changelog-update",
-        "path": "skills\\rea-changelog-update",
+        "name": "sec_bct-compliance",
+        "path": "skills\\sec_bct-compliance",
         "category": "skills",
         "kind": "directory",
-        "description": "Prepare or rewrite REA release changelogs and GitHub release notes from pinned Git history, with verified contributor thanks and Release Please synchronization.",
+        "description": ">-",
         "version": "",
         "tags": [],
-        "size_bytes": 7626
+        "size_bytes": 81215
       },
       {
-        "name": "rea-ci-tests-audit",
-        "path": "skills\\rea-ci-tests-audit",
+        "name": "sec_bug-bounty",
+        "path": "skills\\sec_bug-bounty",
         "category": "skills",
         "kind": "directory",
-        "description": "Audit REA CI and test suites for correctness, fixture drift, false passes, and measured performance; use for suite or workflow investigations and efficiency changes, rather than ordinary feature testi",
+        "description": "Guide a bug bounty task from recon and HackerOne scope through research, vulnerability testing, finding validation, and reporting. Use for subdomain and asset discovery, fingerprinting, disclosed repo",
         "version": "",
         "tags": [],
-        "size_bytes": 11189
+        "size_bytes": 77091
       },
       {
-        "name": "rea-tool-design",
-        "path": "skills\\rea-tool-design",
+        "name": "sec_bugcrowd-reporting",
+        "path": "skills\\sec_bugcrowd-reporting",
         "category": "skills",
         "kind": "directory",
-        "description": "Audit, investigate, design, or change REA investigation tools, CLI/MCP contracts, provider capabilities, and Evidence semantics.",
+        "description": "Bugcrowd-specific reporting tactics complementing report-writing: VRT category search-and-fallback strategy when no exact match exists, manual severity override when VRT defaults underrate impact, sev",
         "version": "",
         "tags": [],
-        "size_bytes": 2546
+        "size_bytes": 23153
       },
       {
-        "name": "redis-observability",
-        "path": "skills\\redis-observability",
+        "name": "sec_cloud-iam-deep",
+        "path": "skills\\sec_cloud-iam-deep",
         "category": "skills",
         "kind": "directory",
-        "description": "Redis observability guidance — which metrics to monitor (memory, connections, hit ratio, ops/sec, rejected connections), which built-in commands to reach for during incident triage (SLOWLOG, INFO, MEM",
+        "description": "Cloud IAM red-team attack chain across AWS, Azure, GCP — focused on EXTERNAL exploitation paths and post-credential-discovery privilege analysis. Covers IAM enumeration (aws iam, az role, gcloud iam),",
         "version": "",
         "tags": [],
-        "size_bytes": 984
+        "size_bytes": 25568
       },
       {
-        "name": "reverse-engineer-anything",
-        "path": "skills\\reverse-engineer-anything",
+        "name": "sec_enterprise-vpn-attack",
+        "path": "skills\\sec_enterprise-vpn-attack",
         "category": "skills",
         "kind": "directory",
-        "description": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a c",
-        "version": "62",
-        "tags": [],
-        "size_bytes": 240996
-      },
-      {
-        "name": "route-discovery",
-        "path": "skills\\route-discovery",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Phát hiện routes cho SPA (React, Vue, Next.js) và SSR applications.",
+        "description": "External SSL VPN / remote-access appliance attack matrix — Cisco ASA/AnyConnect, Fortinet FortiGate/FortiOS, Citrix NetScaler/ADC, Palo Alto GlobalProtect, Pulse Secure / Ivanti Connect Secure, SonicW",
         "version": "",
         "tags": [],
-        "size_bytes": 6525
+        "size_bytes": 17273
+      },
+      {
+        "name": "sec_evidence-hygiene",
+        "path": "skills\\sec_evidence-hygiene",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Evidence-capture and PoC-redaction discipline for bug-bounty submissions: cookie redaction protocol (which fields to mask, Preview annotation / Burp panel hiding / DevTools workflow), PII black-bar di",
+        "version": "",
+        "tags": [],
+        "size_bytes": 18547
+      },
+      {
+        "name": "sec_exploit-completion",
+        "path": "skills\\sec_exploit-completion",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Drive a single exploit attempt all the way to proof instead of giving up one step early — for the failure where you found the bug and wrote the right payload but never confirmed it landed. Three mecha",
+        "version": "",
+        "tags": [],
+        "size_bytes": 8873
       },
       {
         "name": "sec_hackingtool",
@@ -7778,7 +7978,767 @@
         "description": "Pentesting and OSINT bridge to AKCodez/hackingtool-plugin (183 tools",
         "version": "",
         "tags": [],
-        "size_bytes": 8665
+        "size_bytes": 8507
+      },
+      {
+        "name": "sec_hunt-api-misconfig",
+        "path": "skills\\sec_hunt-api-misconfig",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt API security misconfiguration — mass assignment, prototype pollution, HTTP verb tampering. Mass assignment: send {is_admin:true, role:admin, verified:true} on profile/account/reset endpoints — se",
+        "version": "",
+        "tags": [],
+        "size_bytes": 17973
+      },
+      {
+        "name": "sec_hunt-aspnet",
+        "path": "skills\\sec_hunt-aspnet",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt ASP.NET-specific surface — ViewState deserialization (signed-only vs encrypted), machineKey recovery, dual-parser MAC-bypass anti-pattern, request-validator bypass, trace.axd/elmah.axd disclosure",
+        "version": "",
+        "tags": [],
+        "size_bytes": 19862
+      },
+      {
+        "name": "sec_hunt-ato",
+        "path": "skills\\sec_hunt-ato",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt account takeover taxonomy — 9 distinct paths to ATO, plus chains. Paths: (1) password reset flaws (host-header injection redirects token, predictable/numeric token, Referer leak, no-expiry/reuse)",
+        "version": "",
+        "tags": [],
+        "size_bytes": 13585
+      },
+      {
+        "name": "sec_hunt-auth-bypass",
+        "path": "skills\\sec_hunt-auth-bypass",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for auth bypass vulnerabilities. Built from 12 public bug bounty reports across SAML XSW / parser-differential (GitHub Enterprise CVE-2025-25291/25292), SAML signature stripping (Uber, R",
+        "version": "",
+        "tags": [],
+        "size_bytes": 32862
+      },
+      {
+        "name": "sec_hunt-brute-force",
+        "path": "skills\\sec_hunt-brute-force",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Missing/Weak Rate Limiting — login brute force, OTP/2FA brute force (10^6 keyspace), password-reset-token brute, credential stuffing, username/email enumeration via error-string / status-code / t",
+        "version": "",
+        "tags": [],
+        "size_bytes": 17770
+      },
+      {
+        "name": "sec_hunt-business-logic",
+        "path": "skills\\sec_hunt-business-logic",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for business logic vulnerabilities. Built from 12 public bug bounty reports. Covers coupon-race-stacking (Instacart, Stripe, Reverb), negative-quantity-in-cart price tampering (Upserve, ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 17531
+      },
+      {
+        "name": "sec_hunt-cache-poison",
+        "path": "skills\\sec_hunt-cache-poison",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for cache poison vulnerabilities. Built from 10 public bug bounty reports including X-Forwarded-Host poisoning, X-HTTP-Method-Override / GCS cache, reflected→stored XSS via cache, classi",
+        "version": "",
+        "tags": [],
+        "size_bytes": 23124
+      },
+      {
+        "name": "sec_hunt-captcha-bypass",
+        "path": "skills\\sec_hunt-captcha-bypass",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt CAPTCHA Bypass — 6 distinct patterns: (1) CAPTCHA field simply omitted from the request (server-side validation absent), (2) CAPTCHA token replayed from a solved challenge (no single-use enforcem",
+        "version": "",
+        "tags": [],
+        "size_bytes": 6172
+      },
+      {
+        "name": "sec_hunt-cicd",
+        "path": "skills\\sec_hunt-cicd",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt CI/CD pipeline vulnerabilities — GitHub Actions workflow injection (pull_request_target Pwnrequest + ${{ }}-into-shell), self-hosted runner poisoning, OIDC trust-policy abuse, Jenkins script-cons",
+        "version": "",
+        "tags": [],
+        "size_bytes": 18089
+      },
+      {
+        "name": "sec_hunt-clickjacking",
+        "path": "skills\\sec_hunt-clickjacking",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Clickjacking — missing X-Frame-Options / CSP frame-ancestors lets an attacker embed the target page in an invisible iframe and trick victims into clicking buttons they cannot see (UI redressing).",
+        "version": "",
+        "tags": [],
+        "size_bytes": 4229
+      },
+      {
+        "name": "sec_hunt-cloud-misconfig",
+        "path": "skills\\sec_hunt-cloud-misconfig",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt cloud / infrastructure misconfigurations. AWS: public S3 buckets (s3:GetObject anonymous), permissive bucket policies (PutObjectAcl public-write), exposed CloudFront origin, public Lambda functio",
+        "version": "",
+        "tags": [],
+        "size_bytes": 12810
+      },
+      {
+        "name": "sec_hunt-cors",
+        "path": "skills\\sec_hunt-cors",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt CORS Misconfiguration — origin-reflection with credentials, null-origin trust, subdomain-regex bypass (unanchored vs unescaped-dot vs prefix-only), pre-flight (OPTIONS) gating bypass, postMessage",
+        "version": "",
+        "tags": [],
+        "size_bytes": 14665
+      },
+      {
+        "name": "sec_hunt-csrf",
+        "path": "skills\\sec_hunt-csrf",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for csrf vulnerabilities. Built from 15 public bug bounty reports including modern variants — SameSite=Lax sibling-subdomain bypass (Argo CD CVE-2024-22424), GraphQL mutations-via-GET (G",
+        "version": "",
+        "tags": [],
+        "size_bytes": 26752
+      },
+      {
+        "name": "sec_hunt-deserialization",
+        "path": "skills\\sec_hunt-deserialization",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Insecure Deserialization — Java gadget chains (ysoserial), PHP object injection (phpggc), Python pickle RCE, .NET BinaryFormatter, Ruby Marshal.load, JNDI/Log4Shell. RCE via deserialization is al",
+        "version": "",
+        "tags": [],
+        "size_bytes": 6122
+      },
+      {
+        "name": "sec_hunt-dispatch",
+        "path": "skills\\sec_hunt-dispatch",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Skill-set loader for /hunt orchestrator. Fingerprints the target, picks the right platform attack skills, and loads the Red Team or WAPT skill set. Use when /hunt has just received a mode answer (redt",
+        "version": "",
+        "tags": [],
+        "size_bytes": 17686
+      },
+      {
+        "name": "sec_hunt-dom",
+        "path": "skills\\sec_hunt-dom",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt client-side DOM vulnerabilities — DOM Clobbering (overwrite JS globals via HTML injection), PostMessage hijacking (missing origin check), Service Worker abuse (intercept requests from same-origin",
+        "version": "",
+        "tags": [],
+        "size_bytes": 17047
+      },
+      {
+        "name": "sec_hunt-exceptional-conditions",
+        "path": "skills\\sec_hunt-exceptional-conditions",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt mishandling of exceptional conditions — feed an endpoint malformed/unexpected input (wrong type, broken JSON, oversized field, null byte) and make it fail OPEN or leak internals: a verbose stack-",
+        "version": "",
+        "tags": [],
+        "size_bytes": 3164
+      },
+      {
+        "name": "sec_hunt-file-upload",
+        "path": "skills\\sec_hunt-file-upload",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt file upload bugs — RCE via webshell, XSS via SVG/HTML, SSRF via XXE in DOCX, path traversal via filename. Bypass tables (10 techniques): double extension (shell.php.jpg if server checks last ext ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 7967
+      },
+      {
+        "name": "sec_hunt-fintech-graphql",
+        "path": "skills\\sec_hunt-fintech-graphql",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt fintech-specific GraphQL vulnerabilities: money-movement mutations (transfers, redemptions, withdrawals, card top-ups), ledger/balance/portfolio query IDOR, decimal-precision and rounding abuse, ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 14075
+      },
+      {
+        "name": "sec_hunt-forgot-password",
+        "path": "skills\\sec_hunt-forgot-password",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Forgot Password / Account Recovery Authentication Flaws — 5 distinct patterns: (1) username enumeration via different responses for valid vs invalid email, (2) reset token exposed directly in the",
+        "version": "",
+        "tags": [],
+        "size_bytes": 5809
+      },
+      {
+        "name": "sec_hunt-graphql",
+        "path": "skills\\sec_hunt-graphql",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for graphql vulnerabilities. Built from 12 public bug bounty reports across IDOR via node() / GID, mutation IDOR including AI/LLM features, cross-tenant IDOR, SSRF via argument, batching",
+        "version": "",
+        "tags": [],
+        "size_bytes": 20620
+      },
+      {
+        "name": "sec_hunt-grpc",
+        "path": "skills\\sec_hunt-grpc",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt gRPC vulnerabilities — server reflection enabled (enumerate all services/methods), missing authentication / metadata-stripping on internal endpoints, plaintext gRPC over HTTP/2, internal endpoint",
+        "version": "",
+        "tags": [],
+        "size_bytes": 17270
+      },
+      {
+        "name": "sec_hunt-host-header",
+        "path": "skills\\sec_hunt-host-header",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Host Header Injection — password reset poisoning → ATO, web cache poisoning via unkeyed Host/X-Forwarded-Host, routing-based SSRF (Host picks upstream → cloud metadata/internal services), path-ov",
+        "version": "",
+        "tags": [],
+        "size_bytes": 14105
+      },
+      {
+        "name": "sec_hunt-html-injection",
+        "path": "skills\\sec_hunt-html-injection",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt HTML Injection — user-supplied input is rendered as raw HTML in the response without sanitisation, allowing an attacker to inject arbitrary HTML tags (but not necessarily JavaScript). Lower sever",
+        "version": "",
+        "tags": [],
+        "size_bytes": 4425
+      },
+      {
+        "name": "sec_hunt-http-smuggling",
+        "path": "skills\\sec_hunt-http-smuggling",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt HTTP request smuggling (CL.TE, TE.CL, H2.CL, H2.TE). Cause: front-end proxy and back-end server disagree on where one request ends and the next begins (Content-Length vs Transfer-Encoding header ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 7505
+      },
+      {
+        "name": "sec_hunt-idor",
+        "path": "skills\\sec_hunt-idor",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for idor vulnerabilities. Built from 26 public bug bounty reports. Use when hunting idor on any target.",
+        "version": "",
+        "tags": [],
+        "size_bytes": 21461
+      },
+      {
+        "name": "sec_hunt-jwt-crypto",
+        "path": "skills\\sec_hunt-jwt-crypto",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt JWT cryptographic failures — alg:none signature-stripping and RS256→HS256 key-confusion that let an attacker forge a token for any identity (e.g. an admin) without knowing a secret. Use when the ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 9177
+      },
+      {
+        "name": "sec_hunt-k8s",
+        "path": "skills\\sec_hunt-k8s",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Kubernetes & Docker — API anonymous access, kubelet 10250 exec (SPDY/WebSocket, NOT plain POST) and the simpler /run primitive, etcd 2379 unauth, dashboard skip-login, RBAC misconfig, secret/SA-t",
+        "version": "",
+        "tags": [],
+        "size_bytes": 20151
+      },
+      {
+        "name": "sec_hunt-laravel",
+        "path": "skills\\sec_hunt-laravel",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Laravel specific vulnerabilities — Debug mode leakage (APP_DEBUG=true exposes full stack trace + env vars), Laravel Telescope/Horizon dashboard unauthorized access, Ignition RCE (CVE-2021-3129), ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 8115
+      },
+      {
+        "name": "sec_hunt-ldap",
+        "path": "skills\\sec_hunt-ldap",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt LDAP Injection and XPath Injection — authentication bypass, blind char-by-char attribute exfiltration, AD user/group enumeration, XML-store XPath bypass. Covers the LDAP special-character set (* ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 15350
+      },
+      {
+        "name": "sec_hunt-lfi",
+        "path": "skills\\sec_hunt-lfi",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Local File Inclusion (LFI), Remote File Inclusion (RFI), and Path Traversal — /etc/passwd read, log poisoning → RCE, PHP filter-chain RCE (no upload needed), php:// / data:// / zip:// / phar:// w",
+        "version": "",
+        "tags": [],
+        "size_bytes": 16869
+      },
+      {
+        "name": "sec_hunt-llm-ai",
+        "path": "skills\\sec_hunt-llm-ai",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt LLM/AI feature bugs — prompt injection, indirect injection, exfiltration via tool-use/markdown, ASCII smuggling, agentic AI security (OWASP Agentic Apps 2026, ASI01-ASI10). Patterns: direct injec",
+        "version": "",
+        "tags": [],
+        "size_bytes": 16147
+      },
+      {
+        "name": "sec_hunt-mfa-bypass",
+        "path": "skills\\sec_hunt-mfa-bypass",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt MFA / 2FA bypass — 7 distinct patterns. (1) MFA not enforced on sensitive endpoints (password change, email change accept without MFA challenge), (2) MFA-step skip via direct navigation to post-l",
+        "version": "",
+        "tags": [],
+        "size_bytes": 8813
+      },
+      {
+        "name": "sec_hunt-misc",
+        "path": "skills\\sec_hunt-misc",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for misc vulnerabilities. Built from 225 public bug bounty reports. Use when hunting misc on any target.",
+        "version": "",
+        "tags": [],
+        "size_bytes": 23693
+      },
+      {
+        "name": "sec_hunt-nextjs",
+        "path": "skills\\sec_hunt-nextjs",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Next.js specific vulnerabilities — Server Actions arbitrary function execution, Middleware auth bypass via static asset paths, ISR cache poisoning, Image Optimization SSRF (/_next/image), RSC pay",
+        "version": "",
+        "tags": [],
+        "size_bytes": 10700
+      },
+      {
+        "name": "sec_hunt-nodejs",
+        "path": "skills\\sec_hunt-nodejs",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Node.js specific vulnerabilities — Prototype Pollution → RCE chains (lodash/merge/assign), Express trust proxy misconfiguration, child_process/eval injection, template engine SSTI (EJS/Pug/Handle",
+        "version": "",
+        "tags": [],
+        "size_bytes": 8017
+      },
+      {
+        "name": "sec_hunt-nosqli",
+        "path": "skills\\sec_hunt-nosqli",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt NoSQL Injection — MongoDB operator injection ($where, $regex, $gt, $ne), CouchDB, Redis command injection, auth bypass via NoSQLi, data dump. Use when target uses MongoDB/Mongoose, CouchDB, Redis",
+        "version": "",
+        "tags": [],
+        "size_bytes": 5635
+      },
+      {
+        "name": "sec_hunt-ntlm-info",
+        "path": "skills\\sec_hunt-ntlm-info",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt NTLM/Negotiate information disclosure on internet-reachable IIS/SharePoint/Exchange. Anonymous NTLM Type-2 challenge capture leaks NetBIOS domain, internal DNS forest, computer name, AD timestamp",
+        "version": "",
+        "tags": [],
+        "size_bytes": 16830
+      },
+      {
+        "name": "sec_hunt-oauth",
+        "path": "skills\\sec_hunt-oauth",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for oauth vulnerabilities. Built from 19 public bug bounty reports. Use when hunting oauth on any target.",
+        "version": "",
+        "tags": [],
+        "size_bytes": 28789
+      },
+      {
+        "name": "sec_hunt-open-redirect",
+        "path": "skills\\sec_hunt-open-redirect",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Open Redirect — all types including low-impact, chained to OAuth token theft → ATO, phishing chains. URL parameter manipulation, JavaScript redirect, meta refresh, header injection. Use when hunt",
+        "version": "",
+        "tags": [],
+        "size_bytes": 5739
+      },
+      {
+        "name": "sec_hunt-race-condition",
+        "path": "skills\\sec_hunt-race-condition",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for race condition vulnerabilities. Built from 12 public bug bounty reports including modern HTTP/2 single-packet attack cases (James Kettle DEF CON 2023 \"Smashing the State Machine\"; Ry",
+        "version": "",
+        "tags": [],
+        "size_bytes": 35441
+      },
+      {
+        "name": "sec_hunt-rag-vector",
+        "path": "skills\\sec_hunt-rag-vector",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt vector-store / embedding-layer weaknesses in RAG pipelines (OWASP LLM08 Vector and Embedding Weaknesses) — persistent corpus poisoning that survives across sessions and users (distinct from one-s",
+        "version": "",
+        "tags": [],
+        "size_bytes": 10286
+      },
+      {
+        "name": "sec_hunt-rce",
+        "path": "skills\\sec_hunt-rce",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for rce vulnerabilities. Built from 67 public bug bounty reports. Use when hunting rce on any target.",
+        "version": "",
+        "tags": [],
+        "size_bytes": 30300
+      },
+      {
+        "name": "sec_hunt-saml",
+        "path": "skills\\sec_hunt-saml",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt SAML / SSO attacks. Patterns: XML Signature Wrapping (XSW) — modify Assertion while keeping Signature valid by relocating signed element, comment injection in NameID (admin@target.com<!--evil-->@",
+        "version": "",
+        "tags": [],
+        "size_bytes": 6835
+      },
+      {
+        "name": "sec_hunt-session",
+        "path": "skills\\sec_hunt-session",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Session Management vulnerabilities — session fixation (no regeneration on login), insufficient invalidation on logout / password-change / email-change, predictable or low-entropy session IDs, JWT",
+        "version": "",
+        "tags": [],
+        "size_bytes": 19861
+      },
+      {
+        "name": "sec_hunt-shadow-api",
+        "path": "skills\\sec_hunt-shadow-api",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt shadow / zombie / undocumented API surface (OWASP API9 Improper Inventory Management) — enumerate the full API version history (v1/v2/beta/legacy paths, header- and subdomain-based versioning), p",
+        "version": "",
+        "tags": [],
+        "size_bytes": 8391
+      },
+      {
+        "name": "sec_hunt-sharepoint",
+        "path": "skills\\sec_hunt-sharepoint",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Microsoft SharePoint Server (2013/2016/2019/Subscription Edition) on-prem farms — anonymous endpoint enumeration, version disclosure, legacy SOAP login bypass (Authentication.asmx), ToolShell pre",
+        "version": "",
+        "tags": [],
+        "size_bytes": 32350
+      },
+      {
+        "name": "sec_hunt-source-leak",
+        "path": "skills\\sec_hunt-source-leak",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt source code and build artifact leakage — JavaScript source maps (.js.map) reconstructing TypeScript/ES6 source, Swagger/OpenAPI JSON endpoint discovery, .env/.git exposure, webpack chunks with ha",
+        "version": "",
+        "tags": [],
+        "size_bytes": 10493
+      },
+      {
+        "name": "sec_hunt-spa-api",
+        "path": "skills\\sec_hunt-spa-api",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Discover a single-page-app's hidden backend API from its public JS bundle, then test that API for broken access control / missing authentication. One of the highest-yield web plays in modern recon — S",
+        "version": "",
+        "tags": [],
+        "size_bytes": 9010
+      },
+      {
+        "name": "sec_hunt-springboot",
+        "path": "skills\\sec_hunt-springboot",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt Spring Boot specific vulnerabilities — Actuator endpoints (heapdump, env, loggers, mappings, shutdown), Spring Expression Language (SpEL) injection → RCE, H2 console RCE, Jolokia JMX exposure, Sp",
+        "version": "",
+        "tags": [],
+        "size_bytes": 10523
+      },
+      {
+        "name": "sec_hunt-sqli",
+        "path": "skills\\sec_hunt-sqli",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for sqli vulnerabilities. Built from 12 public bug bounty reports including modern NoSQL injection (Rocket.Chat CVE-2021-22911 MongoDB $regex, Mongoose ORM CVE-2024-53900 $where bypass),",
+        "version": "",
+        "tags": [],
+        "size_bytes": 22177
+      },
+      {
+        "name": "sec_hunt-ssrf",
+        "path": "skills\\sec_hunt-ssrf",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for ssrf vulnerabilities. Built from 15 public bug bounty reports including AWS metadata SSRF (HackerOne $25k Analytics PDF, Shopify Exchange $25k, Capital One 106M-record breach, Dropbo",
+        "version": "",
+        "tags": [],
+        "size_bytes": 27459
+      },
+      {
+        "name": "sec_hunt-ssti",
+        "path": "skills\\sec_hunt-ssti",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt server-side template injection (SSTI) across Jinja2 (Flask/Django), Twig (Symfony), Freemarker (Java), ERB (Rails), Spring, Velocity, Mako, Thymeleaf, Smarty. Detection probes use double-curly an",
+        "version": "",
+        "tags": [],
+        "size_bytes": 8307
+      },
+      {
+        "name": "sec_hunt-subdomain",
+        "path": "skills\\sec_hunt-subdomain",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for subdomain takeover vulnerabilities. Includes modern provider fingerprints — Microsoft Azure DevOps `cloudapp.azure.com` regional-pool re-issue (1-click OAuth ATO via wildcard `reply_",
+        "version": "",
+        "tags": [],
+        "size_bytes": 25034
+      },
+      {
+        "name": "sec_hunt-tls-network",
+        "path": "skills\\sec_hunt-tls-network",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt TLS/SSL and DNS misconfigurations — missing HSTS (downgrade attack), weak cipher suites, expired/invalid certificates, mTLS bypass, missing SPF/DKIM/DMARC (email spoofing), DNS Zone Transfer (AXF",
+        "version": "",
+        "tags": [],
+        "size_bytes": 20352
+      },
+      {
+        "name": "sec_hunt-websocket",
+        "path": "skills\\sec_hunt-websocket",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunt WebSocket vulnerabilities — Cross-Site WebSocket Hijacking (CSWSH), missing/weak Origin validation on the WS handshake, no per-message authentication, message tampering, socket.io namespace/room ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 18660
+      },
+      {
+        "name": "sec_hunt-xss",
+        "path": "skills\\sec_hunt-xss",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for xss vulnerabilities. Built from 174 public bug bounty reports. Use when hunting xss on any target. For markup injection that reflects raw HTML but does NOT execute JavaScript (no `<s",
+        "version": "",
+        "tags": [],
+        "size_bytes": 29651
+      },
+      {
+        "name": "sec_hunt-xxe",
+        "path": "skills\\sec_hunt-xxe",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Hunting skill for xxe vulnerabilities. Built from 10 public bug bounty reports including SVG-upload XXE, Office-doc (PPTX/DOCX) XXE, SOAP XXE, SAML AssertionConsumer XXE, blind OOB XXE via DTD callbac",
+        "version": "",
+        "tags": [],
+        "size_bytes": 23783
+      },
+      {
+        "name": "sec_ios-redteam-pipeline",
+        "path": "skills\\sec_ios-redteam-pipeline",
+        "category": "skills",
+        "kind": "directory",
+        "description": "End-to-end iOS red-team pipeline — IPA acquisition (App Store extraction, TestFlight, enterprise/ad-hoc sideload), class-dump/Hopper/Ghidra static analysis, Info.plist + entitlements + Keychain secret",
+        "version": "",
+        "tags": [],
+        "size_bytes": 14691
+      },
+      {
+        "name": "sec_m365-entra-attack",
+        "path": "skills\\sec_m365-entra-attack",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Microsoft 365 / Entra ID red-team attack chain — current 2026 reality. AADSTS code reference, user enumeration vectors (with hardening status), Smart Lockout math, Conditional Access bypass options, R",
+        "version": "",
+        "tags": [],
+        "size_bytes": 23082
+      },
+      {
+        "name": "sec_meme-coin-audit",
+        "path": "skills\\sec_meme-coin-audit",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Meme coin and token security audit — rug pull detection (honeypot, hidden mint, fee manipulation, LP lock bypass), Solana SPL token analysis (freeze authority, mint authority, metadata mutability), To",
+        "version": "",
+        "tags": [],
+        "size_bytes": 15018
+      },
+      {
+        "name": "sec_mid-engagement-ir-detection",
+        "path": "skills\\sec_mid-engagement-ir-detection",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Methodology for detecting client SOC patches, attacker activity, and security-state changes that occur DURING a red-team engagement — and converting those observations into deliverable findings. Built",
+        "version": "",
+        "tags": [],
+        "size_bytes": 17485
+      },
+      {
+        "name": "sec_offensive-osint",
+        "path": "skills\\sec_offensive-osint",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Operational arsenal for authorized external red-team and bug-bounty recon. Concrete probes, wordlists, regexes, dorks, curl one-liners for: subdomain enum, GraphQL/Swagger/REST discovery, identity fab",
+        "version": "3.0.0",
+        "tags": [],
+        "size_bytes": 306125
+      },
+      {
+        "name": "sec_okta-attack",
+        "path": "skills\\sec_okta-attack",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Okta-as-IdP red-team attack chain — tenant discovery, user enumeration (multiple vectors), authentication flow analysis (factors enumeration, push-notification fatigue, SMS bypass), password spray wit",
+        "version": "",
+        "tags": [],
+        "size_bytes": 24196
+      },
+      {
+        "name": "sec_osint-methodology",
+        "path": "skills\\sec_osint-methodology",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Plan and run OSINT for authorized red-team reconnaissance and external attack-surface assessments. Use for seed discovery, asset expansion and enrichment, exposure analysis, and reporting. Covers asse",
+        "version": "2.3",
+        "tags": [],
+        "size_bytes": 97340
+      },
+      {
+        "name": "sec_pay2s",
+        "path": "skills\\sec_pay2s",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Pay2S (Vietnam Bank Webhook & Recipient Name Lookup): Tích hợp Webhook biến động số dư tài khoản ngân hàng, xác thực Bearer token, xử lý danh sách giao dịch, cơ chế retry, và API tra cứu tên chủ tài k",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 12801
+      },
+      {
+        "name": "sec_payos",
+        "path": "skills\\sec_payos",
+        "category": "skills",
+        "kind": "directory",
+        "description": "PayOS (Vietnam Open Banking & VietQR Payment Gateway): API v2 integration, payment link creation, checkout flow, webhook handling, checksum-key signature verification, and reconciliation. Use when imp",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 18292
+      },
+      {
+        "name": "sec_project-audit-optimizer",
+        "path": "skills\\sec_project-audit-optimizer",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Rà soát codebase theo phạm vi người dùng yêu cầu rồi tối ưu UI/UX, responsive/chống che khuất, hiệu năng, ổn định và thị giác (màu, icon, ảnh, hiệu ứng) bằng bằng chứng đo được. Dùng khi đề yêu cầu đọ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 21198
+      },
+      {
+        "name": "sec_rea-analysis-optimization",
+        "path": "skills\\sec_rea-analysis-optimization",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Optimize REA providers and shared analysis workflows for agent context, latency, CPU, and memory while preserving correctness and Evidence. Use for analysis bottlenecks and cache or query design; CI/t",
+        "version": "",
+        "tags": [],
+        "size_bytes": 14569
+      },
+      {
+        "name": "sec_rea-changelog-update",
+        "path": "skills\\sec_rea-changelog-update",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Prepare or rewrite REA release changelogs and GitHub release notes from pinned Git history, with verified contributor thanks and Release Please synchronization.",
+        "version": "",
+        "tags": [],
+        "size_bytes": 7630
+      },
+      {
+        "name": "sec_rea-ci-tests-audit",
+        "path": "skills\\sec_rea-ci-tests-audit",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Audit REA CI and test suites for correctness, fixture drift, false passes, and measured performance; use for suite or workflow investigations and efficiency changes, rather than ordinary feature testi",
+        "version": "",
+        "tags": [],
+        "size_bytes": 11193
+      },
+      {
+        "name": "sec_rea-tool-design",
+        "path": "skills\\sec_rea-tool-design",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Audit, investigate, design, or change REA investigation tools, CLI/MCP contracts, provider capabilities, and Evidence semantics.",
+        "version": "",
+        "tags": [],
+        "size_bytes": 2550
+      },
+      {
+        "name": "sec_recon-scope-triage",
+        "path": "skills\\sec_recon-scope-triage",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Triage ASM/recon output for ownership before testing — separate the target's real assets from namespace-collision noise. Automated recon keyword-matches on the brand name, so for any target whose name",
+        "version": "",
+        "tags": [],
+        "size_bytes": 7513
+      },
+      {
+        "name": "sec_redteam-mindset",
+        "path": "skills\\sec_redteam-mindset",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Red-team operator discipline — the mindset corrections that separate offensive testing from defensive WAPT. Built from authorized red-team work where conservative defaults caused multiple findings to ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 28074
+      },
+      {
+        "name": "sec_redteam-report-template",
+        "path": "skills\\sec_redteam-report-template",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Client-facing red-team deliverable format — codifies the Subject / Observations / Description / Impact / Recommendation / PoC structure used for external red-team engagements (not bug-bounty platform ",
+        "version": "",
+        "tags": [],
+        "size_bytes": 15532
+      },
+      {
+        "name": "sec_reverse-api-engineer",
+        "path": "skills\\sec_reverse-api-engineer",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Reverse engineer a website's private HTTP API into a typed, runnable client (Python, TypeScript, Go and 7 more) with the reverse-api-engineer CLI. A browser performs the task while rae reads the site'",
+        "version": "",
+        "tags": [],
+        "size_bytes": 16741
       },
       {
         "name": "sec_reverse-engineer-anything",
@@ -7788,7 +8748,17 @@
         "description": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a c",
         "version": "62",
         "tags": [],
-        "size_bytes": 240996
+        "size_bytes": 242845
+      },
+      {
+        "name": "sec_security-arsenal",
+        "path": "skills\\sec_security-arsenal",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Security payloads, bypass tables, wordlists, gf pattern names, always-rejected bug list, and conditionally-valid-with-chain table. Use when you need specific payloads for XSS/SSRF/SQLi/XXE/NoSQLi/comm",
+        "version": "",
+        "tags": [],
+        "size_bytes": 29021
       },
       {
         "name": "sec_security-review",
@@ -7798,7 +8768,47 @@
         "description": "Comprehensive security review skill for code analysis, vulnerability",
         "version": "",
         "tags": [],
-        "size_bytes": 43584
+        "size_bytes": 43259
+      },
+      {
+        "name": "sec_sepay",
+        "path": "skills\\sec_sepay",
+        "category": "skills",
+        "kind": "directory",
+        "description": "SePay (Vietnam payments): integration, CLI and the rules for questions on the user's own SePay data. Load it before calling any SePay MCP tool; its rules come before your own reasoning. Use for bank-t",
+        "version": "1.0.3",
+        "tags": [],
+        "size_bytes": 261858
+      },
+      {
+        "name": "sec_supply-chain-attack-recon",
+        "path": "skills\\sec_supply-chain-attack-recon",
+        "category": "skills",
+        "kind": "directory",
+        "description": "External recon for software supply-chain attack surface — package-namespace squatting candidates, dependency-confusion vulnerabilities, GitHub Actions injection openings, container image registry expo",
+        "version": "",
+        "tags": [],
+        "size_bytes": 42454
+      },
+      {
+        "name": "sec_triage-validation",
+        "path": "skills\\sec_triage-validation",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Finding validation before writing any report — 7-Question Gate (all 7 questions), 4 pre-submission gates, always-rejected list, conditionally valid with chain table, CVSS 3.1 quick reference, severity",
+        "version": "",
+        "tags": [],
+        "size_bytes": 22214
+      },
+      {
+        "name": "sec_vbs-scan-security",
+        "path": "skills\\sec_vbs-scan-security",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Use when scanning code for security vulnerabilities. Use when user says",
+        "version": "",
+        "tags": [],
+        "size_bytes": 558283
       },
       {
         "name": "sec_vietnam-payment-review",
@@ -7819,67 +8829,47 @@
           "online-payment",
           "webhook"
         ],
-        "size_bytes": 39864
+        "size_bytes": 49051
       },
       {
-        "name": "security-review",
-        "path": "skills\\security-review",
+        "name": "sec_vmware-vcenter-attack",
+        "path": "skills\\sec_vmware-vcenter-attack",
         "category": "skills",
         "kind": "directory",
-        "description": "Comprehensive security review skill for code analysis, vulnerability detection, and penetration testing. Covers OWASP Top 10, LLM/AI Security (ASI Top 10), supply chain security, API security, and rev",
+        "description": "VMware vSphere / vCenter Server external attack matrix — version fingerprinting, the high-impact CVE chain (CVE-2021-21972 vRealize unauth file upload, CVE-2021-21985 vSAN plugin RCE, CVE-2022-22954 W",
         "version": "",
         "tags": [],
-        "size_bytes": 910
+        "size_bytes": 31105
       },
       {
-        "name": "senior-data-engineer",
-        "path": "skills\\senior-data-engineer",
+        "name": "sec_web2-recon",
+        "path": "skills\\sec_web2-recon",
         "category": "skills",
         "kind": "directory",
-        "description": "Data engineering skill for building scalable data pipelines, ETL/ELT",
+        "description": "Web2 recon pipeline — subdomain enumeration (subfinder, Chaos API, assetfinder), live host discovery (dnsx, httpx), URL crawling (katana, waybackurls, gau), directory fuzzing (ffuf), JS analysis (Link",
         "version": "",
         "tags": [],
-        "size_bytes": 286173
+        "size_bytes": 24293
       },
       {
-        "name": "site-crawler",
-        "path": "skills\\site-crawler",
+        "name": "sec_web3-audit",
+        "path": "skills\\sec_web3-audit",
         "category": "skills",
         "kind": "directory",
-        "description": "Site crawler cho phát hiện toàn bộ URLs, routes, links trong website.",
+        "description": "Smart contract security audit — 10 DeFi bug classes (accounting desync, access control, incomplete path, off-by-one, oracle, ERC4626, reentrancy, flash loan, signature replay, proxy), pre-dive kill si",
         "version": "",
         "tags": [],
-        "size_bytes": 6683
+        "size_bytes": 24004
       },
       {
-        "name": "skill-installer",
-        "path": "skills\\skill-installer",
+        "name": "social_pinterest-scraper",
+        "path": "skills\\social_pinterest-scraper",
         "category": "skills",
         "kind": "directory",
-        "description": "Alias: skill-installer skill",
+        "description": "Tìm kiếm, duyệt và trích xuất ảnh & video chất lượng cao từ Pinterest (https://www.pinterest.com/) qua MCP server và Python API. Keywords: pinterest, pinterest scraper, pinterest mcp, tìm ảnh pinteres",
         "version": "",
         "tags": [],
-        "size_bytes": 528
-      },
-      {
-        "name": "skill-share",
-        "path": "skills\\skill-share",
-        "category": "skills",
-        "kind": "directory",
-        "description": "A skill that creates new agent skills and automatically shares them on",
-        "version": "",
-        "tags": [],
-        "size_bytes": 3098
-      },
-      {
-        "name": "spec-driven-development",
-        "path": "skills\\spec-driven-development",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Master Spec-Driven Development (SDD) orchestrator inspired by GitHub Spec Kit. Enforces 7-phase structured workflow: Constitution -> Specify -> Clarify -> Plan -> Checklist -> Tasks -> Implement with ",
-        "version": "",
-        "tags": [],
-        "size_bytes": 4038
+        "size_bytes": 6551
       },
       {
         "name": "special_bazi",
@@ -7889,7 +8879,7 @@
         "description": "四柱八字命理分析。通过交互式步骤收集出生信息（姓名、曾用名、阳历/农历生日、时辰、性别、出生地）， 排出四柱八字，参照经典命理典籍（穷通宝典、三命通会、滴天髓、渊海子平、子平真诠等）进行专业分析。",
         "version": "",
         "tags": [],
-        "size_bytes": 31546
+        "size_bytes": 31302
       },
       {
         "name": "special_vietnam-address",
@@ -7913,94 +8903,54 @@
         "size_bytes": 7786
       },
       {
-        "name": "speckit-implement",
-        "path": "skills\\speckit-implement",
+        "name": "test_aoti-debug",
+        "path": "skills\\test_aoti-debug",
         "category": "skills",
         "kind": "directory",
-        "description": "Execute implementation tasks sequentially from tasks.md using strict TDD (Red-Green-Refactor) and automated verification, maintaining live task checklists.",
+        "description": "Debug AOTInductor (AOTI) errors and crashes. Use when encountering AOTI",
         "version": "",
         "tags": [],
-        "size_bytes": 1950
+        "size_bytes": 17123
       },
       {
-        "name": "speckit-plan",
-        "path": "skills\\speckit-plan",
+        "name": "test_diagnosing-superpowers",
+        "path": "skills\\test_diagnosing-superpowers",
         "category": "skills",
         "kind": "directory",
-        "description": "Generate technical blueprints and architecture plans (plan.md) mapping functional requirements into models, API contracts, dependencies, and testing strategies.",
+        "description": "Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so e",
         "version": "",
         "tags": [],
-        "size_bytes": 1731
+        "size_bytes": 41704
       },
       {
-        "name": "speckit-specify",
-        "path": "skills\\speckit-specify",
+        "name": "test_receiving-code-review",
+        "path": "skills\\test_receiving-code-review",
         "category": "skills",
         "kind": "directory",
-        "description": "Author high-fidelity feature specifications (spec.md) focusing on user problems, scope boundaries, and BDD Given/When/Then scenarios before technical planning.",
+        "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative",
         "version": "",
         "tags": [],
-        "size_bytes": 1901
+        "size_bytes": 6208
       },
       {
-        "name": "speckit-tasks",
-        "path": "skills\\speckit-tasks",
+        "name": "test_requesting-code-review",
+        "path": "skills\\test_requesting-code-review",
         "category": "skills",
         "kind": "directory",
-        "description": "Decompose technical implementation plans into atomic, sequential, verifiable tasks (tasks.md) ordered by dependency and paired with automated test commands.",
+        "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
         "version": "",
         "tags": [],
-        "size_bytes": 1841
+        "size_bytes": 9428
       },
       {
-        "name": "subagent-driven-development",
-        "path": "skills\\subagent-driven-development",
+        "name": "test_systematic-debugging",
+        "path": "skills\\test_systematic-debugging",
         "category": "skills",
         "kind": "directory",
-        "description": "Orchestrates multi-agent execution and independent code reviews: divides work into atomic tasks verified by dedicated review subagents (Maker vs Verifier).",
+        "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
         "version": "",
         "tags": [],
-        "size_bytes": 1513
-      },
-      {
-        "name": "systematic-debugging",
-        "path": "skills\\systematic-debugging",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Evidence-first systematic debugging protocol: 4-phase root cause isolation (reproduce, isolate, hypothesize, verify). Eliminates trial-and-error guess-and-check fixes.",
-        "version": "",
-        "tags": [],
-        "size_bytes": 4717
-      },
-      {
-        "name": "tensorflow-data-pipelines",
-        "path": "skills\\tensorflow-data-pipelines",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Create efficient data pipelines with tf.data",
-        "version": "",
-        "tags": [],
-        "size_bytes": 21758
-      },
-      {
-        "name": "tensorflow-model-deployment",
-        "path": "skills\\tensorflow-model-deployment",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Deploy and serve TensorFlow models",
-        "version": "",
-        "tags": [],
-        "size_bytes": 22878
-      },
-      {
-        "name": "test-driven-development",
-        "path": "skills\\test-driven-development",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Strict Test-Driven Development (TDD) workflow enforcing RED-GREEN-REFACTOR cycle. Test must be executed and confirmed failing before implementation code is written, and confirmed passing cleanly after",
-        "version": "",
-        "tags": [],
-        "size_bytes": 3803
+        "size_bytes": 29062
       },
       {
         "name": "test_test-analysis",
@@ -8022,24 +8972,54 @@
         "size_bytes": 2701
       },
       {
-        "name": "theme-factory",
-        "path": "skills\\theme-factory",
+        "name": "test_test-driven-development",
+        "path": "skills\\test_test-driven-development",
         "category": "skills",
         "kind": "directory",
-        "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact t",
+        "description": "Use when implementing any feature or bugfix, before writing implementation code",
         "version": "",
         "tags": [],
-        "size_bytes": 754
+        "size_bytes": 17851
       },
       {
-        "name": "ui-ux-pro-max",
-        "path": "skills\\ui-ux-pro-max",
+        "name": "test_verification-before-completion",
+        "path": "skills\\test_verification-before-completion",
         "category": "skills",
         "kind": "directory",
-        "description": "UI/UX Pro Max skill",
+        "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence",
         "version": "",
         "tags": [],
-        "size_bytes": 3274071
+        "size_bytes": 3651
+      },
+      {
+        "name": "ui_artifacts-builder",
+        "path": "skills\\ui_artifacts-builder",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Suite of tools for creating elaborate, multi-component HTML artifacts",
+        "version": "",
+        "tags": [],
+        "size_bytes": 57388
+      },
+      {
+        "name": "ui_banner-design",
+        "path": "skills\\ui_banner-design",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated or supplied visuals. Actions: design, create, generate banner. ",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 12067
+      },
+      {
+        "name": "ui_brand",
+        "path": "skills\\ui_brand",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, tone of voice, marketing assets, brand compliance, style guides.",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 98918
       },
       {
         "name": "ui_canvas-design",
@@ -8049,7 +9029,7 @@
         "description": "Create beautiful visual art in .png and .pdf documents using design philosophy.",
         "version": "",
         "tags": [],
-        "size_bytes": 5565547
+        "size_bytes": 5565550
       },
       {
         "name": "ui_dashboard-ui",
@@ -8059,7 +9039,27 @@
         "description": "Dashboard & Form UI optimization skill. Professional component design",
         "version": "",
         "tags": [],
-        "size_bytes": 223190
+        "size_bytes": 222374
+      },
+      {
+        "name": "ui_design",
+        "path": "skills\\ui_design",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, MuAPI, or MartLLM AI), corporate identity program (50 deliverables, CIP mockups)",
+        "version": "2.1.0",
+        "tags": [],
+        "size_bytes": 276649
+      },
+      {
+        "name": "ui_evondev-ui-ux",
+        "path": "skills\\ui_evondev-ui-ux",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Gu UI/UX cho hệ thống app — dashboard, danh sách, bảng, form, cài đặt,",
+        "version": "",
+        "tags": [],
+        "size_bytes": 1304929
       },
       {
         "name": "ui_frontend-redesign",
@@ -8069,7 +9069,7 @@
         "description": "Upgrades existing websites and apps to premium quality. Audits current",
         "version": "",
         "tags": [],
-        "size_bytes": 13136
+        "size_bytes": 12881
       },
       {
         "name": "ui_frontend-review",
@@ -8079,7 +9079,7 @@
         "description": "Comprehensive frontend code review skill with mandatory pre-review scope",
         "version": "",
         "tags": [],
-        "size_bytes": 14260
+        "size_bytes": 13975
       },
       {
         "name": "ui_frontend-taste",
@@ -8089,17 +9089,17 @@
         "description": "Anti-slop frontend skill for landing pages, portfolios, and redesigns.",
         "version": "1.8.0",
         "tags": [],
-        "size_bytes": 55421
+        "size_bytes": 55808
       },
       {
         "name": "ui_hallmark",
         "path": "skills\\ui_hallmark",
         "category": "skills",
         "kind": "directory",
-        "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark.",
+        "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the use",
         "version": "2.0.0",
         "tags": [],
-        "size_bytes": 18239
+        "size_bytes": 7079808
       },
       {
         "name": "ui_landing-page-pro",
@@ -8109,17 +9109,27 @@
         "description": "Professional Landing Page Skill cho SaaS, Products, E-commerce. Sections:",
         "version": "",
         "tags": [],
-        "size_bytes": 100168
+        "size_bytes": 99137
       },
       {
         "name": "ui_open-design",
         "path": "skills\\ui_open-design",
         "category": "skills",
         "kind": "directory",
-        "description": "Open Design Integration skill",
+        "description": "Integrate Open Design MCP for UI generation, design systems, prototypes, decks, and image workflows.",
         "version": "",
         "tags": [],
-        "size_bytes": 7114
+        "size_bytes": 6957
+      },
+      {
+        "name": "ui_slides",
+        "path": "skills\\ui_slides",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies.",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 19818
       },
       {
         "name": "ui_theme-factory",
@@ -8129,7 +9139,37 @@
         "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides,",
         "version": "",
         "tags": [],
-        "size_bytes": 155669
+        "size_bytes": 155672
+      },
+      {
+        "name": "ui_ui-styling",
+        "path": "skills\\ui_ui-styling",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. Use when building user inter",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 115788
+      },
+      {
+        "name": "ui_ui-ux-pro-max",
+        "path": "skills\\ui_ui-ux-pro-max",
+        "category": "skills",
+        "kind": "directory",
+        "description": "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility,",
+        "version": "",
+        "tags": [],
+        "size_bytes": 3488341
+      },
+      {
+        "name": "ui_uupm-design-system",
+        "path": "skills\\ui_uupm-design-system",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creati",
+        "version": "1.0.0",
+        "tags": [],
+        "size_bytes": 186074
       },
       {
         "name": "ui_visual-explainer",
@@ -8158,7 +9198,7 @@
         "description": "Review UI code for Web Interface Guidelines compliance. Use when asked",
         "version": "1.0.0",
         "tags": [],
-        "size_bytes": 1433
+        "size_bytes": 1436
       },
       {
         "name": "util_create-pull-request",
@@ -8168,7 +9208,7 @@
         "description": "Create a GitHub pull request following project conventions. Use when",
         "version": "",
         "tags": [],
-        "size_bytes": 17791
+        "size_bytes": 17796
       },
       {
         "name": "util_csv-wrangling",
@@ -8178,7 +9218,7 @@
         "description": "Standard workflow order, tool selection matrix, and composition patterns",
         "version": "",
         "tags": [],
-        "size_bytes": 6990
+        "size_bytes": 6995
       },
       {
         "name": "util_document-ocr",
@@ -8188,7 +9228,37 @@
         "description": "Document OCR Skill - Text Extraction from Images skill",
         "version": "",
         "tags": [],
-        "size_bytes": 13284
+        "size_bytes": 13282
+      },
+      {
+        "name": "util_jq-json-processing",
+        "path": "skills\\util_jq-json-processing",
+        "category": "skills",
+        "kind": "directory",
+        "description": "jq JSON processing: query, filter, transform JSON. Use when parsing",
+        "version": "",
+        "tags": [],
+        "size_bytes": 12432
+      },
+      {
+        "name": "util_microsoft-code-reference",
+        "path": "skills\\util_microsoft-code-reference",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Find working code samples, verify API signatures, and fix Microsoft SDK",
+        "version": "",
+        "tags": [],
+        "size_bytes": 23353
+      },
+      {
+        "name": "util_senior-data-engineer",
+        "path": "skills\\util_senior-data-engineer",
+        "category": "skills",
+        "kind": "directory",
+        "description": "Data engineering skill for building scalable data pipelines, ETL/ELT",
+        "version": "",
+        "tags": [],
+        "size_bytes": 286178
       },
       {
         "name": "util_skill-installer",
@@ -8199,6 +9269,16 @@
         "version": "",
         "tags": [],
         "size_bytes": 5946
+      },
+      {
+        "name": "util_skill-share",
+        "path": "skills\\util_skill-share",
+        "category": "skills",
+        "kind": "directory",
+        "description": "A skill that creates new agent skills and automatically shares them on",
+        "version": "",
+        "tags": [],
+        "size_bytes": 3103
       },
       {
         "name": "util_stability",
@@ -8244,57 +9324,27 @@
         "description": "Toolkit for interacting with and testing local web applications using",
         "version": "",
         "tags": [],
-        "size_bytes": 33970
+        "size_bytes": 33975
       },
       {
-        "name": "vbs-scan-security",
-        "path": "skills\\vbs-scan-security",
+        "name": "util_youtube-downloader",
+        "path": "skills\\util_youtube-downloader",
         "category": "skills",
         "kind": "directory",
-        "description": "Use when scanning code for security vulnerabilities. Use when user says",
+        "description": "Download YouTube videos with customizable quality and format options.",
         "version": "",
         "tags": [],
-        "size_bytes": 558784
+        "size_bytes": 7123
       },
       {
-        "name": "vibe-coding",
-        "path": "skills\\vibe-coding",
+        "name": "web_browser-use",
+        "path": "skills\\web_browser-use",
         "category": "skills",
         "kind": "directory",
-        "description": "Vibe Coding - Unified overlay skill kết hợp Think First (karpathy) + Minimize Code (ponytail). Luôn chạy với mọi task.",
+        "description": "Autonomous web browsing and agentic web automation using browser-use and Playwright. Enables AI agents to interact with websites, fill forms, execute multi-tab workflows, and extract structured data u",
         "version": "",
         "tags": [],
-        "size_bytes": 617
-      },
-      {
-        "name": "video-generation",
-        "path": "skills\\video-generation",
-        "category": "skills",
-        "kind": "directory",
-        "description": "AI Video Generation Skill - Auto-generate short videos (9:16) from URLs or text using HyperFrames rendering, OmniVoice TTS, and FFmpeg. Integrated from AI-auto-generate-video (huytranvan2010).",
-        "version": "",
-        "tags": [],
-        "size_bytes": 693
-      },
-      {
-        "name": "vietnam-payment-review",
-        "path": "skills\\vietnam-payment-review",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Review skill cho Vietnamese online payment integrations (MoMo, SePay, PayOS, ZaloPay, VNPay, VietQR). Đánh giá API integration, webhook handling, security, compliance, và best practices cho thanh toán",
-        "version": "",
-        "tags": [],
-        "size_bytes": 750
-      },
-      {
-        "name": "visual-explainer",
-        "path": "skills\\visual-explainer",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Generate self-contained HTML visual explanations for systems, code changes, plans, data, and technical concepts. Use for diagrams, architecture overviews, diff or plan reviews, project recaps, compari",
-        "version": "",
-        "tags": [],
-        "size_bytes": 756
+        "size_bytes": 9778
       },
       {
         "name": "web_cloner",
@@ -8304,57 +9354,47 @@
         "description": "网页复刻提示词生成器。输入一张/多张网页截图或一个网页 URL，反推出一份「确定性复刻 prompt」——用于授权页面、用户自有页面、内部研究或本地视觉回归。触发词：复刻、clone、1:1还原、仿做网页、生成复刻prompt。",
         "version": "",
         "tags": [],
-        "size_bytes": 68216
+        "size_bytes": 67655
       },
       {
-        "name": "webapp-testing",
-        "path": "skills\\webapp-testing",
+        "name": "web_full-site-clone",
+        "path": "skills\\web_full-site-clone",
         "category": "skills",
         "kind": "directory",
-        "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser l",
+        "description": "Clone toàn bộ website bao gồm tất cả pages, routes, URLs. Kết hợp site-crawler,",
         "version": "",
         "tags": [],
-        "size_bytes": 701
+        "size_bytes": 11835
       },
       {
-        "name": "weknora-agent",
-        "path": "skills\\weknora-agent",
+        "name": "web_route-discovery",
+        "path": "skills\\web_route-discovery",
         "category": "skills",
         "kind": "directory",
-        "description": "WeKnora Agent Skill - ReAct autonomous reasoning agent với multi-step planning, tool calling, web search, và MCP tools integration",
+        "description": "Phát hiện routes cho SPA (React, Vue, Next.js) và SSR applications.",
         "version": "",
         "tags": [],
-        "size_bytes": 625
+        "size_bytes": 6255
       },
       {
-        "name": "weknora-kb",
-        "path": "skills\\weknora-kb",
+        "name": "web_site-crawler",
+        "path": "skills\\web_site-crawler",
         "category": "skills",
         "kind": "directory",
-        "description": "WeKnora Knowledge Base Skill - RAG implementation, document Q&A, FAQ system, enterprise wiki, hybrid search với Vector + BM25 + GraphRAG + Knowledge Graph",
+        "description": "Site crawler cho phát hiện toàn bộ URLs, routes, links trong website.",
         "version": "",
         "tags": [],
-        "size_bytes": 639
+        "size_bytes": 6396
       },
       {
-        "name": "writing-plans",
-        "path": "skills\\writing-plans",
+        "name": "web_web-ai-reasoning-integration",
+        "path": "skills\\web_web-ai-reasoning-integration",
         "category": "skills",
         "kind": "directory",
-        "description": "Decomposes complex features or refactors into atomic implementation steps with explicit success criteria, file maps, dependency order, and test checkpoints.",
+        "description": "Tích hợp trợ lý AI suy luận bám mục tiêu có tra cứu Internet trực tiếp (Wikipedia VI/EN, Hacker News) và đọc tệp đính kèm (text, code, JSON, CSV, log, ảnh) vào các hệ thống web/doanh nghiệp (React TSX",
         "version": "",
         "tags": [],
-        "size_bytes": 1186
-      },
-      {
-        "name": "youtube-downloader",
-        "path": "skills\\youtube-downloader",
-        "category": "skills",
-        "kind": "directory",
-        "description": "Download YouTube videos with customizable quality and format options.",
-        "version": "",
-        "tags": [],
-        "size_bytes": 7118
+        "size_bytes": 6743
       }
     ],
     "templates": [
@@ -8366,7 +9406,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1396
+        "size_bytes": 1394
       },
       {
         "name": "bug-template.md",
@@ -8376,7 +9416,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1524
+        "size_bytes": 1522
       },
       {
         "name": "feature-spec-template.md",
@@ -8386,7 +9426,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 2584
+        "size_bytes": 2582
       },
       {
         "name": "GETTING-STARTED.md",
@@ -8396,7 +9436,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 2125
+        "size_bytes": 2115
       },
       {
         "name": "naming-convention.md",
@@ -8406,7 +9446,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 3936
+        "size_bytes": 3934
       },
       {
         "name": "session-summary-template.md",
@@ -8416,7 +9456,7 @@
         "description": "",
         "version": "",
         "tags": [],
-        "size_bytes": 1169
+        "size_bytes": 1167
       }
     ],
     "workflows": [

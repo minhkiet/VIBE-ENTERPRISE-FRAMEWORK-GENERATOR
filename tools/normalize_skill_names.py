@@ -63,10 +63,18 @@ EXPLICIT_CANONICAL = {
     "theme-factory": "ui_theme-factory",
     "open-design": "ui_open-design",
     "web-design-guidelines": "ui_web-design-guidelines",
+    "ui-ux-pro-max": "ui_ui-ux-pro-max",
+    "banner-design": "ui_banner-design",
+    "brand": "ui_brand",
+    "design": "ui_design",
+    "uupm-design-system": "ui_uupm-design-system",
+    "slides": "ui_slides",
+    "ui-styling": "ui_ui-styling",
     "web-cloner": "web_cloner",
     "security-review": "sec_security-review",
     "vietnam-payment-review": "sec_vietnam-payment-review",
     "reverse-engineer-anything": "sec_reverse-engineer-anything",
+    "reverse-api-engineer": "sec_reverse-api-engineer",
     "sepay": "sec_sepay",
     "payos": "sec_payos",
     "pay2s": "sec_pay2s",
@@ -179,7 +187,7 @@ CLASSIFICATION_RULES: list[tuple[str, re.Pattern[str]]] = [
     (
         "ai_",
         re.compile(
-            r"(^ai-|^agent|^mcp|^llm|^rag|^weknora|^pixelrag|^pytorch|"
+            r"(^ai-|^agent|^mcp|^llm|^rag|^weknora|^pixelrag|^pytorch|^omega|"
             r"^tensorflow|^mle-|^ml-|^gemini|^openai|^claude|^codex|^deepseek|"
             r"^openclaw|^nanoclaw|^hyperframes|^remotion|^manim|^sora|"
             r"^video-|^image|^imagine|^speech|^fal-ai|^gpt-image|^genie-|"

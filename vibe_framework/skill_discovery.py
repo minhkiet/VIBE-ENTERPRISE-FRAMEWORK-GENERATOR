@@ -334,6 +334,73 @@ class SkillRegistry:
                     "second_brain_suggest", "second_brain_verify", "second_brain_remember"
                 ],
             ),
+            SkillMetadata(
+                name="ui-ux-pro-max",
+                version="2.15.0",
+                description=(
+                    "UI/UX Pro Max design intelligence (nextlevelbuilder/ui-ux-pro-max-skill v2.15.0): "
+                    "80 searchable styles (51 active), 194 product palettes & reasoning profiles, "
+                    "74 font pairings, 141 UX guidelines, 105 curated icons, 20 GSAP presets, "
+                    "25 chart types, and 23 stacks including PySide6/QSS, plus 6 sibling design skills."
+                ),
+                tags=[
+                    "ui", "ux", "design-system", "color-palette", "typography",
+                    "accessibility", "charts", "stacks", "pyside6", "tailwind", "shadcn"
+                ],
+                path=".cursor/skills/ui_ui-ux-pro-max/SKILL.md",
+                pre_review_sections=["design-system-query"],
+                post_review_sections=["pre-delivery-checklist"],
+                trigger_keywords=[
+                    "ui-ux-pro-max", "ui ux pro max", "uipro", "design system generator",
+                    "color palette", "font pairing", "ux guidelines", "ui styles",
+                    "pyside6", "qss", "banner-design", "ui-styling", "uupm"
+                ],
+            ),
+            SkillMetadata(
+                name="reverse-api-engineer",
+                version="0.19.0",
+                description=(
+                    "Reverse engineer a website's private HTTP API into a typed, runnable client "
+                    "(Python, TypeScript, JavaScript, Go, Java, C#, PHP, Ruby, C, PowerShell) "
+                    "using reverse-api-engineer (rae) CLI browser capture and HAR analysis."
+                ),
+                tags=[
+                    "reverse-engineering", "api", "har", "playwright", "chrome-mcp",
+                    "web-scraping", "api-client", "codegen", "rae"
+                ],
+                path=".cursor/skills/sec_reverse-api-engineer/SKILL.md",
+                pre_review_sections=["rae-preflight"],
+                post_review_sections=["rae-verify-client"],
+                trigger_keywords=[
+                    "reverse-api-engineer", "/reverse-api-engineer", "/rae", "rae",
+                    "reverse api", "private api", "capture api", "website to api",
+                    "har to client", "capture network traffic", "generate api client",
+                    "reverse engineer api", "turn website into api"
+                ],
+            ),
+            SkillMetadata(
+                name="omega-core",
+                version="1.14.1",
+                description=(
+                    "Omega TypeScript multi-agent framework (future-agi/omega v1.14.1): "
+                    "build, run, govern, and test long-running autonomous agent teams with "
+                    "@future-agi/omega-sdk, @future-agi/omega-core, @future-agi/omega-memory, and omega CLI."
+                ),
+                tags=[
+                    "omega", "future-agi", "multi-agent", "typescript", "agent-framework",
+                    "workflow", "memory", "harness", "society", "mcp"
+                ],
+                path=".cursor/skills/ai_omega-core/SKILL.md",
+                pre_review_sections=["omega-rules-check"],
+                post_review_sections=["omega-keyless-test"],
+                trigger_keywords=[
+                    "omega", "/omega", "omega-core", "@future-agi/omega",
+                    "@future-agi/omega-sdk", "@future-agi/omega-core", "@future-agi/omega-memory",
+                    "future-agi", "runAgent", "createOmega", "defineHarness",
+                    "omega workflow", "omega memory", "migrate to omega",
+                    "omega-integration-author", "omega-migrate"
+                ],
+            ),
             # Marketing umbrella — single entry representing 47 marketingskills
             # concept-refs (sync 2026-07-15 with coreyhaines31/marketingskills,
             # 39k stars). Per skill-registry.mdc §9, NO SKILL.md file is
@@ -1031,6 +1098,21 @@ class SkillDiscovery:
             "secondary": ["perf-optimization"],
             "gates": ["second-brain-pre-recall", "second-brain-post-remember"],
         },
+        "ui_ux_pro_max_task": {
+            "primary": "ui-ux-pro-max",
+            "secondary": ["frontend-taste", "frontend-review"],
+            "gates": ["design-system-query", "pre-delivery-checklist"],
+        },
+        "reverse_api_engineer_task": {
+            "primary": "reverse-api-engineer",
+            "secondary": ["security-review"],
+            "gates": ["rae-preflight", "rae-verify-client"],
+        },
+        "omega_task": {
+            "primary": "omega-core",
+            "secondary": ["test-analysis"],
+            "gates": ["omega-rules-check", "omega-keyless-test"],
+        },
         "security_task": {
             "primary": "security-review",
             "secondary": [],
@@ -1177,6 +1259,12 @@ class SkillDiscovery:
             return "bct_compliance_task"
         elif any(kw in request_lower for kw in ["second-brain", "second brain", "/second-brain", "bộ não thứ 2", "bo nao thu 2", "second_brain_suggest", "second_brain_verify", "second_brain_remember"]):
             return "second_brain_task"
+        elif any(kw in request_lower for kw in ["ui-ux-pro-max", "ui ux pro max", "uipro", "design system generator"]):
+            return "ui_ux_pro_max_task"
+        elif any(kw in request_lower for kw in ["reverse-api-engineer", "/reverse-api-engineer", "/rae", "reverse api", "har to client", "website to api"]):
+            return "reverse_api_engineer_task"
+        elif any(kw in request_lower for kw in ["omega", "/omega", "@future-agi/omega", "omega-core", "migrate to omega"]):
+            return "omega_task"
         elif any(kw in request_lower for kw in ["momo", "payment", "vietqr"]):
             return "payment_task"
         elif any(kw in request_lower for kw in ["security", "vulnerability"]):
@@ -1305,9 +1393,12 @@ class CrossAgentSkillDiscovery:
         "karpathy-coding",
         "frontend-taste",
         "frontend-review",
+        "ui-ux-pro-max",
         "full-output",
         "security-review",
         "reverse-engineer-anything",
+        "reverse-api-engineer",
+        "omega-core",
         "test-analysis",
         "perf-optimization",
         "stability",
@@ -1319,6 +1410,7 @@ class CrossAgentSkillDiscovery:
         "cursor": [
             "ponytail",
             "frontend-redesign",
+            "ui-ux-pro-max",
             "vietnam-payment-review",
             "sepay",
             "payos",
@@ -1330,28 +1422,36 @@ class CrossAgentSkillDiscovery:
             "document-ocr",
             "weknora-kb",
             "weknora-agent",
+            "omega-core",
             "video-generation",
             "pixelrag",
             "visual-explainer",
             "open-design",
             "skill-installer",
             "reverse-engineer-anything",
+            "reverse-api-engineer",
         ],
         "codex": [
             "ponytail",
             "frontend-redesign",
+            "ui-ux-pro-max",
             "vietnam-payment-review",
             "sepay",
             "payos",
             "pay2s",
             "bct-compliance",
             "second-brain",
+            "omega-core",
             "reverse-engineer-anything",
+            "reverse-api-engineer",
         ],
         "claude-code": [
             "claude-specific",
+            "ui-ux-pro-max",
             "bct-compliance",
             "second-brain",
+            "omega-core",
+            "reverse-api-engineer",
         ],
         "grok": [
             "grok-specific",

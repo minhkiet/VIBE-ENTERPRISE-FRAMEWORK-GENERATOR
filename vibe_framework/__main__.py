@@ -333,6 +333,12 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Second Brain grounded RAG, token-saving advisor & anti-repetition CLI (`vibe-framework brain --help`)",
     )
 
+    # portable: Standalone portable mode (`init-project`, `doctor`)
+    sub.add_parser(
+        "portable",
+        help="Portable runtime utilities (`init-project <dir>`, `doctor`) for attaching to external projects",
+    )
+
     return parser
 
 
@@ -1137,6 +1143,9 @@ def main(argv: list[str] | None = None) -> int:
     if argv and argv[0] == "brain":
         from .second_brain.cli import main as brain_main
         return brain_main(argv[1:])
+    if argv and argv[0] == "portable":
+        from .portable import main as portable_main
+        return portable_main(argv[1:])
 
     parser = _build_parser()
     args = parser.parse_args(argv)

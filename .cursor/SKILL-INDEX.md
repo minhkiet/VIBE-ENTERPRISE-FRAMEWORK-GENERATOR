@@ -1,8 +1,13 @@
 # Vibe Enterprise Framework - Skill Index
 
-> **Phiên bản:** 4.5.0 | **Cập nhật:** 2026-10-13
-> **Total Skills:** 120+ | **Rules:** 45 | **Agents:** 23 | **Commands:** 47 | **MCP Servers:** 6
+> **Phiên bản:** 4.6.0 | **Cập nhật:** 2026-12-26
+> **Total Skills:** 209 | **Rules:** 56 | **Agents:** 24 | **Commands:** 54 | **MCP Servers:** 6
 
+> **Mới (2026-12-26):**
+> - **UI/UX Pro Max v2.15.0 (UPDATED):** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — Nâng cấp lên v2.15.0 (80 searchable styles / 51 active, 194 product palettes & reasoning profiles, 74 font pairings, 141 UX guidelines, 20 GSAP presets, 25 charts, 23 stacks bổ sung `pyside6-qss`, kèm `references/pro-rules.md` & `references/quick-reference.md`) và bổ sung 6 sibling design skills (`ui_banner-design`, `ui_brand`, `ui_design`, `ui_uupm-design-system`, `ui_slides`, `ui_ui-styling`) đồng bộ cả 4 skill roots.
+> - **Reverse API Engineer v0.19.0 (NEW):** [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) (`sec_reverse-api-engineer`, `/reverse-api-engineer`) — Capture traffic trình duyệt / HAR (`chrome-mcp`, Playwright `auto`, `agent-browser`) và sinh typed API client cho 10 ngôn ngữ (Python, TypeScript, JS, Go, Java, C#, PHP, Ruby, C, PowerShell).
+> - **Omega Agent Framework v1.14.1 (NEW):** [future-agi/omega](https://github.com/future-agi/omega) (`ai_omega-core` + 7 integration/migration skills, `/omega`) — Framework TypeScript cho multi-agent teams dài hạn (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`), kèm `references/agent-rules.md` và migration guides từ LangChain, LangGraph, OpenAI Agents SDK, Vercel AI SDK, Mastra, Genkit.
+>
 > **Mới (2026-10-13):**
 > - **REA (Reverse Engineer Anything) (NEW):** [morluto/rea](https://github.com/morluto/rea) (v6.4.0) — One CLI & MCP server for reverse engineering native binaries (PE/ELF/Mach-O qua Ghidra/Hopper/IDA), managed .NET, Electron/JS ASAR, Android APKs (JADX), WASM, EVM bytecode, Go binaries, and runtime process observation (pwntools, Frida, LLDB, CDP).
 > - **reverse-engineer-anything skill:** Evidence preservation, artifact inspection, and cleanroom reconstruction.
@@ -144,7 +149,7 @@
 | `frontend-redesign` | `skills/frontend-redesign/` | Redesign existing UI |
 | `dashboard-ui` | `skills/dashboard-ui/` | Dashboard/Admin components (inputs, tables, forms, pickers) |
 | `ui-designer` | `agents/ui-designer.md` | Design systems, layouts, typography |
-| `ui-ux-pro-max` | `skills/ui-ux-pro-max/` | **117k stars** - 79 styles, 192 palettes, 74 fonts, 192 reasoning rules, 22 stacks |
+| `ui-ux-pro-max` | `skills/ui_ui-ux-pro-max/` | **v2.15.0** - 80 searchable styles (51 active), 194 palettes & reasoning rules, 74 fonts, 141 UX guidelines, 20 GSAP presets, 23 stacks (+ `pyside6-qss`), kèm 6 sibling skills (`ui_banner-design`, `ui_brand`, `ui_design`, `ui_uupm-design-system`, `ui_slides`, `ui_ui-styling`) |
 | `evondev-ui-ux` | `skills/evondev-ui-ux/` | **evondevKit** - UI/UX cho app (dashboard, danh sách, bảng, form, modal). Default design mode với wireframe. Gọi `/evon:ui-ux` |
 
 ### 2.2 App UI Components (evondevKit)
@@ -328,6 +333,7 @@
 | `ai-knowledge` | `rules/ai-knowledge.mdc` | RAG, Vector Search, pgvector |
 | `weknora-agent` | `skills/weknora-agent/` | ReAct autonomous reasoning |
 | `weknora-kb` | `skills/weknora-kb/` | RAG implementation, hybrid search |
+| `omega-core` | `skills/ai_omega-core/` | **NEW (2026-12-26):** [future-agi/omega](https://github.com/future-agi/omega) (v1.14.1) — TypeScript long-running multi-agent teams, workflows, memory & harness (`@future-agi/omega-*`), kèm `ai_omega-integration-author` và 6 skill migration (`genkit`, `langchain`, `langgraph`, `mastra`, `openai-agents`, `vercel-ai-sdk`). Slash command: `/omega`. |
 | `enterprise-ai-chatbot-integration` | `skills/enterprise-ai-chatbot-integration/` | GPT-AI chatbot for CRM, HRM, Sales, Support |
 | `web-ai-reasoning-integration` | `skills/web-ai-reasoning-integration/` | Web-grounded reasoning + attachment analysis |
 
@@ -373,6 +379,7 @@
 | `vietnam-payment-review` | `skills/vietnam-payment-review/` | MoMo, SePay, PayOS, ZaloPay |
 | `hackingtool` | `skills/sec_hackingtool/` | **Pentest/OSINT bridge** — 183 tools (nmap, nuclei, sherlock, subfinder, maigret, sqlmap, impacket, …) via `tools/hackingtool-plugin/`. Use `/pentest` slash command. Active scan cần authorization. |
 | `reverse-engineer-anything` | `skills/sec_reverse-engineer-anything/` | **NEW (2026-10-13):** [morluto/rea](https://github.com/morluto/rea) (v6.4.0) — Reverse engineer anything with unified CLI & MCP server. Native binaries (Hopper/Ghidra/IDA), .NET, Electron/JS ASAR, Android APK (JADX), WASM, EVM bytecode, Go binaries, runtime observation with evidence preservation. Slash commands: `/rea`, `/reverse`. |
+| `reverse-api-engineer` | `skills/sec_reverse-api-engineer/` | **NEW (2026-12-26):** [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) (v0.19.0) — Turn websites into typed API clients across 10 languages via browser capture & HAR (`chrome-mcp`, Playwright `auto`, `agent-browser`). Slash command: `/reverse-api-engineer`. |
 
 ### 6.2 Security Rules
 
@@ -936,7 +943,7 @@ Các skills có thể gọi Python scripts để thực thi các tác vụ tự 
 
 | Skill | Script | Mục đích |
 |-------|--------|-----------|
-| `ui-ux-pro-max` | `scripts/search.py` | Design System Generator, BM25 search, 192 reasoning rules |
+| `ui-ux-pro-max` | `scripts/search.py` | Design System Generator, BM25 search, 194 reasoning rules, 23 stacks |
 | `ui-ux-pro-max` | `scripts/design_system.py` | Generate complete design system cho project |
 
 ### Data Engineering
@@ -1005,13 +1012,13 @@ ui-ux-pro-max + frontend-taste + hallmark
 ### Generate Design System
 ```bash
 # Basic design system
-python .cursor/skills/ui-ux-pro-max/scripts/search.py "beauty spa" --design-system -p "MyApp"
+python .cursor/skills/ui_ui-ux-pro-max/scripts/search.py "beauty spa" --design-system -p "MyApp"
 
 # With design dials
-python .cursor/skills/ui-ux-pro-max/scripts/search.py "SaaS dashboard" --design-system --variance 8 --motion 9 --density 7
+python .cursor/skills/ui_ui-ux-pro-max/scripts/search.py "SaaS dashboard" --design-system --density compact
 
 # Persist to files
-python .cursor/skills/ui-ux-pro-max/scripts/search.py "fintech" --design-system --persist -p "MyBank"
+python .cursor/skills/ui_ui-ux-pro-max/scripts/search.py "fintech" --design-system --persist -p "MyBank"
 ```
 
 ---

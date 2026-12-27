@@ -1,35 +1,37 @@
 # Vibe Enterprise Framework - Auto Index
 
-> Auto-generated: 2026-11-16T17:08:10
+> Auto-generated: 2026-12-26T19:02:16
 > Root: `D:\PROJECTS\CURSORS\CURSOR ENTERPRISE FRAMEWORK GENERATOR\.cursor`
 
 ## Totals
 
 | Category | Count |
 |----------|-------|
-| agents | 21 |
-| commands | 42 |
+| agents | 24 |
+| commands | 54 |
 | hooks | 15 |
 | knowledge | 330 |
 | memory | 14 |
 | prompts | 31 |
 | references | 4 |
-| rules | 54 |
-| scripts | 41 |
-| skills | 122 |
+| rules | 56 |
+| scripts | 40 |
+| skills | 209 |
 | templates | 6 |
 | workflows | 11 |
-| **grand_total** | **691** |
+| **grand_total** | **794** |
 
-## Agents (21)
+## Agents (24)
 
 | Name | Path | Description |
 |------|------|-------------|
 | `agent_api-security.md` | `agents\agent_api-security.md` | API Security Auditor - Comprehensive security review for REST, GraphQL, and WebSocket APIs. Covers authentication, autho |
 | `agent_ui-design.md` | `agents\agent_ui-design.md` | UI/Design Specialist Agent - Creates visually stunning, professional interfaces with anti-slop design principles. Focuse |
+| `antigravity-coordinator.md` | `agents\antigravity-coordinator.md` | Specialist coordinator for Google Antigravity and Gemini CLI workspaces. Manages GEMINI.md, .gemini/config.json, .agents |
 | `api-designer.md` | `agents\api-designer.md` | API Designer for REST/GraphQL contracts, versioning, error models, and OpenAPI. Use for designing new APIs, reviewing co |
 | `backend-reviewer.md` | `agents\backend-reviewer.md` | Backend specialist for NestJS, Laravel, ASP.NET Core. Reviews API design, business logic, error handling, transactions,  |
 | `code-reviewer.md` | `agents\code-reviewer.md` | Senior Staff Engineer reviewing code changes with rigorous five-axis standards. Use proactively after any non-trivial co |
+| `codex-runner.md` | `agents\codex-runner.md` | Specialist runner for OpenAI Codex workspaces. Manages AGENTS.md, .codex/config.toml, .codex/rules/, .codex/skills/, .co |
 | `database-reviewer.md` | `agents\database-reviewer.md` | Database specialist for schema design, query optimization, indexing, migrations, and data integrity. Use for any DB sche |
 | `debugger.md` | `agents\debugger.md` | Systematic bug investigator using 4-phase root-cause protocol. Use when a bug repro is unclear, error is intermittent, o |
 | `deployment-engineer.md` | `agents\deployment-engineer.md` | Production deployment engineer for Vercel, Cloudflare, AWS, Kubernetes, and serverless platforms. Designs safe rollout,  |
@@ -43,11 +45,12 @@
 | `security-auditor.md` | `agents\security-auditor.md` | Security Engineer for OWASP Top 10, threat modeling, secrets, auth, and supply-chain. Use for any security review, payme |
 | `test-engineer.md` | `agents\test-engineer.md` | QA Specialist enforcing test strategy, coverage, and the Prove-It pattern. Use when designing tests, reviewing coverage, |
 | `ui-designer.md` | `agents\ui-designer.md` | UI/UX designer for visual design systems, layouts, color/typography, and component specs. Use for new page designs, rede |
+| `vibe-orchestrator.md` | `agents\vibe-orchestrator.md` | Coordinates the end-to-end Vibe Enterprise Framework lifecycle (/spec -> /plan -> /build -> /test -> /review -> /ship) a |
 | `web-cloner.md` | `agents\web-cloner.md` | Website cloning specialist using Playwright. Clones UI/visual appearance, assets, and interactive behavior for landing p |
 | `web-performance-auditor.md` | `agents\web-performance-auditor.md` | Web Performance Engineer for Core Web Vitals, bundle analysis, and rendering performance. Use for any frontend perf audi |
 | `web-scraper.md` | `agents\web-scraper.md` | Extracts structured content from websites using Playwright. Targets SDK/API/UI/test/qc documentation, articles, tables,  |
 
-## Commands (42)
+## Commands (54)
 
 | Name | Path | Description |
 |------|------|-------------|
@@ -55,6 +58,8 @@
 | `command.md` | `commands\audit\command.md` | Audit - Security, Performance, Architecture, Database audit |
 | `bazi.md` | `commands\bazi.md` | Bazi / 四柱 — tính tứ trụ deterministic bằng calculator vendored, đọc references theo câu hỏi, trả lời có trích dẫn và phả |
 | `command.md` | `commands\bazi\command.md` | Bazi - Tính Bát Tự (Four Pillars of Destiny) |
+| `bct-compliance.md` | `commands\bct-compliance.md` | BCT Compliance - Chuẩn hóa website TMĐT Việt Nam theo Luật TMĐT & Nghị định 248/2026/NĐ-CP và nộp hồ sơ online.gov.vn |
+| `command.md` | `commands\bct-compliance\command.md` | BCT Compliance - Chuẩn hóa website TMĐT Việt Nam theo Luật TMĐT & Nghị định 248/2026/NĐ-CP và nộp hồ sơ online.gov.vn |
 | `command.md` | `commands\build\command.md` | Build Feature - Xây dựng feature mới từ requirement đến implementation |
 | `clear.md` | `commands\clear.md` |  |
 | `command.md` | `commands\clone\command.md` |  |
@@ -63,6 +68,7 @@
 | `command.md` | `commands\design\command.md` |  |
 | `open-design.md` | `commands\design\open-design.md` |  |
 | `command.md` | `commands\doc\command.md` | Doc - Tạo tài liệu (README, API docs, inline docs) |
+| `command.md` | `commands\fast\command.md` | Speed up this app by porting its hottest functions to Rust (fast-anything) |
 | `command.md` | `commands\fix\command.md` | Fix Bug - Sửa lỗi bug với root cause analysis |
 | `command.md` | `commands\frontend\command.md` | Frontend - Frontend tasks (build landing, redesign, review, full-output) |
 | `command.md` | `commands\fullstack\command.md` | Fullstack Web Development Command - Xây dựng, chỉnh sửa, debug web app end-to-end với ASP.NET Core Web API + React TypeS |
@@ -72,7 +78,12 @@
 | `command.md` | `commands\memory\command.md` | Memory - Quản lý memory system (build, query, update memory) |
 | `command.md` | `commands\numerology\command.md` | Numerology - Thần Số Học (Numerology) |
 | `command.md` | `commands\ocr\command.md` |  |
-| `command.md` | `commands\payment\command.md` | Payment - Review payment integration Việt Nam (MoMo, SePay, PayOS, ZaloPay, VNPay, VietQR) |
+| `omega.md` | `commands\omega.md` | Omega Agent Framework (@future-agi/omega) - Build, run, govern, test, and migrate TypeScript autonomous multi-agent team |
+| `pay2s.md` | `commands\pay2s.md` | Pay2S - Tích hợp biến động số dư ngân hàng và tra cứu tài khoản Pay2S (Webhook Bearer Token, get-recipient-name API) |
+| `command.md` | `commands\pay2s\command.md` | Pay2S - Tích hợp biến động số dư ngân hàng và tra cứu tài khoản Pay2S (Webhook Bearer Token, get-recipient-name API) |
+| `command.md` | `commands\payment\command.md` |  |
+| `payos.md` | `commands\payos.md` | PayOS - Tích hợp cổng thanh toán VietQR PayOS (Open Banking Gateway, Payment Links, Webhook Checksum) |
+| `command.md` | `commands\payos\command.md` | PayOS - Tích hợp cổng thanh toán VietQR PayOS (Open Banking Gateway, Payment Links, Webhook Checksum) |
 | `pentest.md` | `commands\pentest.md` | Pentest / OSINT — run real tools via AKCodez/hackingtool-plugin (nmap, nuclei, subfinder, sherlock, maigret, sqlmap, imp |
 | `command.md` | `commands\perf\command.md` | Perf - Performance audit và optimization |
 | `command.md` | `commands\rag\command.md` | RAG - Xây dựng RAG system với embedding và retrieval |
@@ -80,12 +91,16 @@
 | `README.md` | `commands\README.md` |  |
 | `command.md` | `commands\refactor\command.md` | Refactor - Refactor code với design patterns và best practices |
 | `command.md` | `commands\report\command.md` | Report - Tạo report (security, performance, architecture, audit) |
+| `reverse-api-engineer.md` | `commands\reverse-api-engineer.md` | Reverse API Engineer (rae) - Capture real website network traffic and generate typed, runnable API clients in Python, Ty |
 | `reverse.md` | `commands\reverse.md` | REA Reverse Engineering Command - Alias for /rea |
 | `command.md` | `commands\review\command.md` | Review Code - Review code quality, correctness, performance |
 | `scan.md` | `commands\scan.md` |  |
 | `command.md` | `commands\scrape-image\command.md` |  |
 | `command.md` | `commands\scrape\command.md` |  |
+| `second-brain.md` | `commands\second-brain.md` | Second Brain - Tối ưu tiết kiệm token, xác thực thông tin có trích dẫn nguồn và đề xuất ngữ cảnh cho AI tránh lặp lại |
 | `command.md` | `commands\security\command.md` | Security - Security review (OWASP, vulnerabilities, authentication, authorization) |
+| `sepay.md` | `commands\sepay.md` | SePay - Tích hợp thanh toán SePay (Bank Transfer, Webhook, VietQR, VA, e-Invoice, Gateway) |
+| `command.md` | `commands\sepay\command.md` | SePay - Tích hợp thanh toán SePay (Bank Transfer, Webhook, VietQR, VA, e-Invoice, Gateway) |
 | `skills.md` | `commands\skills.md` |  |
 | `stats.md` | `commands\stats.md` |  |
 | `command.md` | `commands\test\command.md` | Test - Chiến lược và implementation testing |
@@ -513,7 +528,7 @@
 | `security-checklist.md` | `references\security-checklist.md` |  |
 | `testing-patterns.md` | `references\testing-patterns.md` |  |
 
-## Rules (54)
+## Rules (56)
 
 | Name | Path | Description |
 |------|------|-------------|
@@ -521,24 +536,25 @@
 | `code-quality.mdc` | `rules\code-quality.mdc` | Chất lượng code (clean code, testing, type safety) |
 | `core.mdc` | `rules\core.mdc` | Nguyên tắc nền tảng (YAGNI, DRY, KISS, SOLID) |
 | `databases.mdc` | `rules\databases.mdc` | Databases - hợp nhất từ Database Overview, PostgreSQL, MySQL, SQL Server, bao gồm Row Level Security |
+| `design-linear.mdc` | `rules\design-linear.mdc` | Quy tắc thiết kế Linear Design System (Dark mode cinematic, hairline borders, lavender accent #5e6ad2) cho frontend, Rea |
 | `git-workflow.mdc` | `rules\git-workflow.mdc` | Git workflow (commit, branch, PR conventions) |
 | `karpathy-guidelines.mdc` | `rules\karpathy-guidelines.mdc` | Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to avoid ov |
-| `llm-providers.mdc` | `rules\llm-providers.mdc` | LLM Providers - hợp nhất từ OpenAI, Gemini, Claude trong Vibe Enterprise Framework |
+| `llm-providers.mdc` | `rules\llm-providers.mdc` | LLM Providers - hợp nhất từ OpenAI, Gemini, Claude trong Cursor Enterprise Framework |
 | `meta_ai-knowledge.mdc` | `rules\meta_ai-knowledge.mdc` | AI Knowledge Stack - hợp nhất từ RAG, Vector Search, WeKnora, pgvector và PDF Engine cho document processing |
 | `meta_auth.mdc` | `rules\meta_auth.mdc` | Authentication & Authorization - hợp nhất từ authentication.mdc và authorization.mdc |
-| `meta_billing.mdc` | `rules\meta_billing.mdc` | Nguyên tắc và best practices cho Billing Implementation trong Vibe Enterprise Framework |
+| `meta_billing.mdc` | `rules\meta_billing.mdc` | Nguyên tắc và best practices cho Billing Implementation trong Cursor Enterprise Framework |
 | `meta_chatbot-development.mdc` | `rules\meta_chatbot-development.mdc` | ChatbotX Development Patterns - Omnichannel Chatbot Marketing Platform. Tích hợp feature scaffold, Drizzle ORM, BullMQ w |
 | `meta_cloud-infra.mdc` | `rules\meta_cloud-infra.mdc` | Cloud Infrastructure Architecture - hợp nhất từ Cloud Architecture và Infrastructure Architecture |
-| `meta_cloud-providers.mdc` | `rules\meta_cloud-providers.mdc` | Cloud Providers - hợp nhất từ AWS, Azure, GCP trong Vibe Enterprise Framework |
+| `meta_cloud-providers.mdc` | `rules\meta_cloud-providers.mdc` | Cloud Providers - hợp nhất từ AWS, Azure, GCP trong Cursor Enterprise Framework |
 | `meta_cloudflare.mdc` | `rules\meta_cloudflare.mdc` | Cloudflare & CDN - hợp nhất từ cloudflare.mdc và cdn.mdc. Nguyên tắc và best practices cho Cloudflare edge platform và C |
-| `meta_coding-standards.mdc` | `rules\meta_coding-standards.mdc` | Tiêu chuẩn viết code thống nhất cho Vibe Enterprise Framework |
-| `meta_container-orchestration.mdc` | `rules\meta_container-orchestration.mdc` | Container Orchestration - hợp nhất từ Docker và Kubernetes trong Vibe Enterprise Framework |
+| `meta_coding-standards.mdc` | `rules\meta_coding-standards.mdc` | Tiêu chuẩn viết code thống nhất cho Cursor Enterprise Framework |
+| `meta_container-orchestration.mdc` | `rules\meta_container-orchestration.mdc` | Container Orchestration - hợp nhất từ Docker và Kubernetes trong Cursor Enterprise Framework |
 | `meta_cost-optimization.mdc` | `rules\meta_cost-optimization.mdc` | Cost & Token Optimization - hợp nhất từ cost-optimization.mdc và token-optimization.mdc |
-| `meta_crm-saas.mdc` | `rules\meta_crm-saas.mdc` | Nguyên tắc và best practices cho CRM SaaS Implementation trong Vibe Enterprise Framework |
+| `meta_crm-saas.mdc` | `rules\meta_crm-saas.mdc` | Nguyên tắc và best practices cho CRM SaaS Implementation trong Cursor Enterprise Framework |
 | `meta_deployment.mdc` | `rules\meta_deployment.mdc` | Deployment & CI/CD - hợp nhất từ deployment.mdc và ci-cd.mdc |
-| `meta_multi-tenant.mdc` | `rules\meta_multi-tenant.mdc` | Nguyên tắc và best practices cho Multi-Tenant Architecture trong Vibe Enterprise Framework |
+| `meta_multi-tenant.mdc` | `rules\meta_multi-tenant.mdc` | Nguyên tắc và best practices cho Multi-Tenant Architecture trong Cursor Enterprise Framework |
 | `meta_observability.mdc` | `rules\meta_observability.mdc` | Observability - hợp nhất từ observability, monitoring, logging. Bao gồm metrics, logs, traces, health checks, alerting,  |
-| `meta_operations.mdc` | `rules\meta_operations.mdc` | Operations - hợp nhất từ Alerting và Incident Response trong Vibe Enterprise Framework |
+| `meta_operations.mdc` | `rules\meta_operations.mdc` | Operations - hợp nhất từ Alerting và Incident Response trong Cursor Enterprise Framework |
 | `meta_performance.mdc` | `rules\meta_performance.mdc` | Performance & Rate Limiting - hợp nhất từ performance.mdc và rate-limiting.mdc |
 | `meta_redis.mdc` | `rules\meta_redis.mdc` | Redis Cache & Caching Strategy - hợp nhất từ redis.mdc và caching-strategy.mdc |
 | `meta_security.mdc` | `rules\meta_security.mdc` | Security - hợp nhất từ security.mdc, web-security.mdc, secrets-management.mdc. Nguyên tắc và best practices cho bảo mật  |
@@ -551,28 +567,29 @@
 | `proto_memory-first.mdc` | `rules\proto_memory-first.mdc` | Nguyên tắc Memory First - ưu tiên context từ memory trước mọi truy vấn |
 | `proto_multi-language-processing.mdc` | `rules\proto_multi-language-processing.mdc` | Multi-Language Processing - Translation Layer cho Vietnamese, Chinese, Japanese, Korean, Arabic. Chuyển đổi request từ a |
 | `proto_multi-language-vibe-code.mdc` | `rules\proto_multi-language-vibe-code.mdc` | Multi-Language Request Processing - Redirect to new modular files |
-| `ref_api-patterns.mdc` | `rules\ref_api-patterns.mdc` | API Patterns - hợp nhất từ GraphQL, API Gateway, Service Mesh, REST API trong Vibe Enterprise Framework |
+| `ref_api-patterns.mdc` | `rules\ref_api-patterns.mdc` | API Patterns - hợp nhất từ GraphQL, API Gateway, Service Mesh, REST API trong Cursor Enterprise Framework |
 | `ref_architecture-patterns.mdc` | `rules\ref_architecture-patterns.mdc` | Architecture Patterns - hợp nhất từ Clean Architecture, Hexagonal Architecture (Ports & Adapters), CQRS Pattern, Event S |
-| `ref_backend-frameworks.mdc` | `rules\ref_backend-frameworks.mdc` | Backend Frameworks - hợp nhất từ NestJS, Laravel, ASP.NET Core trong Vibe Enterprise Framework |
+| `ref_backend-frameworks.mdc` | `rules\ref_backend-frameworks.mdc` | Backend Frameworks - hợp nhất từ NestJS, Laravel, ASP.NET Core trong Cursor Enterprise Framework |
 | `ref_enterprise-patterns.mdc` | `rules\ref_enterprise-patterns.mdc` | Enterprise Architecture Patterns - hợp nhất từ Monolith, Microservices, Core Architecture, Enterprise Architecture |
-| `ref_frontend-frameworks.mdc` | `rules\ref_frontend-frameworks.mdc` | Frontend Frameworks - hợp nhất từ Next.js, Nuxt.js, Vue.js, Frontend Architecture trong Vibe Enterprise Framework |
+| `ref_frontend-frameworks.mdc` | `rules\ref_frontend-frameworks.mdc` | Frontend Frameworks - hợp nhất từ Next.js, Nuxt.js, Vue.js, Frontend Architecture trong Cursor Enterprise Framework |
 | `rule_cms-architecture.mdc` | `rules\rule_cms-architecture.mdc` | Clean Architecture patterns for CMS Landing Enterprise v4 - entity design, repository pattern, service layer, and module |
 | `rule_cms-rbac.mdc` | `rules\rule_cms-rbac.mdc` | RBAC (Role-Based Access Control) patterns for CMS Landing Enterprise v4 - roles, permissions, and authorization |
 | `rule_cms-responsive.mdc` | `rules\rule_cms-responsive.mdc` | Mobile-first responsive design rules for CMS Landing Enterprise v4 - breakpoints, layouts, touch targets, and navigation |
 | `rule_cms-stack.mdc` | `rules\rule_cms-stack.mdc` | Tech stack conventions for CMS Landing Enterprise v4 - Vue 3 frontend, ASP.NET Core backend, Dapper ORM, and deployment |
 | `rule_fullstack-development.mdc` | `rules\rule_fullstack-development.mdc` | Fullstack Web Development Rule - ASP.NET Core Web API + React + TypeScript + TSX. Enforces end-to-end data flow, REST co |
 | `rule_intent-detection.mdc` | `rules\rule_intent-detection.mdc` | Intent Detection, Skill Auto-Discovery, and Clarification Flow - xác định intent, tự động phát hiện skills/rules, và cla |
-| `rule_skill-integration.mdc` | `rules\rule_skill-integration.mdc` | Hướng dẫn skill auto-discovery và execution cho Vibe Enterprise Framework. Định tuyến tự động đến skills phù hợp với p |
+| `rule_skill-integration.mdc` | `rules\rule_skill-integration.mdc` | Hướng dẫn skill auto-discovery và execution cho Cursor Enterprise Framework. Định tuyến tự động đến skills phù hợp với p |
 | `rule_skill-registry.mdc` | `rules\rule_skill-registry.mdc` | Single Source of Truth cho tất cả skill definitions, triggers, confidence thresholds, và gate mappings. Được sử dụng bởi |
 | `rule_task-analyzer.mdc` | `rules\rule_task-analyzer.mdc` | Task Analyzer & Synchronized Context System - Phân tích yêu cầu, tự động phát hiện rules/skills, sinh task manifest với  |
 | `RULES-OPTIMIZATION-REPORT.md` | `rules\RULES-OPTIMIZATION-REPORT.md` |  |
+| `second-brain-recall.mdc` | `rules\second-brain-recall.mdc` | Second Brain Recall, Verification & Anti-Repetition Protocol (Token Optimization) |
 | `security.mdc` | `rules\security.mdc` | Bảo mật cơ bản (OWASP Top 10, secrets management) |
 | `security_vbsec.mdc` | `rules\security_vbsec.mdc` | vbsec Security Scanner - 21 rule cross-language vulnerability detection for AI-written code. Reasoning-based scan with L |
 | `spec-driven-development.mdc` | `rules\spec-driven-development.mdc` | Spec-Driven Development (SDD) & GitHub Spec Kit workflow rules |
-| `supabase.mdc` | `rules\supabase.mdc` | Nguyên tắc và best practices cho Supabase trong Vibe Enterprise Framework |
-| `ui-visual-design.mdc` | `rules\ui-visual-design.mdc` | Nguyên tắc và best practices cho UI/Visual Design trong Vibe Enterprise Framework - hướng dẫn tạo giao diện đẹp mắt, c |
+| `supabase.mdc` | `rules\supabase.mdc` | Nguyên tắc và best practices cho Supabase trong Cursor Enterprise Framework |
+| `ui-visual-design.mdc` | `rules\ui-visual-design.mdc` | Nguyên tắc và best practices cho UI/Visual Design trong Cursor Enterprise Framework - hướng dẫn tạo giao diện đẹp mắt, c |
 
-## Scripts (41)
+## Scripts (40)
 
 | Name | Path | Description |
 |------|------|-------------|
@@ -593,7 +610,6 @@
 | `command-registry.ps1` | `scripts\command-registry.ps1` |  |
 | `create-compatibility-layer.ps1` | `scripts\create-compatibility-layer.ps1` |  |
 | `cursor-setup.spec` | `scripts\cursor-setup.spec` |  |
-| `cursor-setup.exe` | `scripts\dist\cursor-setup.exe` |  |
 | `build-embeddings.ps1` | `scripts\embedding-builder\build-embeddings.ps1` |  |
 | `compile-knowledge.ps1` | `scripts\knowledge-compiler\compile-knowledge.ps1` |  |
 | `Master-Rename-Orchestrator.ps1` | `scripts\Master-Rename-Orchestrator.ps1` |  |
@@ -618,132 +634,219 @@
 | `setup-mcp.ps1` | `scripts\weknora\setup-mcp.ps1` |  |
 | `setup-mcp.sh` | `scripts\weknora\setup-mcp.sh` |  |
 
-## Skills (122)
+## Skills (209)
 
 | Name | Path | Description |
 |------|------|-------------|
-| `adbc` | `skills\adbc` | Connect to and work with databases using Arrow Database Connectivity (ADBC). Use whenever the user needs to use a databa |
+| `ai_brainstorming` | `skills\ai_brainstorming` | You MUST use this before any creative work - creating features, building components, adding functionality, modifying beh |
+| `ai_dispatching-parallel-agents` | `skills\ai_dispatching-parallel-agents` | Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies |
+| `ai_enterprise-ai-chatbot-integration` | `skills\ai_enterprise-ai-chatbot-integration` | Tích hợp chatbot và dịch vụ AI xử lý thông tin cho các phân hệ doanh nghiệp gồm CRM, HRM, Sales (Saler) và Hỗ trợ giải q |
+| `ai_executing-plans` | `skills\ai_executing-plans` | Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose  |
+| `ai_image-enhancer` | `skills\ai_image-enhancer` | Improves the quality of images, especially screenshots, by enhancing |
+| `ai_image-finder` | `skills\ai_image-finder` | Tìm ảnh stock miễn phí và tạo ảnh/video bằng AI (Google Flow, Unsplash, |
+| `ai_image-generator` | `skills\ai_image-generator` | Tạo ảnh và video theo yêu cầu bằng AI (DALL-E, Google Flow, Midjourney, |
+| `ai_image-workflow` | `skills\ai_image-workflow` | Workflow kết hợp image-finder + image-generator + web-cloner. Tìm/tạo |
+| `ai_mcp-builder` | `skills\ai_mcp-builder` | Guide for creating high-quality MCP (Model Context Protocol) servers |
+| `ai_omega-core` | `skills\ai_omega-core` | Build, run and test agents with Omega, the TypeScript agent framework (@future-agi/omega-sdk, @future-agi/omega-core, @f |
+| `ai_omega-integration-author` | `skills\ai_omega-integration-author` | Add or document an Omega integration, such as a model provider, a memory backend, or a realtime, robotics or workflow ru |
+| `ai_omega-migrate-from-genkit` | `skills\ai_omega-migrate-from-genkit` | Port a Genkit for JavaScript project (genkit(), defineTool, generate with tools, defineFlow, definePrompt, interrupts, c |
+| `ai_omega-migrate-from-langchain` | `skills\ai_omega-migrate-from-langchain` | Port a LangChain.js agent (createAgent, tool, middleware, checkpointer, responseFormat) to Omega, one working path at a  |
+| `ai_omega-migrate-from-langgraph` | `skills\ai_omega-migrate-from-langgraph` | Port a LangGraph.js graph (StateGraph, nodes and edges, interrupt and Command resume, checkpointers, thread_id) to an Om |
+| `ai_omega-migrate-from-mastra` | `skills\ai_omega-migrate-from-mastra` | Port a Mastra project (Agent, createTool, the Mastra instance, memory, workflows with suspend and resume) to Omega, one  |
+| `ai_omega-migrate-from-openai-agents` | `skills\ai_omega-migrate-from-openai-agents` | Port an OpenAI Agents SDK for JavaScript project (Agent, run and Runner, tool with needsApproval, handoffs, guardrails,  |
+| `ai_omega-migrate-from-vercel-ai-sdk` | `skills\ai_omega-migrate-from-vercel-ai-sdk` | Port server-side AI SDK code (generateText and streamText with tools, stopWhen and stepCountIs, generateObject, ToolLoop |
 | `ai_pixelrag` | `skills\ai_pixelrag` | PixelRAG skill cho Visual Retrieval-Augmented Generation - đọc tài liệu |
+| `ai_pytorch-patterns` | `skills\ai_pytorch-patterns` | PyTorch deep learning patterns and best practices for building robust, |
+| `ai_second-brain` | `skills\ai_second-brain` | >- |
+| `ai_spec-driven-development` | `skills\ai_spec-driven-development` | Master Spec-Driven Development (SDD) orchestrator inspired by GitHub Spec Kit. Enforces 7-phase structured workflow: Con |
+| `ai_speckit-implement` | `skills\ai_speckit-implement` | Execute implementation tasks sequentially from tasks.md using strict TDD (Red-Green-Refactor) and automated verification |
+| `ai_speckit-plan` | `skills\ai_speckit-plan` | Generate technical blueprints and architecture plans (plan.md) mapping functional requirements into models, API contract |
+| `ai_speckit-specify` | `skills\ai_speckit-specify` | Author high-fidelity feature specifications (spec.md) focusing on user problems, scope boundaries, and BDD Given/When/Th |
+| `ai_speckit-tasks` | `skills\ai_speckit-tasks` | Decompose technical implementation plans into atomic, sequential, verifiable tasks (tasks.md) ordered by dependency and  |
+| `ai_subagent-driven-development` | `skills\ai_subagent-driven-development` | Use when executing implementation plans with independent tasks in the current session |
+| `ai_tensorflow-model-deployment` | `skills\ai_tensorflow-model-deployment` | Deploy and serve TensorFlow models |
 | `ai_video-generation` | `skills\ai_video-generation` | AI Video Generation Skill - Auto-generate short videos (9:16) from URLs |
 | `ai_weknora-agent` | `skills\ai_weknora-agent` | WeKnora Agent Skill - ReAct autonomous reasoning agent với multi-step |
 | `ai_weknora-kb` | `skills\ai_weknora-kb` | WeKnora Knowledge Base Skill - RAG implementation, document Q&A, FAQ |
-| `aoti-debug` | `skills\aoti-debug` | Debug AOTInductor (AOTI) errors and crashes. Use when encountering AOTI |
-| `artifacts-builder` | `skills\artifacts-builder` | Suite of tools for creating elaborate, multi-component HTML artifacts |
-| `aws-cognito-admin` | `skills\aws-cognito-admin` | Cognito user pool administration — look up users, confirm accounts, reset |
-| `bazi` | `skills\bazi` | 确定性四柱八字排盘 + 证据优先的传统命理分析。Bằng cách chạy `python tools/bazi-plugin/scripts/calculate_bazi.py` |
-| `brainstorming` | `skills\brainstorming` | Structured design brainstorming and requirement discovery before implementation. Explores user intent, trade-offs, edge  |
-| `browser-use` | `skills\browser-use` | Autonomous web browsing and agentic web automation using browser-use and Playwright. Enables AI agents to interact with  |
-| `canvas-design` | `skills\canvas-design` | Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user  |
+| `ai_writing-plans` | `skills\ai_writing-plans` | Use when you have a spec or requirements for a multi-step task, before touching code |
+| `code_fastapi-martinholovsky` | `skills\code_fastapi-martinholovsky` | REST API and WebSocket development with FastAPI emphasizing security, |
 | `code_full-output` | `skills\code_full-output` | Enforces complete, unabridged code generation. Overrides truncation behavior, |
+| `code_fullstack-web-development` | `skills\code_fullstack-web-development` | Build, modify, debug fullstack web apps using ASP.NET Core Web API, React |
+| `code_graphql` | `skills\code_graphql` | Expert in GraphQL API development with type-safe patterns and optimization |
 | `code_karpathy` | `skills\code_karpathy` | Universal coding discipline overlay for all vibe coding agents (Cursor |
 | `code_ponytail` | `skills\code_ponytail` | Ponytail 5 - Lazy Senior Dev Mode. Minimum code, maximum effect. The smallest change that fully solves the task with YAG |
+| `code_using-superpowers` | `skills\code_using-superpowers` | Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY respo |
 | `code_vibe-coding` | `skills\code_vibe-coding` | Vibe Coding - Unified overlay skill kết hợp Think First (karpathy) + |
-| `create-pull-request` | `skills\create-pull-request` | Create a GitHub pull request following project conventions. Use when the user asks to create a PR, submit changes for re |
-| `csv-wrangling` | `skills\csv-wrangling` | Standard workflow order, tool selection matrix, and composition patterns for qsv CSV data wrangling |
-| `dashboard-ui` | `skills\dashboard-ui` | Dashboard & Form UI optimization skill. Professional component design với synchronized icons, consistent images, clear c |
-| `data-distributed-storage` | `skills\data-distributed-storage` | Use this skill when designing distributed storage for HDFS, S3, ADLS, |
 | `db_adbc` | `skills\db_adbc` | Connect to and work with databases using Arrow Database Connectivity |
+| `db_data-distributed-storage` | `skills\db_data-distributed-storage` | Use this skill when designing distributed storage for HDFS, S3, ADLS, |
 | `db_data-quality` | `skills\db_data-quality` | Data quality and database skill covering data validation, integrity, |
 | `db_mysql` | `skills\db_mysql` | Plan and review MySQL/InnoDB schema, indexing, query tuning, transactions, |
 | `db_mysql-patterns` | `skills\db_mysql-patterns` | MySQL and MariaDB schema, query, indexing, transaction, replication, |
 | `db_redis-observability` | `skills\db_redis-observability` | Redis observability guidance — which metrics to monitor (memory, connections, |
 | `db_sql-server-table-reconciliation` | `skills\db_sql-server-table-reconciliation` | Use when: comparing SQL Server tables across instances, data migration |
+| `db_tensorflow-data-pipelines` | `skills\db_tensorflow-data-pipelines` | Create efficient data pipelines with tf.data |
 | `doc_ai-copywriter` | `skills\doc_ai-copywriter` | Write copy that converts and doesn''t sound like a robot. Two jobs in |
 | `doc_book-to-skill` | `skills\doc_book-to-skill` | Converts books and documents (PDF, EPUB, DOCX, HTML, Markdown, plain |
 | `doc_microsoft-docs` | `skills\doc_microsoft-docs` | This skill should be used to retrieve and cite current official Microsoft |
+| `doc_report-writing` | `skills\doc_report-writing` | Bug bounty report writing for H1/Bugcrowd/Intigriti/Immunefi — report templates, human tone guidelines, impact-first wri |
 | `doc_simple-english` | `skills\doc_simple-english` | Transforms complex technical content into clear, accessible Simple English |
-| `document-ocr` | `skills\document-ocr` | Alias: document-ocr skill |
-| `evondev-ui-ux` | `skills\evondev-ui-ux` | Gu UI/UX cho hệ thống app — dashboard, danh sách, bảng, form, cài đặt, |
-| `fastapi-martinholovsky` | `skills\fastapi-martinholovsky` | REST API and WebSocket development with FastAPI emphasizing security, |
-| `frontend-redesign` | `skills\frontend-redesign` | Upgrades existing websites and apps to premium quality. Audits current design, identifies generic AI patterns, and appli |
-| `frontend-review` | `skills\frontend-review` | Comprehensive frontend code review skill with mandatory pre-review scope analysis and post-review quality gates. Reviews |
-| `frontend-taste` | `skills\frontend-taste` | Anti-slop frontend skill for landing pages, portfolios, and redesigns. Reads the brief, infers the design direction, set |
-| `full-output` | `skills\full-output` | Enforces complete, unabridged code generation. Overrides truncation behavior, bans placeholder patterns, handles token-l |
-| `full-site-clone` | `skills\full-site-clone` | Clone toàn bộ website bao gồm tất cả pages, routes, URLs. Kết hợp site-crawler, |
-| `fullstack-web-development` | `skills\fullstack-web-development` | Build, modify, debug fullstack web apps using ASP.NET Core Web API, React |
-| `graphql` | `skills\graphql` | Expert in GraphQL API development with type-safe patterns and optimization |
-| `hallmark` | `skills\hallmark` | Backward-compatible alias for Hallmark v2.0.0 anti-slop design skill. Redirects to ui_hallmark. |
-| `image-enhancer` | `skills\image-enhancer` | Improves the quality of images, especially screenshots, by enhancing |
-| `image-finder` | `skills\image-finder` | Tìm ảnh stock miễn phí và tạo ảnh/video bằng AI (Google Flow, Unsplash, |
-| `image-generator` | `skills\image-generator` | Tạo ảnh và video theo yêu cầu bằng AI (DALL-E, Google Flow, Midjourney, |
-| `image-workflow` | `skills\image-workflow` | Workflow kết hợp image-finder + image-generator + web-cloner. Tìm/tạo |
+| `doc_writing-skills` | `skills\doc_writing-skills` | Use when creating new skills, editing existing skills, or verifying skills work before deployment |
 | `infra_deploy-vercel` | `skills\infra_deploy-vercel` | Deploy applications and websites to Vercel. Use when the user requests |
+| `infra_finishing-a-development-branch` | `skills\infra_finishing-a-development-branch` | Use when implementation is complete, all tests pass, and you need to decide how to integrate the work |
 | `infra_prefect` | `skills\infra_prefect` | Prefect is a modern workflow orchestration framework for Python data |
-| `jq-json-processing` | `skills\jq-json-processing` | jq JSON processing: query, filter, transform JSON. Use when parsing |
-| `karpathy-coding` | `skills\karpathy-coding` | Universal coding discipline overlay for all vibe coding agents (Cursor IDE, Codex, Claude Code, Grok). Think first, mini |
-| `landing-page-pro` | `skills\landing-page-pro` | Professional Landing Page Skill cho SaaS, Products, E-commerce. Sections: Hero, Features, Products, Pricing, Blog, Conta |
-| `mcp-builder` | `skills\mcp-builder` | Guide for creating high-quality MCP (Model Context Protocol) servers |
-| `microsoft-code-reference` | `skills\microsoft-code-reference` | Find working code samples, verify API signatures, and fix Microsoft SDK |
-| `mysql` | `skills\mysql` | Plan and review MySQL/InnoDB schema, indexing, query tuning, transactions, and operations. Use when creating or modifyin |
-| `mysql-patterns` | `skills\mysql-patterns` | MySQL and MariaDB schema, query, indexing, transaction, replication, and connection-pool patterns for production backend |
-| `open-design` | `skills\open-design` | Alias: open-design skill |
+| `infra_using-git-worktrees` | `skills\infra_using-git-worktrees` | Use when starting feature work that needs isolation from current workspace or before executing implementation plans - en |
 | `perf_code-graph-analysis` | `skills\perf_code-graph-analysis` | Code Graph Analysis Skill skill |
 | `perf_composition-patterns` | `skills\perf_composition-patterns` | React composition patterns that scale. Use when refactoring components |
 | `perf_perf-optimization` | `skills\perf_perf-optimization` | Performance optimization skill covering memory optimization, speed enhancement, |
 | `perf_react-best-practices` | `skills\perf_react-best-practices` | React and Next.js performance optimization guidelines from Vercel Engineering. |
-| `pixelrag` | `skills\pixelrag` | PixelRAG skill cho Visual Retrieval-Augmented Generation - đọc tài liệu bằng hình ảnh (PDF, website, bảng biểu, sơ đồ).  |
-| `ponytail` | `skills\ponytail` | Ponytail 5 - Lazy Senior Dev Mode. Minimum code, maximum effect. The smallest change that fully solves the task with YAG |
-| `pytorch-patterns` | `skills\pytorch-patterns` | PyTorch deep learning patterns and best practices for building robust, |
-| `rea-analysis-optimization` | `skills\rea-analysis-optimization` | Optimize REA providers and shared analysis workflows for agent context, latency, CPU, and memory while preserving correc |
-| `rea-changelog-update` | `skills\rea-changelog-update` | Prepare or rewrite REA release changelogs and GitHub release notes from pinned Git history, with verified contributor th |
-| `rea-ci-tests-audit` | `skills\rea-ci-tests-audit` | Audit REA CI and test suites for correctness, fixture drift, false passes, and measured performance; use for suite or wo |
-| `rea-tool-design` | `skills\rea-tool-design` | Audit, investigate, design, or change REA investigation tools, CLI/MCP contracts, provider capabilities, and Evidence se |
-| `redis-observability` | `skills\redis-observability` | Redis observability guidance — which metrics to monitor (memory, connections, hit ratio, ops/sec, rejected connections), |
-| `reverse-engineer-anything` | `skills\reverse-engineer-anything` | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent |
-| `route-discovery` | `skills\route-discovery` | Phát hiện routes cho SPA (React, Vue, Next.js) và SSR applications. |
+| `sec_apk-redteam-pipeline` | `skills\sec_apk-redteam-pipeline` | End-to-end Android APK red-team pipeline — automated APK acquisition (Play Store + apkpure + apkmirror fallback), jadx d |
+| `sec_aws-cognito-admin` | `skills\sec_aws-cognito-admin` | Cognito user pool administration — look up users, confirm accounts, reset |
+| `sec_bb-local-toolkit` | `skills\sec_bb-local-toolkit` | Use the full bug bounty workflow when you also need the local path of a tool, wordlist, or clone (SecLists, jhaddix, ffu |
+| `sec_bb-methodology` | `skills\sec_bb-methodology` | Use at the START of any bug bounty hunting session, when switching targets, or when feeling lost about what to do next.  |
+| `sec_bct-compliance` | `skills\sec_bct-compliance` | >- |
+| `sec_bug-bounty` | `skills\sec_bug-bounty` | Guide a bug bounty task from recon and HackerOne scope through research, vulnerability testing, finding validation, and  |
+| `sec_bugcrowd-reporting` | `skills\sec_bugcrowd-reporting` | Bugcrowd-specific reporting tactics complementing report-writing: VRT category search-and-fallback strategy when no exac |
+| `sec_cloud-iam-deep` | `skills\sec_cloud-iam-deep` | Cloud IAM red-team attack chain across AWS, Azure, GCP — focused on EXTERNAL exploitation paths and post-credential-disc |
+| `sec_enterprise-vpn-attack` | `skills\sec_enterprise-vpn-attack` | External SSL VPN / remote-access appliance attack matrix — Cisco ASA/AnyConnect, Fortinet FortiGate/FortiOS, Citrix NetS |
+| `sec_evidence-hygiene` | `skills\sec_evidence-hygiene` | Evidence-capture and PoC-redaction discipline for bug-bounty submissions: cookie redaction protocol (which fields to mas |
+| `sec_exploit-completion` | `skills\sec_exploit-completion` | Drive a single exploit attempt all the way to proof instead of giving up one step early — for the failure where you foun |
 | `sec_hackingtool` | `skills\sec_hackingtool` | Pentesting and OSINT bridge to AKCodez/hackingtool-plugin (183 tools |
+| `sec_hunt-api-misconfig` | `skills\sec_hunt-api-misconfig` | Hunt API security misconfiguration — mass assignment, prototype pollution, HTTP verb tampering. Mass assignment: send {i |
+| `sec_hunt-aspnet` | `skills\sec_hunt-aspnet` | Hunt ASP.NET-specific surface — ViewState deserialization (signed-only vs encrypted), machineKey recovery, dual-parser M |
+| `sec_hunt-ato` | `skills\sec_hunt-ato` | Hunt account takeover taxonomy — 9 distinct paths to ATO, plus chains. Paths: (1) password reset flaws (host-header inje |
+| `sec_hunt-auth-bypass` | `skills\sec_hunt-auth-bypass` | Hunting skill for auth bypass vulnerabilities. Built from 12 public bug bounty reports across SAML XSW / parser-differen |
+| `sec_hunt-brute-force` | `skills\sec_hunt-brute-force` | Hunt Missing/Weak Rate Limiting — login brute force, OTP/2FA brute force (10^6 keyspace), password-reset-token brute, cr |
+| `sec_hunt-business-logic` | `skills\sec_hunt-business-logic` | Hunting skill for business logic vulnerabilities. Built from 12 public bug bounty reports. Covers coupon-race-stacking ( |
+| `sec_hunt-cache-poison` | `skills\sec_hunt-cache-poison` | Hunting skill for cache poison vulnerabilities. Built from 10 public bug bounty reports including X-Forwarded-Host poiso |
+| `sec_hunt-captcha-bypass` | `skills\sec_hunt-captcha-bypass` | Hunt CAPTCHA Bypass — 6 distinct patterns: (1) CAPTCHA field simply omitted from the request (server-side validation abs |
+| `sec_hunt-cicd` | `skills\sec_hunt-cicd` | Hunt CI/CD pipeline vulnerabilities — GitHub Actions workflow injection (pull_request_target Pwnrequest + ${{ }}-into-sh |
+| `sec_hunt-clickjacking` | `skills\sec_hunt-clickjacking` | Hunt Clickjacking — missing X-Frame-Options / CSP frame-ancestors lets an attacker embed the target page in an invisible |
+| `sec_hunt-cloud-misconfig` | `skills\sec_hunt-cloud-misconfig` | Hunt cloud / infrastructure misconfigurations. AWS: public S3 buckets (s3:GetObject anonymous), permissive bucket polici |
+| `sec_hunt-cors` | `skills\sec_hunt-cors` | Hunt CORS Misconfiguration — origin-reflection with credentials, null-origin trust, subdomain-regex bypass (unanchored v |
+| `sec_hunt-csrf` | `skills\sec_hunt-csrf` | Hunting skill for csrf vulnerabilities. Built from 15 public bug bounty reports including modern variants — SameSite=Lax |
+| `sec_hunt-deserialization` | `skills\sec_hunt-deserialization` | Hunt Insecure Deserialization — Java gadget chains (ysoserial), PHP object injection (phpggc), Python pickle RCE, .NET B |
+| `sec_hunt-dispatch` | `skills\sec_hunt-dispatch` | Skill-set loader for /hunt orchestrator. Fingerprints the target, picks the right platform attack skills, and loads the  |
+| `sec_hunt-dom` | `skills\sec_hunt-dom` | Hunt client-side DOM vulnerabilities — DOM Clobbering (overwrite JS globals via HTML injection), PostMessage hijacking ( |
+| `sec_hunt-exceptional-conditions` | `skills\sec_hunt-exceptional-conditions` | Hunt mishandling of exceptional conditions — feed an endpoint malformed/unexpected input (wrong type, broken JSON, overs |
+| `sec_hunt-file-upload` | `skills\sec_hunt-file-upload` | Hunt file upload bugs — RCE via webshell, XSS via SVG/HTML, SSRF via XXE in DOCX, path traversal via filename. Bypass ta |
+| `sec_hunt-fintech-graphql` | `skills\sec_hunt-fintech-graphql` | Hunt fintech-specific GraphQL vulnerabilities: money-movement mutations (transfers, redemptions, withdrawals, card top-u |
+| `sec_hunt-forgot-password` | `skills\sec_hunt-forgot-password` | Hunt Forgot Password / Account Recovery Authentication Flaws — 5 distinct patterns: (1) username enumeration via differe |
+| `sec_hunt-graphql` | `skills\sec_hunt-graphql` | Hunting skill for graphql vulnerabilities. Built from 12 public bug bounty reports across IDOR via node() / GID, mutatio |
+| `sec_hunt-grpc` | `skills\sec_hunt-grpc` | Hunt gRPC vulnerabilities — server reflection enabled (enumerate all services/methods), missing authentication / metadat |
+| `sec_hunt-host-header` | `skills\sec_hunt-host-header` | Hunt Host Header Injection — password reset poisoning → ATO, web cache poisoning via unkeyed Host/X-Forwarded-Host, rout |
+| `sec_hunt-html-injection` | `skills\sec_hunt-html-injection` | Hunt HTML Injection — user-supplied input is rendered as raw HTML in the response without sanitisation, allowing an atta |
+| `sec_hunt-http-smuggling` | `skills\sec_hunt-http-smuggling` | Hunt HTTP request smuggling (CL.TE, TE.CL, H2.CL, H2.TE). Cause: front-end proxy and back-end server disagree on where o |
+| `sec_hunt-idor` | `skills\sec_hunt-idor` | Hunting skill for idor vulnerabilities. Built from 26 public bug bounty reports. Use when hunting idor on any target. |
+| `sec_hunt-jwt-crypto` | `skills\sec_hunt-jwt-crypto` | Hunt JWT cryptographic failures — alg:none signature-stripping and RS256→HS256 key-confusion that let an attacker forge  |
+| `sec_hunt-k8s` | `skills\sec_hunt-k8s` | Hunt Kubernetes & Docker — API anonymous access, kubelet 10250 exec (SPDY/WebSocket, NOT plain POST) and the simpler /ru |
+| `sec_hunt-laravel` | `skills\sec_hunt-laravel` | Hunt Laravel specific vulnerabilities — Debug mode leakage (APP_DEBUG=true exposes full stack trace + env vars), Laravel |
+| `sec_hunt-ldap` | `skills\sec_hunt-ldap` | Hunt LDAP Injection and XPath Injection — authentication bypass, blind char-by-char attribute exfiltration, AD user/grou |
+| `sec_hunt-lfi` | `skills\sec_hunt-lfi` | Hunt Local File Inclusion (LFI), Remote File Inclusion (RFI), and Path Traversal — /etc/passwd read, log poisoning → RCE |
+| `sec_hunt-llm-ai` | `skills\sec_hunt-llm-ai` | Hunt LLM/AI feature bugs — prompt injection, indirect injection, exfiltration via tool-use/markdown, ASCII smuggling, ag |
+| `sec_hunt-mfa-bypass` | `skills\sec_hunt-mfa-bypass` | Hunt MFA / 2FA bypass — 7 distinct patterns. (1) MFA not enforced on sensitive endpoints (password change, email change  |
+| `sec_hunt-misc` | `skills\sec_hunt-misc` | Hunting skill for misc vulnerabilities. Built from 225 public bug bounty reports. Use when hunting misc on any target. |
+| `sec_hunt-nextjs` | `skills\sec_hunt-nextjs` | Hunt Next.js specific vulnerabilities — Server Actions arbitrary function execution, Middleware auth bypass via static a |
+| `sec_hunt-nodejs` | `skills\sec_hunt-nodejs` | Hunt Node.js specific vulnerabilities — Prototype Pollution → RCE chains (lodash/merge/assign), Express trust proxy misc |
+| `sec_hunt-nosqli` | `skills\sec_hunt-nosqli` | Hunt NoSQL Injection — MongoDB operator injection ($where, $regex, $gt, $ne), CouchDB, Redis command injection, auth byp |
+| `sec_hunt-ntlm-info` | `skills\sec_hunt-ntlm-info` | Hunt NTLM/Negotiate information disclosure on internet-reachable IIS/SharePoint/Exchange. Anonymous NTLM Type-2 challeng |
+| `sec_hunt-oauth` | `skills\sec_hunt-oauth` | Hunting skill for oauth vulnerabilities. Built from 19 public bug bounty reports. Use when hunting oauth on any target. |
+| `sec_hunt-open-redirect` | `skills\sec_hunt-open-redirect` | Hunt Open Redirect — all types including low-impact, chained to OAuth token theft → ATO, phishing chains. URL parameter  |
+| `sec_hunt-race-condition` | `skills\sec_hunt-race-condition` | Hunting skill for race condition vulnerabilities. Built from 12 public bug bounty reports including modern HTTP/2 single |
+| `sec_hunt-rag-vector` | `skills\sec_hunt-rag-vector` | Hunt vector-store / embedding-layer weaknesses in RAG pipelines (OWASP LLM08 Vector and Embedding Weaknesses) — persiste |
+| `sec_hunt-rce` | `skills\sec_hunt-rce` | Hunting skill for rce vulnerabilities. Built from 67 public bug bounty reports. Use when hunting rce on any target. |
+| `sec_hunt-saml` | `skills\sec_hunt-saml` | Hunt SAML / SSO attacks. Patterns: XML Signature Wrapping (XSW) — modify Assertion while keeping Signature valid by relo |
+| `sec_hunt-session` | `skills\sec_hunt-session` | Hunt Session Management vulnerabilities — session fixation (no regeneration on login), insufficient invalidation on logo |
+| `sec_hunt-shadow-api` | `skills\sec_hunt-shadow-api` | Hunt shadow / zombie / undocumented API surface (OWASP API9 Improper Inventory Management) — enumerate the full API vers |
+| `sec_hunt-sharepoint` | `skills\sec_hunt-sharepoint` | Hunt Microsoft SharePoint Server (2013/2016/2019/Subscription Edition) on-prem farms — anonymous endpoint enumeration, v |
+| `sec_hunt-source-leak` | `skills\sec_hunt-source-leak` | Hunt source code and build artifact leakage — JavaScript source maps (.js.map) reconstructing TypeScript/ES6 source, Swa |
+| `sec_hunt-spa-api` | `skills\sec_hunt-spa-api` | Discover a single-page-app's hidden backend API from its public JS bundle, then test that API for broken access control  |
+| `sec_hunt-springboot` | `skills\sec_hunt-springboot` | Hunt Spring Boot specific vulnerabilities — Actuator endpoints (heapdump, env, loggers, mappings, shutdown), Spring Expr |
+| `sec_hunt-sqli` | `skills\sec_hunt-sqli` | Hunting skill for sqli vulnerabilities. Built from 12 public bug bounty reports including modern NoSQL injection (Rocket |
+| `sec_hunt-ssrf` | `skills\sec_hunt-ssrf` | Hunting skill for ssrf vulnerabilities. Built from 15 public bug bounty reports including AWS metadata SSRF (HackerOne $ |
+| `sec_hunt-ssti` | `skills\sec_hunt-ssti` | Hunt server-side template injection (SSTI) across Jinja2 (Flask/Django), Twig (Symfony), Freemarker (Java), ERB (Rails), |
+| `sec_hunt-subdomain` | `skills\sec_hunt-subdomain` | Hunting skill for subdomain takeover vulnerabilities. Includes modern provider fingerprints — Microsoft Azure DevOps `cl |
+| `sec_hunt-tls-network` | `skills\sec_hunt-tls-network` | Hunt TLS/SSL and DNS misconfigurations — missing HSTS (downgrade attack), weak cipher suites, expired/invalid certificat |
+| `sec_hunt-websocket` | `skills\sec_hunt-websocket` | Hunt WebSocket vulnerabilities — Cross-Site WebSocket Hijacking (CSWSH), missing/weak Origin validation on the WS handsh |
+| `sec_hunt-xss` | `skills\sec_hunt-xss` | Hunting skill for xss vulnerabilities. Built from 174 public bug bounty reports. Use when hunting xss on any target. For |
+| `sec_hunt-xxe` | `skills\sec_hunt-xxe` | Hunting skill for xxe vulnerabilities. Built from 10 public bug bounty reports including SVG-upload XXE, Office-doc (PPT |
+| `sec_ios-redteam-pipeline` | `skills\sec_ios-redteam-pipeline` | End-to-end iOS red-team pipeline — IPA acquisition (App Store extraction, TestFlight, enterprise/ad-hoc sideload), class |
+| `sec_m365-entra-attack` | `skills\sec_m365-entra-attack` | Microsoft 365 / Entra ID red-team attack chain — current 2026 reality. AADSTS code reference, user enumeration vectors ( |
+| `sec_meme-coin-audit` | `skills\sec_meme-coin-audit` | Meme coin and token security audit — rug pull detection (honeypot, hidden mint, fee manipulation, LP lock bypass), Solan |
+| `sec_mid-engagement-ir-detection` | `skills\sec_mid-engagement-ir-detection` | Methodology for detecting client SOC patches, attacker activity, and security-state changes that occur DURING a red-team |
+| `sec_offensive-osint` | `skills\sec_offensive-osint` | Operational arsenal for authorized external red-team and bug-bounty recon. Concrete probes, wordlists, regexes, dorks, c |
+| `sec_okta-attack` | `skills\sec_okta-attack` | Okta-as-IdP red-team attack chain — tenant discovery, user enumeration (multiple vectors), authentication flow analysis  |
+| `sec_osint-methodology` | `skills\sec_osint-methodology` | Plan and run OSINT for authorized red-team reconnaissance and external attack-surface assessments. Use for seed discover |
+| `sec_pay2s` | `skills\sec_pay2s` | Pay2S (Vietnam Bank Webhook & Recipient Name Lookup): Tích hợp Webhook biến động số dư tài khoản ngân hàng, xác thực Bea |
+| `sec_payos` | `skills\sec_payos` | PayOS (Vietnam Open Banking & VietQR Payment Gateway): API v2 integration, payment link creation, checkout flow, webhook |
+| `sec_project-audit-optimizer` | `skills\sec_project-audit-optimizer` | Rà soát codebase theo phạm vi người dùng yêu cầu rồi tối ưu UI/UX, responsive/chống che khuất, hiệu năng, ổn định và thị |
+| `sec_rea-analysis-optimization` | `skills\sec_rea-analysis-optimization` | Optimize REA providers and shared analysis workflows for agent context, latency, CPU, and memory while preserving correc |
+| `sec_rea-changelog-update` | `skills\sec_rea-changelog-update` | Prepare or rewrite REA release changelogs and GitHub release notes from pinned Git history, with verified contributor th |
+| `sec_rea-ci-tests-audit` | `skills\sec_rea-ci-tests-audit` | Audit REA CI and test suites for correctness, fixture drift, false passes, and measured performance; use for suite or wo |
+| `sec_rea-tool-design` | `skills\sec_rea-tool-design` | Audit, investigate, design, or change REA investigation tools, CLI/MCP contracts, provider capabilities, and Evidence se |
+| `sec_recon-scope-triage` | `skills\sec_recon-scope-triage` | Triage ASM/recon output for ownership before testing — separate the target's real assets from namespace-collision noise. |
+| `sec_redteam-mindset` | `skills\sec_redteam-mindset` | Red-team operator discipline — the mindset corrections that separate offensive testing from defensive WAPT. Built from a |
+| `sec_redteam-report-template` | `skills\sec_redteam-report-template` | Client-facing red-team deliverable format — codifies the Subject / Observations / Description / Impact / Recommendation  |
+| `sec_reverse-api-engineer` | `skills\sec_reverse-api-engineer` | Reverse engineer a website's private HTTP API into a typed, runnable client (Python, TypeScript, Go and 7 more) with the |
 | `sec_reverse-engineer-anything` | `skills\sec_reverse-engineer-anything` | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent |
+| `sec_security-arsenal` | `skills\sec_security-arsenal` | Security payloads, bypass tables, wordlists, gf pattern names, always-rejected bug list, and conditionally-valid-with-ch |
 | `sec_security-review` | `skills\sec_security-review` | Comprehensive security review skill for code analysis, vulnerability |
+| `sec_sepay` | `skills\sec_sepay` | SePay (Vietnam payments): integration, CLI and the rules for questions on the user's own SePay data. Load it before call |
+| `sec_supply-chain-attack-recon` | `skills\sec_supply-chain-attack-recon` | External recon for software supply-chain attack surface — package-namespace squatting candidates, dependency-confusion v |
+| `sec_triage-validation` | `skills\sec_triage-validation` | Finding validation before writing any report — 7-Question Gate (all 7 questions), 4 pre-submission gates, always-rejecte |
+| `sec_vbs-scan-security` | `skills\sec_vbs-scan-security` | Use when scanning code for security vulnerabilities. Use when user says |
 | `sec_vietnam-payment-review` | `skills\sec_vietnam-payment-review` | Review skill cho Vietnamese online payment integrations (MoMo, SePay, |
-| `security-review` | `skills\security-review` | Comprehensive security review skill for code analysis, vulnerability detection, and penetration testing. Covers OWASP To |
-| `senior-data-engineer` | `skills\senior-data-engineer` | Data engineering skill for building scalable data pipelines, ETL/ELT |
-| `site-crawler` | `skills\site-crawler` | Site crawler cho phát hiện toàn bộ URLs, routes, links trong website. |
-| `skill-installer` | `skills\skill-installer` | Alias: skill-installer skill |
-| `skill-share` | `skills\skill-share` | A skill that creates new agent skills and automatically shares them on |
-| `spec-driven-development` | `skills\spec-driven-development` | Master Spec-Driven Development (SDD) orchestrator inspired by GitHub Spec Kit. Enforces 7-phase structured workflow: Con |
+| `sec_vmware-vcenter-attack` | `skills\sec_vmware-vcenter-attack` | VMware vSphere / vCenter Server external attack matrix — version fingerprinting, the high-impact CVE chain (CVE-2021-219 |
+| `sec_web2-recon` | `skills\sec_web2-recon` | Web2 recon pipeline — subdomain enumeration (subfinder, Chaos API, assetfinder), live host discovery (dnsx, httpx), URL  |
+| `sec_web3-audit` | `skills\sec_web3-audit` | Smart contract security audit — 10 DeFi bug classes (accounting desync, access control, incomplete path, off-by-one, ora |
+| `social_pinterest-scraper` | `skills\social_pinterest-scraper` | Tìm kiếm, duyệt và trích xuất ảnh & video chất lượng cao từ Pinterest (https://www.pinterest.com/) qua MCP server và Pyt |
 | `special_bazi` | `skills\special_bazi` | 四柱八字命理分析。通过交互式步骤收集出生信息（姓名、曾用名、阳历/农历生日、时辰、性别、出生地）， 排出四柱八字，参照经典命理典籍（穷通宝典、三命通会、滴天髓、渊海子平、子平真诠等）进行专业分析。 |
 | `special_vietnam-address` | `skills\special_vietnam-address` | Skill chuyên về xử lý địa chỉ Việt Nam - autocomplete, validation, phân |
-| `speckit-implement` | `skills\speckit-implement` | Execute implementation tasks sequentially from tasks.md using strict TDD (Red-Green-Refactor) and automated verification |
-| `speckit-plan` | `skills\speckit-plan` | Generate technical blueprints and architecture plans (plan.md) mapping functional requirements into models, API contract |
-| `speckit-specify` | `skills\speckit-specify` | Author high-fidelity feature specifications (spec.md) focusing on user problems, scope boundaries, and BDD Given/When/Th |
-| `speckit-tasks` | `skills\speckit-tasks` | Decompose technical implementation plans into atomic, sequential, verifiable tasks (tasks.md) ordered by dependency and  |
-| `subagent-driven-development` | `skills\subagent-driven-development` | Orchestrates multi-agent execution and independent code reviews: divides work into atomic tasks verified by dedicated re |
-| `systematic-debugging` | `skills\systematic-debugging` | Evidence-first systematic debugging protocol: 4-phase root cause isolation (reproduce, isolate, hypothesize, verify). El |
-| `tensorflow-data-pipelines` | `skills\tensorflow-data-pipelines` | Create efficient data pipelines with tf.data |
-| `tensorflow-model-deployment` | `skills\tensorflow-model-deployment` | Deploy and serve TensorFlow models |
-| `test-driven-development` | `skills\test-driven-development` | Strict Test-Driven Development (TDD) workflow enforcing RED-GREEN-REFACTOR cycle. Test must be executed and confirmed fa |
+| `test_aoti-debug` | `skills\test_aoti-debug` | Debug AOTInductor (AOTI) errors and crashes. Use when encountering AOTI |
+| `test_diagnosing-superpowers` | `skills\test_diagnosing-superpowers` | Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumb |
+| `test_receiving-code-review` | `skills\test_receiving-code-review` | Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or techni |
+| `test_requesting-code-review` | `skills\test_requesting-code-review` | Use when completing tasks, implementing major features, or before merging to verify work meets requirements |
+| `test_systematic-debugging` | `skills\test_systematic-debugging` | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes |
 | `test_test-analysis` | `skills\test_test-analysis` | Comprehensive test analysis skill covering functional, UI, integration, |
-| `theme-factory` | `skills\theme-factory` | Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. Th |
-| `ui-ux-pro-max` | `skills\ui-ux-pro-max` | UI/UX Pro Max skill |
+| `test_test-driven-development` | `skills\test_test-driven-development` | Use when implementing any feature or bugfix, before writing implementation code |
+| `test_verification-before-completion` | `skills\test_verification-before-completion` | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verifi |
+| `ui_artifacts-builder` | `skills\ui_artifacts-builder` | Suite of tools for creating elaborate, multi-component HTML artifacts |
+| `ui_banner-design` | `skills\ui_banner-design` | Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with op |
+| `ui_brand` | `skills\ui_brand` | Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, t |
 | `ui_canvas-design` | `skills\ui_canvas-design` | Create beautiful visual art in .png and .pdf documents using design philosophy. |
 | `ui_dashboard-ui` | `skills\ui_dashboard-ui` | Dashboard & Form UI optimization skill. Professional component design |
+| `ui_design` | `skills\ui_design` | Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud,  |
+| `ui_evondev-ui-ux` | `skills\ui_evondev-ui-ux` | Gu UI/UX cho hệ thống app — dashboard, danh sách, bảng, form, cài đặt, |
 | `ui_frontend-redesign` | `skills\ui_frontend-redesign` | Upgrades existing websites and apps to premium quality. Audits current |
 | `ui_frontend-review` | `skills\ui_frontend-review` | Comprehensive frontend code review skill with mandatory pre-review scope |
 | `ui_frontend-taste` | `skills\ui_frontend-taste` | Anti-slop frontend skill for landing pages, portfolios, and redesigns. |
-| `ui_hallmark` | `skills\ui_hallmark` | Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new. |
+| `ui_hallmark` | `skills\ui_hallmark` | Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design som |
 | `ui_landing-page-pro` | `skills\ui_landing-page-pro` | Professional Landing Page Skill cho SaaS, Products, E-commerce. Sections: |
-| `ui_open-design` | `skills\ui_open-design` | Open Design Integration skill |
+| `ui_open-design` | `skills\ui_open-design` | Integrate Open Design MCP for UI generation, design systems, prototypes, decks, and image workflows. |
+| `ui_slides` | `skills\ui_slides` | Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextu |
 | `ui_theme-factory` | `skills\ui_theme-factory` | Toolkit for styling artifacts with a theme. These artifacts can be slides, |
+| `ui_ui-styling` | `skills\ui_ui-styling` | Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS util |
+| `ui_ui-ux-pro-max` | `skills\ui_ui-ux-pro-max` | UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, o |
+| `ui_uupm-design-system` | `skills\ui_uupm-design-system` | Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), C |
 | `ui_visual-explainer` | `skills\ui_visual-explainer` | Generate self-contained HTML visual explanations for systems, code changes, |
 | `ui_web-design-guidelines` | `skills\ui_web-design-guidelines` | Review UI code for Web Interface Guidelines compliance. Use when asked |
 | `util_create-pull-request` | `skills\util_create-pull-request` | Create a GitHub pull request following project conventions. Use when |
 | `util_csv-wrangling` | `skills\util_csv-wrangling` | Standard workflow order, tool selection matrix, and composition patterns |
 | `util_document-ocr` | `skills\util_document-ocr` | Document OCR Skill - Text Extraction from Images skill |
+| `util_jq-json-processing` | `skills\util_jq-json-processing` | jq JSON processing: query, filter, transform JSON. Use when parsing |
+| `util_microsoft-code-reference` | `skills\util_microsoft-code-reference` | Find working code samples, verify API signatures, and fix Microsoft SDK |
+| `util_senior-data-engineer` | `skills\util_senior-data-engineer` | Data engineering skill for building scalable data pipelines, ETL/ELT |
 | `util_skill-installer` | `skills\util_skill-installer` | Skill Dependency Auto-Installer skill |
+| `util_skill-share` | `skills\util_skill-share` | A skill that creates new agent skills and automatically shares them on |
 | `util_stability` | `skills\util_stability` | Stability and reliability skill covering error handling, resilience patterns, |
 | `util_utility-helpers` | `skills\util_utility-helpers` | Utility helpers skill covering common utilities, synchronization tools, |
 | `util_webapp-testing` | `skills\util_webapp-testing` | Toolkit for interacting with and testing local web applications using |
-| `vbs-scan-security` | `skills\vbs-scan-security` | Use when scanning code for security vulnerabilities. Use when user says |
-| `vibe-coding` | `skills\vibe-coding` | Vibe Coding - Unified overlay skill kết hợp Think First (karpathy) + Minimize Code (ponytail). Luôn chạy với mọi task. |
-| `video-generation` | `skills\video-generation` | AI Video Generation Skill - Auto-generate short videos (9:16) from URLs or text using HyperFrames rendering, OmniVoice T |
-| `vietnam-payment-review` | `skills\vietnam-payment-review` | Review skill cho Vietnamese online payment integrations (MoMo, SePay, PayOS, ZaloPay, VNPay, VietQR). Đánh giá API integ |
-| `visual-explainer` | `skills\visual-explainer` | Generate self-contained HTML visual explanations for systems, code changes, plans, data, and technical concepts. Use for |
+| `util_youtube-downloader` | `skills\util_youtube-downloader` | Download YouTube videos with customizable quality and format options. |
+| `web_browser-use` | `skills\web_browser-use` | Autonomous web browsing and agentic web automation using browser-use and Playwright. Enables AI agents to interact with  |
 | `web_cloner` | `skills\web_cloner` | 网页复刻提示词生成器。输入一张/多张网页截图或一个网页 URL，反推出一份「确定性复刻 prompt」——用于授权页面、用户自有页面、内部研究或本地视觉回归。触发词：复刻、clone、1:1还原、仿做网页、生成复刻prompt。 |
-| `webapp-testing` | `skills\webapp-testing` | Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functional |
-| `weknora-agent` | `skills\weknora-agent` | WeKnora Agent Skill - ReAct autonomous reasoning agent với multi-step planning, tool calling, web search, và MCP tools i |
-| `weknora-kb` | `skills\weknora-kb` | WeKnora Knowledge Base Skill - RAG implementation, document Q&A, FAQ system, enterprise wiki, hybrid search với Vector + |
-| `writing-plans` | `skills\writing-plans` | Decomposes complex features or refactors into atomic implementation steps with explicit success criteria, file maps, dep |
-| `youtube-downloader` | `skills\youtube-downloader` | Download YouTube videos with customizable quality and format options. |
+| `web_full-site-clone` | `skills\web_full-site-clone` | Clone toàn bộ website bao gồm tất cả pages, routes, URLs. Kết hợp site-crawler, |
+| `web_route-discovery` | `skills\web_route-discovery` | Phát hiện routes cho SPA (React, Vue, Next.js) và SSR applications. |
+| `web_site-crawler` | `skills\web_site-crawler` | Site crawler cho phát hiện toàn bộ URLs, routes, links trong website. |
+| `web_web-ai-reasoning-integration` | `skills\web_web-ai-reasoning-integration` | Tích hợp trợ lý AI suy luận bám mục tiêu có tra cứu Internet trực tiếp (Wikipedia VI/EN, Hacker News) và đọc tệp đính kè |
 
 ## Templates (6)
 

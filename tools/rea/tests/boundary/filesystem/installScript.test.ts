@@ -11,6 +11,7 @@ import {
 import { join } from "node:path";
 import { promisify } from "node:util";
 
+import { spawn as spawnPty } from "@lydell/node-pty";
 import { describe, expect, it } from "vitest";
 
 import { createTestTempDirectory } from "../../fixtures/temporaryDirectory.js";
@@ -23,27 +24,15 @@ const execFileAsync = promisify(execFile);
 const UNSUPPORTED_NODE_RECOVERY_LINUX_X64 =
   "REA installation failed: Node.js 20.0.0 is unsupported.\n" +
   "\n" +
-  "REA requires Node.js 22.x (>=22.19), 24.x (>=24.11), or 26+. Install one via:\n" +
+  "REA requires Node.js 22.x (>=22.23.4), 24.x (>=24.22.1), or 26.12.1+. Install one via:\n" +
   "  nvm:  nvm install 24 && nvm use 24      (https://github.com/nvm-sh/nvm)\n" +
   "  fnm:  fnm install 24 && fnm use 24      (https://github.com/Schniz/fnm)\n" +
   "  Direct download for linux/x64:\n" +
   "    https://nodejs.org/dist/latest-v24.x/  (grab the linux-x64 tarball)\n" +
   "Then rerun this installer.\n";
 
-describe("curl installer scenarios", { timeout: 20_000 }, () => {
-  it("installs only a pinned REA CLI with closed stdin", async () => {
-    const fixture = await createFixture();
-    const result = await runInstaller(fixture, ["--version", "0.3.0"]);
-    expect(result.stdout).toContain("REA 0.3.0 is installed");
-    expect(result.stdout).toContain("Run ");
-    expect(await readFile(fixture.npmLog, "utf8")).toContain(
-      "install --global --prefix",
-    );
-    expect(await readFile(fixture.reaLog, "utf8")).toBe("--version\n");
-    expect(await readdir(fixture.temporary)).toEqual([]);
-  });
-
-  it.each(["22.19.0", "24.11.0", "26.0.0"])(
+describe("installer Node.js admission", () => {
+  it.each(["22.23.4", "24.22.1", "26.12.1", "26.13.0", "24.22.1+build.5"])(
     "accepts supported Node %s without installing or replacing it",
     async (version) => {
       const fixture = await createFixture();
@@ -58,36 +47,53 @@ describe("curl installer scenarios", { timeout: 20_000 }, () => {
     },
   );
 
-  it.each(["22.18.9", "24.10.9", "23.0.0", "26.0.0-rc.1"])(
-    "rejects unsupported Node %s before invoking npm",
-    async (version) => {
-      const fixture = await createFixture();
-      await expect(
-        runInstaller(fixture, ["--version", "0.3.0"], {
-          FAKE_NODE_VERSION: version,
-        }),
-      ).rejects.toMatchObject({
-        stderr: expect.stringContaining(`Node.js ${version} is unsupported`),
-      });
-      await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
-        code: "ENOENT",
-      });
-    },
-  );
-
-  it("resolves and validates the latest REA release tag", async () => {
+  it.each([
+    "22.19.0",
+    "22.23.3",
+    "24.11.0",
+    "24.22.0",
+    "23.0.0",
+    "26.0.0",
+    "26.12.0",
+    "26.12.1-rc.1",
+  ])("rejects unsupported Node %s before invoking npm", async (version) => {
     const fixture = await createFixture();
-    const result = await runInstaller(fixture);
-    expect(result.stdout).toContain("Version: 0.3.0");
+    await expect(
+      runInstaller(fixture, ["--version", "0.3.0"], {
+        FAKE_NODE_VERSION: version,
+      }),
+    ).rejects.toMatchObject({
+      stderr: expect.stringContaining(`Node.js ${version} is unsupported`),
+    });
+    await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
+      code: "ENOENT",
+    });
+  });
+});
+
+describe("curl installer scenarios", () => {
+  it("installs only the environment-selected REA CLI without a terminal", async () => {
+    const fixture = await createFixture();
+    const result = await runInstaller(fixture, [], {
+      REA_VERSION: "0.3.0",
+      FAKE_CURL_FAIL: "1",
+    });
+    expect(result.stdout).toContain("REA 0.3.0 is installed");
+    expect(result.stdout).toContain("Run ");
+    expect(await readFile(fixture.npmLog, "utf8")).toBe(
+      `install --global --prefix ${join(fixture.home, ".local")} rea-agents@0.3.0\n`,
+    );
+    expect(await readFile(fixture.reaLog, "utf8")).toBe("--version\n");
+    expect(await readdir(fixture.temporary)).toEqual([]);
   });
 
-  it("prints a dry run without invoking npm", async () => {
+  it("plans the latest REA release without invoking npm", async () => {
     const fixture = await createFixture();
-    const result = await runInstaller(fixture, [
-      "--version",
-      "0.3.0",
-      "--dry-run",
-    ]);
+    const result = await runInstaller(fixture, ["--dry-run"], {
+      FAKE_CURL_BODY: '{"tag_name":"rea-agents-0.4.1"}',
+    });
+    expect(result.stdout).toContain("Version: 0.4.1");
+    expect(result.stdout).toContain("rea-agents@0.4.1");
     expect(result.stdout).toContain("no changes made");
     await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
       code: "ENOENT",
@@ -185,7 +191,72 @@ describe("curl installer scenarios", { timeout: 20_000 }, () => {
   });
 });
 
-describe("truncated installer download", { timeout: 20_000 }, () => {
+describe("installer reported version", () => {
+  it("rejects an empty version from a successful installed command", async () => {
+    const fixture = await createFixture();
+    await expect(
+      runInstaller(fixture, ["--version", "0.3.0"], { FAKE_REA_VERSION: "" }),
+    ).rejects.toMatchObject({
+      stderr:
+        "REA installation failed: the installed REA version could not be read. Reinstall the requested version, then retry.\n",
+    });
+  });
+});
+
+describe("installer TTY fallback", () => {
+  it("skips automatic setup when stderr is redirected", async () => {
+    const fixture = await createFixture();
+    const script = join(process.cwd(), "install.sh");
+    const wrapper = `
+      const { spawnSync } = require("node:child_process");
+      const { openSync, closeSync } = require("node:fs");
+      const stderr = openSync(process.argv[2], "w");
+      const child = spawnSync("/bin/bash", [process.argv[1], ...process.argv.slice(3)], {
+        stdio: ["inherit", "inherit", stderr],
+        env: process.env,
+      });
+      closeSync(stderr);
+      process.exit(child.status ?? 1);
+    `;
+    let output = "";
+    const terminal = spawnPty(
+      process.execPath,
+      ["-e", wrapper, script, fixture.installerStderrLog, "--version", "0.3.0"],
+      {
+        cwd: process.cwd(),
+        env: { ...installerEnvironment(fixture), TERM: "xterm-256color" },
+        name: "xterm-256color",
+        cols: 120,
+        rows: 40,
+      },
+    );
+    let timedOut = false;
+    const exitCode = await new Promise<number>((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        timedOut = true;
+        terminal.kill();
+      }, 10_000);
+      terminal.onData((data) => {
+        output += data;
+      });
+      terminal.onExit(({ exitCode: code }) => {
+        clearTimeout(timeout);
+        if (timedOut)
+          reject(new Error(`Installer PTY timed out after output: ${output}`));
+        else resolve(code);
+      });
+    });
+
+    expect(exitCode).toBe(0);
+    expect(output).toContain(
+      `Run ${join(fixture.home, ".local/bin/rea")} setup to configure Hopper and agents.`,
+    );
+    expect(await readFile(fixture.reaLog, "utf8")).toBe("--version\n");
+    expect(await readFile(fixture.installerStderrLog, "utf8")).toBe("");
+  });
+});
+
+describe("truncated installer download", () => {
   it("runs nothing from a download truncated after the npm install line", async () => {
     const fixture = await createFixture();
     const source = await readFile(join(process.cwd(), "install.sh"), "utf8");
@@ -217,7 +288,7 @@ describe("truncated installer download", { timeout: 20_000 }, () => {
 describe(
   "installer download truncated at any byte",
   {
-    timeout: 180_000,
+    tags: ["long-running"],
   },
   () => {
     // Every prefix of the script, from the empty download to the full file, as
@@ -278,7 +349,7 @@ describe(
   },
 );
 
-describe("Linux user-prefix installer", { timeout: 20_000 }, () => {
+describe("Linux user-prefix installer", () => {
   it("prints the executed arguments as a reusable command with shell metacharacters", async () => {
     const fixture = await createFixture();
     const home = join(fixture.home, "home with 'quotes' $cash; [glob]");
@@ -314,7 +385,7 @@ describe("Linux user-prefix installer", { timeout: 20_000 }, () => {
   });
 });
 
-describe("native macOS installer", { timeout: 20_000 }, () => {
+describe("native macOS installer", () => {
   it("installs on Darwin with an empty prefix argument array", async () => {
     const fixture = await createFixture();
     const result = await runInstaller(fixture, ["--version", "0.3.0"], {
@@ -333,7 +404,21 @@ describe("native macOS installer", { timeout: 20_000 }, () => {
   });
 });
 
-describe("installer semantic version parsing", { timeout: 20_000 }, () => {
+describe("installer semantic version parsing", () => {
+  it("rejects an explicitly empty version instead of selecting latest", async () => {
+    const fixture = await createFixture();
+    await expect(
+      runInstaller(fixture, ["--version", "", "--dry-run"]),
+    ).rejects.toMatchObject({
+      stdout: "",
+      stderr:
+        "REA installation failed: version must be an exact semantic version.\n",
+    });
+    await expect(readFile(fixture.npmLog, "utf8")).rejects.toMatchObject({
+      code: "ENOENT",
+    });
+  });
+
   it.each([
     "1.2.3-01",
     "1.2.3-$(printf unexpected)",
@@ -433,6 +518,7 @@ interface InstallerFixture {
   readonly temporary: string;
   readonly npmLog: string;
   readonly reaLog: string;
+  readonly installerStderrLog: string;
 }
 
 const getProcessOutput = (
@@ -456,6 +542,7 @@ const createFixture = async (): Promise<InstallerFixture> => {
   const temporary = join(root, "tmp");
   const npmLog = join(root, "npm.log");
   const reaLog = join(root, "rea.log");
+  const installerStderrLog = join(root, "installer.stderr.log");
   await Promise.all([mkdir(home), mkdir(bin), mkdir(temporary)]);
   await Promise.all([
     executable(
@@ -465,7 +552,7 @@ const createFixture = async (): Promise<InstallerFixture> => {
     executable(
       join(bin, "node"),
       `#!/bin/sh
-if [ "$1" = "-p" ]; then printf '%s\n' "\${FAKE_NODE_VERSION:-24.18.0}"; else exec ${shellQuote(process.execPath)} "$@"; fi
+if [ "$1" = "-p" ]; then printf '%s\n' "\${FAKE_NODE_VERSION:-24.22.1}"; else exec ${shellQuote(process.execPath)} "$@"; fi
 `,
     ),
     executable(
@@ -499,7 +586,7 @@ if [ -n "\${FAKE_CURL_BODY:-}" ]; then printf '%s' "$FAKE_CURL_BODY"; else print
       `#!/bin/sh
 printf '%s\n' "$*" >> "$FAKE_REA_LOG"
 [ "\${FAKE_REA_VERSION_FAIL:-}" = "1" ] && exit 1
-[ "$1" = "--version" ] && printf '%s\n' "\${FAKE_REA_VERSION:-0.3.0}"
+[ "$1" = "--version" ] && printf '%s\n' "\${FAKE_REA_VERSION-0.3.0}"
 exit 0
 `,
     ),
@@ -507,13 +594,26 @@ exit 0
       symlink(`/usr/bin/${command}`, join(bin, command)),
     ),
   ]);
-  return { home, bin, temporary, npmLog, reaLog };
+  return { home, bin, temporary, npmLog, reaLog, installerStderrLog };
 };
 
 const executable = async (path: string, source: string): Promise<void> => {
   await writeFile(path, source);
   await chmod(path, 0o755);
 };
+
+/** Fixture-owned installer environment shared by the exec, pipe and PTY runs. */
+const installerEnvironment = (
+  fixture: InstallerFixture,
+): Record<string, string> => ({
+  HOME: fixture.home,
+  TMPDIR: fixture.temporary,
+  PATH: `${fixture.bin}:/usr/bin:/bin`,
+  FAKE_NPM_LOG: fixture.npmLog,
+  FAKE_REA_LOG: fixture.reaLog,
+  FAKE_REA_SOURCE: join(fixture.bin, "rea-source"),
+  FAKE_NPM_PREFIX: join(fixture.home, ".npm-global"),
+});
 
 const runInstaller = async (
   fixture: InstallerFixture,
@@ -522,17 +622,7 @@ const runInstaller = async (
   script = join(process.cwd(), "install.sh"),
 ): Promise<{ readonly stdout: string; readonly stderr: string }> =>
   execFileAsync("/bin/bash", [script, ...args], {
-    env: {
-      ...process.env,
-      HOME: fixture.home,
-      TMPDIR: fixture.temporary,
-      PATH: `${fixture.bin}:/usr/bin:/bin`,
-      FAKE_NPM_LOG: fixture.npmLog,
-      FAKE_REA_LOG: fixture.reaLog,
-      FAKE_REA_SOURCE: join(fixture.bin, "rea-source"),
-      FAKE_NPM_PREFIX: join(fixture.home, ".npm-global"),
-      ...overrides,
-    },
+    env: { ...installerEnvironment(fixture), ...overrides },
   });
 
 /**
@@ -552,13 +642,7 @@ const runPipedInstaller = async (
   new Promise((resolve, reject) => {
     const child = spawn("/bin/bash", ["-s", "--", ...args], {
       env: {
-        HOME: fixture.home,
-        TMPDIR: fixture.temporary,
-        PATH: `${fixture.bin}:/usr/bin:/bin`,
-        FAKE_NPM_LOG: fixture.npmLog,
-        FAKE_REA_LOG: fixture.reaLog,
-        FAKE_REA_SOURCE: join(fixture.bin, "rea-source"),
-        FAKE_NPM_PREFIX: join(fixture.home, ".npm-global"),
+        ...installerEnvironment(fixture),
         ...overrides,
       },
       stdio: ["pipe", "pipe", "pipe"],

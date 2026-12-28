@@ -111,5 +111,5 @@ class ProjectUsageTest(unittest.TestCase):
         api = CursorIntegration(root=self.project, cache_path=self.project / ".cache/session_memory.json")
         api.mark_file_read("sample.txt", 5)
         self.assertTrue(api.check_file_freshness("sample.txt"))
-        self.assertEqual(api.session_memory.get_recent_files(), [str(self.project / "sample.txt")])
+        self.assertEqual(api.session_memory.get_recent_files(), [str((self.project / "sample.txt").resolve())])
         self.assertEqual(api.session_memory.get_stats().cache_misses, 1)

@@ -42,6 +42,11 @@ public sealed class VibeCliTests
     [DataRow("CLAUDE-CODE", "claude-code")]
     [DataRow("roo", "roo")]
     [DataRow("cursor", "cursor")]
+    [DataRow("orca", "orca")]
+    [DataRow("ORCA", "orca")]
+    [DataRow("t3", "t3")]
+    [DataRow("t3_code", "t3")]
+    [DataRow("t3code", "t3")]
     public void MapTool_MapsGuiIdsToCliIds(string input, string expected)
     {
         Assert.AreEqual(expected, VibeCli.MapTool(input));
@@ -49,7 +54,6 @@ public sealed class VibeCliTests
 
     [DataTestMethod]
     [DataRow("grok")]
-    [DataRow("zed")]
     [DataRow("kimi")]
     [DataRow("")]
     public void MapTool_RejectsUnsupportedIds(string input)
@@ -58,13 +62,15 @@ public sealed class VibeCliTests
     }
 
     [TestMethod]
-    public void SupportedTools_ContainAllNineCliTools()
+    public void SupportedTools_ContainAllCliTools()
     {
         CollectionAssert.AreEqual(
             new[]
             {
                 "cursor", "windsurf", "claude-code", "antigravity", "cline",
-                "roo", "copilot", "aider", "codex",
+                "roo", "copilot", "aider", "codex", "orca", "t3",
+                "trae", "opencode", "continue", "zed", "kiro",
+                "openhands", "augment", "junie",
             },
             VibeCli.SupportedTools);
     }

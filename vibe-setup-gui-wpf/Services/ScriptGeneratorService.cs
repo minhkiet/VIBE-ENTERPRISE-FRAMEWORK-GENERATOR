@@ -943,6 +943,14 @@ namespace CursorSetupWpf.Services
                     }
                 },
                 new() {
+                    Id = "mcp-prompting-ui", Title = "Install Prompting UI MCP (Catalog + Studio, optional)", IsSelected = false,
+                    Lines = new List<ScriptLine> {
+                        new() { Command = "node", Args = "--version", Comment = "Check Node.js runtime (>= 22.15, Node 24 recommended for standalone Studio)" },
+                        new() { Command = "npm", Args = "install --no-audit --no-fund", WorkDir = "tools\\prompting-ui-mcp\\mcp", Comment = "Install lightweight offline Catalog MCP dependencies" },
+                        new() { Command = "python", Args = "tools/mcp_config_generator.py --add prompting-ui", Comment = "Register prompting-catalog and prompting-studio MCP servers" }
+                    }
+                },
+                new() {
                     Id = "mcp-restart", Title = "Restart Cursor", IsSelected = true,
                     Lines = new List<ScriptLine> {
                         new() { Command = "echo", Args = "Restart your Vibe tool to activate MCP servers", Comment = "Reminder" }

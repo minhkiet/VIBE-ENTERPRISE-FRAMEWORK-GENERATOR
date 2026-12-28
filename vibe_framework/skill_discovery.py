@@ -161,6 +161,27 @@ class SkillRegistry:
                 ],
             ),
             SkillMetadata(
+                name="prompting-ui",
+                version="0.2.0",
+                description=(
+                    "Prompting UI MCP (prompting-catalog + prompting-studio + studio-gate): "
+                    "offline search for 37 layouts, 161 React specimens, 29 App Kits, 3-device "
+                    "capture, density budgets, and Impeccable + mobile UI checks"
+                ),
+                tags=[
+                    "frontend", "ui", "mcp", "prompting-ui", "prompting-catalog",
+                    "prompting-studio", "specimens", "app-kit", "visual-check"
+                ],
+                path=".cursor/skills/ui_prompting-ui/SKILL.md",
+                pre_review_sections=["catalog-search", "taste-contract"],
+                post_review_sections=["studio-capture", "studio-check", "studio-review"],
+                trigger_keywords=[
+                    "prompting-ui", "/prompting-ui", "prompting-catalog", "prompting-studio",
+                    "ui_search", "ui_get", "ui_kit", "studio_capture", "studio_check",
+                    "studio-gate", "app kit", "specimen", "ngân sách mật độ", "hợp đồng gu"
+                ],
+            ),
+            SkillMetadata(
                 name="full-output",
                 version="1.0.0",
                 description="Ensure full implementation without truncation",
@@ -400,6 +421,22 @@ class SkillRegistry:
                     "omega workflow", "omega memory", "migrate to omega",
                     "omega-integration-author", "omega-migrate"
                 ],
+            ),
+            SkillMetadata(
+                name="ho-so-tmdt",
+                version="1.0.0",
+                description="Vietnam e-commerce dossier & policy drafting (Thông báo/Đăng ký TMĐT, Mẫu số 01/02, Nghị định 248/2026/NĐ-CP, Online.gov.vn)",
+                tags=["vietnam", "tmdt", "ecommerce", "legal", "compliance", "online.gov.vn"],
+                path=".cursor/skills/ho-so-tmdt/SKILL.md",
+                pre_review_sections=[],
+                post_review_sections=[],
+                trigger_keywords=[
+                    "ho-so-tmdt", "/ho-so-tmdt", "$ho-so-tmdt",
+                    "hồ sơ thương mại điện tử", "thương mại điện tử", "tmdt",
+                    "thông báo website", "đăng ký website", "online.gov.vn",
+                    "mẫu số 01", "mẫu số 02", "1.115417", "nghị định 248",
+                ],
+                dependencies=[],
             ),
             # Marketing umbrella — single entry representing 47 marketingskills
             # concept-refs (sync 2026-07-15 with coreyhaines31/marketingskills,
@@ -717,6 +754,23 @@ class SkillRegistry:
                     "performance", "optimize", "memory", "speed", "fast", "slow",
                     "token", "cost", "cache", "profiling", "benchmark", "bundle", "size"
                 ],
+            ),
+            # fast-anything Skill (EL4CTEO/fast-anything)
+            SkillMetadata(
+                name="fast-anything",
+                version="1.5.1",
+                description="Port hot pure functions in Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R, or PowerShell to Rust with recorded-call parity verification",
+                tags=["performance", "rust", "profiling", "hotspot", "port", "ffi", "pyo3", "napi"],
+                path=".cursor/skills/fast-anything/SKILL.md",
+                pre_review_sections=["P.1"],
+                post_review_sections=["P.2"],
+                trigger_keywords=[
+                    "fast-anything", "/fast-anything", "$fast-anything", "/fast",
+                    "rewrite in rust", "rewrite the slow part in rust",
+                    "port to rust", "hot path", "hotspot", "speed up python",
+                    "fast_scan", "fast_port", "fast_verify",
+                ],
+                dependencies=["perf-optimization"],
             ),
             # Stability Skill
             SkillMetadata(
@@ -1394,6 +1448,7 @@ class CrossAgentSkillDiscovery:
         "frontend-taste",
         "frontend-review",
         "ui-ux-pro-max",
+        "prompting-ui",
         "full-output",
         "security-review",
         "reverse-engineer-anything",
@@ -1401,6 +1456,7 @@ class CrossAgentSkillDiscovery:
         "omega-core",
         "test-analysis",
         "perf-optimization",
+        "fast-anything",
         "stability",
         "data-quality",
     ]
@@ -1418,6 +1474,7 @@ class CrossAgentSkillDiscovery:
             "bct-compliance",
             "second-brain",
             "vietnam-address",
+            "ho-so-tmdt",
             "bazi",
             "document-ocr",
             "weknora-kb",
@@ -1427,9 +1484,11 @@ class CrossAgentSkillDiscovery:
             "pixelrag",
             "visual-explainer",
             "open-design",
+            "prompting-ui",
             "skill-installer",
             "reverse-engineer-anything",
             "reverse-api-engineer",
+            "fast-anything",
         ],
         "codex": [
             "ponytail",
@@ -1442,8 +1501,11 @@ class CrossAgentSkillDiscovery:
             "bct-compliance",
             "second-brain",
             "omega-core",
+            "prompting-ui",
+            "ho-so-tmdt",
             "reverse-engineer-anything",
             "reverse-api-engineer",
+            "fast-anything",
         ],
         "claude-code": [
             "claude-specific",
@@ -1451,7 +1513,10 @@ class CrossAgentSkillDiscovery:
             "bct-compliance",
             "second-brain",
             "omega-core",
+            "prompting-ui",
+            "ho-so-tmdt",
             "reverse-api-engineer",
+            "fast-anything",
         ],
         "grok": [
             "grok-specific",

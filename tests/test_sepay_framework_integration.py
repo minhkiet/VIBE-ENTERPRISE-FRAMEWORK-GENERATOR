@@ -82,7 +82,7 @@ class TestSePayFrameworkIntegration(unittest.TestCase):
         self.assertIn("Bước 1 (Skills)", skill_text)
         self.assertIn("Bước 7 (Theo dõi hằng ngày qua SePay MCP)", skill_text)
 
-        cmd_text = pathlib.Path(".cursor/commands/payment/command.md").read_text(encoding="utf-8")
+        cmd_text = pathlib.Path(".agents/skills/cmd_payment-command/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("SePay Banking - AI Agent 7-Step Lifecycle", cmd_text)
         self.assertIn("1. Skills", cmd_text)
         self.assertIn("7. MCP Daily Monitor", cmd_text)

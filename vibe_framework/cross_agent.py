@@ -54,6 +54,8 @@ class AgentType(Enum):
     GROK = "grok"
     AIDER = "aider"
     ZED = "zed"
+    ORCA = "orca"
+    T3 = "t3"
     UNIVERSAL = "universal"
     UNKNOWN = "unknown"
 
@@ -112,6 +114,14 @@ AGENT_GATE_EXTENSIONS = {
         "pre": ["Z.1", "Z.2", "Z.3", "Z.4"],
         "post": ["Z.5", "Z.6", "Z.7"],
     },
+    "orca": {
+        "pre": ["OR.1", "OR.2", "OR.3", "OR.4"],
+        "post": ["OR.5", "OR.6", "OR.7"],
+    },
+    "t3": {
+        "pre": ["T3.1", "T3.2", "T3.3", "T3.4"],
+        "post": ["T3.5", "T3.6", "T3.7"],
+    },
 }
 
 # Gate prefix mapping
@@ -126,6 +136,8 @@ GATE_PREFIXES = {
     "grok": "G",
     "zed": "Z",
     "aider": "AI",
+    "orca": "OR",
+    "t3": "T3",
     "universal": "U",
     "unknown": "U",
 }
@@ -165,6 +177,7 @@ UNIVERSAL_SKILLS = [
     "frontend-taste",
     "frontend-review",
     "frontend-redesign",
+    "prompting-ui",
     "hallmark",
     "dashboard-ui",
     "landing-page-pro",
@@ -186,6 +199,7 @@ UNIVERSAL_SKILLS = [
     
     # Performance
     "code-graph-analysis",
+    "fast-anything",
 ]
 
 # Agent-specific skills (not available on all agents)
@@ -193,6 +207,7 @@ AGENT_SPECIFIC_SKILLS = {
     "cursor": [
         "vietnam-payment-review",
         "vietnam-address",
+        "ho-so-tmdt",
         "bazi",
         "document-ocr",
         "weknora-kb",
@@ -208,9 +223,11 @@ AGENT_SPECIFIC_SKILLS = {
     ],
     "codex": [
         "vietnam-payment-review",
+        "ho-so-tmdt",
     ],
     "claude-code": [
         "vietnam-payment-review",
+        "ho-so-tmdt",
     ],
     "grok": [
         # Limited agent-specific skills for Grok
@@ -344,6 +361,16 @@ ALL_SKILLS: dict[str, SkillDefinition] = {
         post_gates=["U.5", "U.6", "U.7", "§X"],
         role="primary",
     ),
+    "prompting-ui": SkillDefinition(
+        name="prompting-ui",
+        category="Frontend",
+        description="Prompting UI MCP (prompting-catalog + prompting-studio + studio-gate) for UI patterns, 3-device capture, and Impeccable + mobile checks",
+        tags=["frontend", "ui", "mcp", "prompting-ui", "specimens", "app-kit", "visual-check"],
+        triggers=["prompting-ui", "prompting-catalog", "prompting-studio", "ui_search", "studio_capture", "studio_check"],
+        pre_gates=["U.1", "U.2", "U.3", "U.4"],
+        post_gates=["U.5", "U.6", "U.7", "§X"],
+        role="secondary",
+    ),
     
     # ── Security ───────────────────────────────────────────────────────────
     "security-review": SkillDefinition(
@@ -366,6 +393,16 @@ ALL_SKILLS: dict[str, SkillDefinition] = {
         post_gates=["U.5", "U.6", "U.7", "§X"],
         role="primary",
         dependencies=["security-review"],
+    ),
+    "ho-so-tmdt": SkillDefinition(
+        name="ho-so-tmdt",
+        category="Domain",
+        description="Vietnam e-commerce dossier & policy drafting (Thông báo/Đăng ký TMĐT, Mẫu số 01/02, Online.gov.vn)",
+        tags=["vietnam", "tmdt", "ecommerce", "legal", "compliance"],
+        triggers=["ho-so-tmdt", "hồ sơ thương mại điện tử", "online.gov.vn", "mẫu số 01", "tmdt"],
+        pre_gates=["U.1", "U.2", "U.3", "U.4"],
+        post_gates=["U.5", "U.6", "U.7", "§X"],
+        role="primary",
     ),
     "reverse-engineer-anything": SkillDefinition(
         name="reverse-engineer-anything",
@@ -410,6 +447,17 @@ ALL_SKILLS: dict[str, SkillDefinition] = {
         pre_gates=["U.1", "U.2", "U.3", "U.4"],
         post_gates=["U.5", "U.6", "U.7", "§X"],
         role="mandatory",
+    ),
+    "fast-anything": SkillDefinition(
+        name="fast-anything",
+        category="Performance",
+        description="Profile apps and port hottest pure functions to Rust with recorded-call verification",
+        tags=["performance", "rust", "profiling", "hotspot", "port", "ffi"],
+        triggers=["fast-anything", "port to rust", "rewrite in rust", "hot path", "hotspot"],
+        pre_gates=["U.1", "U.2", "U.3", "U.4"],
+        post_gates=["U.5", "U.6", "U.7", "§X"],
+        role="primary",
+        dependencies=["perf-optimization"],
     ),
     "stability": SkillDefinition(
         name="stability",
@@ -612,6 +660,8 @@ AGENT_ENV_VARS = {
     "grok": ["GROK_API_KEY"],
     "zed": ["ZED_SERVER", "ZEDAI_API_KEY"],
     "aider": ["AIDER_ENV"],
+    "orca": ["ORCA_WORKSPACE_ROOT", "ORCA_USER_DATA_PATH", "ORCA_PROJECT_ROOT"],
+    "t3": ["T3_CODE", "T3CODE_HOME", "T3_WORKSPACE_ROOT"],
 }
 
 # Filesystem directory markers for fallback detection
@@ -624,6 +674,8 @@ AGENT_DIR_MARKERS = {
     "cline": [".cline"],
     "roo": [".roo"],
     "zed": [".zed"],
+    "orca": [".orca"],
+    "t3": [".t3"],
 }
 
 
@@ -676,6 +728,8 @@ def get_current_agent(workspace_path: Optional[str] = None) -> tuple[AgentType, 
         "grok": "Grok",
         "aider": "Aider",
         "zed": "Zed AI",
+        "orca": "Orca",
+        "t3": "T3 Code",
         "universal": "Universal",
         "unknown": "Unknown",
     }

@@ -1,9 +1,7 @@
 import type { BinaryTarget } from "../../domain/binaryTargetTypes.js";
 import type { Evidence } from "../../domain/evidence.js";
 import type { EvidenceBundle } from "../../domain/evidenceBundle.js";
-import type { EvidenceIntegrityError } from "../../domain/evidenceErrors.js";
 import type { AnalysisError } from "../../domain/analysisErrorBase.js";
-import type { AnalysisInputError } from "../../domain/analysisErrorCore.js";
 import type { UnknownRegistryError } from "../../domain/unknownRegistryError.js";
 import type {
   RecordUnknownInput,
@@ -12,14 +10,25 @@ import type {
   UpdateUnknownInput,
 } from "../../domain/residualUnknown.js";
 import type { Result } from "../../domain/result.js";
-import { EvidenceLedger, type EvidenceImportDelta } from "./EvidenceLedger.js";
+import {
+  EvidenceLedger,
+  type EvidenceImportDelta,
+  type EvidenceRecordDelta,
+} from "./EvidenceLedger.js";
 import { unknownMutationEvidence } from "./UnknownEvidence.js";
 import type {
   EvidenceReader,
   EvidenceWriter,
   EvidenceUnknownWriter,
   UnknownRegistryPort,
+  UnknownPage,
+  UnknownQuery,
+  InvestigationStatistics,
 } from "./InvestigationRecordPort.js";
+import {
+  admitInvestigationAuthentication,
+  type InvestigationRetentionPolicy,
+} from "./InvestigationRetention.js";
 
 /** One investigation's validated record owner, independent of binary execution. */
 export class InvestigationRecords
@@ -29,13 +38,49 @@ export class InvestigationRecords
     EvidenceUnknownWriter,
     UnknownRegistryPort
 {
-  readonly #evidence = new EvidenceLedger();
+  readonly #evidence: EvidenceLedger;
+
+  /** Snapshot a heap-derived representation allowance for this investigation. */
+  constructor(
+    private readonly retentionPolicy: InvestigationRetentionPolicy = {},
+  ) {
+    this.#evidence = new EvidenceLedger(retentionPolicy);
+  }
+
+  /** O(1) committed state; no bundle construction, cloning or hashing. */
+  statistics(): InvestigationStatistics {
+    return this.#evidence.statistics();
+  }
+
+  /** Check live headroom before constructing a recovery representation. */
+  admitRecoveryObservation(
+    input: unknown,
+    operation: string,
+    additional: {
+      readonly valueBytes: number;
+      readonly serializedUtf16Bytes: number;
+    },
+  ): Result<void, AnalysisError> {
+    return admitInvestigationAuthentication(
+      input,
+      operation,
+      this.retentionPolicy,
+      additional,
+    );
+  }
 
   /** Record immutable Evidence idempotently; reject conflicting content. */
   recordEvidence(
     evidence: Evidence,
-  ): Result<"added" | "duplicate", EvidenceIntegrityError> {
+  ): Result<"added" | "duplicate", AnalysisError> {
     return this.#evidence.record(evidence);
+  }
+
+  /** Return the ledger's actual metadata delta without inventing provenance. */
+  recordEvidenceWithMetadata(
+    evidence: Evidence,
+  ): Result<EvidenceRecordDelta, AnalysisError> {
+    return this.#evidence.recordWithMetadata(evidence);
   }
 
   /** Check one semantic Evidence ID without exposing stored values. */
@@ -58,19 +103,19 @@ export class InvestigationRecords
     return this.#evidence.export();
   }
 
-  /** Borrow a sealed bundle snapshot for complete JSON serialization. */
-  evidenceBundleForSerialization(): EvidenceBundle {
-    return this.#evidence.forSerialization();
+  /** Borrow an authenticated immutable bundle snapshot without copying its records. */
+  immutableEvidenceBundle(): EvidenceBundle {
+    return this.#evidence.immutableBundle();
   }
 
   /** Atomically merge a bundle and report changes for the owner's post-commit observers. */
   mergeEvidenceBundle(
     bundle: unknown,
-  ): Result<EvidenceImportDelta, EvidenceIntegrityError | AnalysisInputError> {
+  ): Result<EvidenceImportDelta, AnalysisError> {
     return this.#evidence.import(bundle);
   }
 
-  /** Clear records when the owning runtime applies its existing lifecycle policy. */
+  /** Explicit reset/disposal releases the investigation's durable records. */
   clear(): void {
     this.#evidence.clear();
   }
@@ -80,6 +125,12 @@ export class InvestigationRecords
     input: RecordUnknownInput,
     target?: BinaryTarget,
   ): Result<ResidualUnknown, AnalysisError> {
+    const admitted = admitInvestigationAuthentication(
+      input,
+      "record_unknown",
+      this.retentionPolicy,
+    );
+    if (!admitted.ok) return admitted;
     return this.#evidence.recordUnknown(
       input,
       unknownMutationEvidence(target, { operation: "record_unknown", input }),
@@ -91,6 +142,12 @@ export class InvestigationRecords
     evidence: Evidence,
     input: RecordUnknownInput,
   ): Result<ResidualUnknown | null, AnalysisError> {
+    const admitted = admitInvestigationAuthentication(
+      input,
+      "record_unknown",
+      this.retentionPolicy,
+    );
+    if (!admitted.ok) return admitted;
     return this.#evidence.recordWithUnknown(
       evidence,
       input,
@@ -106,6 +163,12 @@ export class InvestigationRecords
     input: UpdateUnknownInput,
     target?: BinaryTarget,
   ): Result<ResidualUnknown, AnalysisError> {
+    const admitted = admitInvestigationAuthentication(
+      input,
+      "update_unknown",
+      this.retentionPolicy,
+    );
+    if (!admitted.ok) return admitted;
     const evidence = unknownMutationEvidence(target, {
       operation: "update_unknown",
       input,
@@ -122,6 +185,10 @@ export class InvestigationRecords
     } = {},
   ): ResidualUnknown[] {
     return this.#evidence.listUnknowns(filters);
+  }
+
+  listUnknownsPage(query: UnknownQuery = {}): UnknownPage {
+    return this.#evidence.listUnknownsPage(query);
   }
 
   /** Verify registry consistency without asserting the answer is true. */

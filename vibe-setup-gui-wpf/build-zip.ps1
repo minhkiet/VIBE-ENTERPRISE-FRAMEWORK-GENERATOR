@@ -193,6 +193,18 @@ try {
     } else {
         Write-Host "  [WARN] REA source not found: $reaSource" -ForegroundColor Yellow
     }
+    $promptingUiSource = Join-Path $RepoRoot "tools\prompting-ui-mcp"
+    if (Test-Path $promptingUiSource -PathType Container) {
+        $promptingUiDest = Join-Path $StagingDir "tools\prompting-ui-mcp"
+        Copy-Item -Path $promptingUiSource -Destination $promptingUiDest -Recurse -Force
+        Get-ChildItem -Path $promptingUiDest -Recurse -Directory -Force |
+            Where-Object { $_.Name -in @("node_modules", ".next", ".studio", "__pycache__") } |
+            Sort-Object FullName -Descending |
+            ForEach-Object { Remove-Item -LiteralPath $_.FullName -Recurse -Force -ErrorAction SilentlyContinue }
+        Write-Host "  [OK] Staged Prompting UI MCP (Catalog + Studio)" -ForegroundColor Green
+    } else {
+        Write-Host "  [WARN] Prompting UI MCP source not found: $promptingUiSource" -ForegroundColor Yellow
+    }
     # Do not ship interpreter caches in a distributable archive. They are
     # machine-specific, can be stale, and needlessly inflate the package.
     Get-ChildItem -Path $stagedMcp -Recurse -Directory -Force -Filter "__pycache__" |
@@ -327,6 +339,12 @@ if (Test-Path (Join-Path $verifyDir "tools\rea\scripts\rea.mjs") -PathType Leaf)
     Write-Host "  [OK] REA MCP entrypoint present in archive" -ForegroundColor Green
 } else {
     Write-Host "  [WARN] REA MCP entrypoint missing from archive" -ForegroundColor Yellow
+}
+if ((Test-Path (Join-Path $verifyDir "tools\prompting-ui-mcp\mcp\catalog.mjs") -PathType Leaf) -and
+    (Test-Path (Join-Path $verifyDir "tools\prompting-ui-mcp\mcp\studio.mjs") -PathType Leaf)) {
+    Write-Host "  [OK] Prompting UI MCP entrypoints present in archive" -ForegroundColor Green
+} else {
+    Write-Host "  [WARN] Prompting UI MCP entrypoints missing from archive" -ForegroundColor Yellow
 }
 
 # Cleanup only the temporary verification directory after every check has run.

@@ -4,7 +4,30 @@
 
 ---
 
+## Unreleased — 2026-11-30
+
+### REA Upstream Sync (v7.0.0)
+
+Cập nhật tích hợp [morluto/rea](https://github.com/morluto/rea) từ bản vendored cũ lên `rea-agents-7.0.0` (skill `63`, commit `fc6867c`). Overlay nguồn từ tag chính thức, giữ lại các file custome của framework (`SYNC.md`, `setup-rea.ps1`, build/cache). Bổ sung capability matrix và ghi chú breaking changes của v7: compact/summary-first result delivery, Evidence `evidence_format: 2`, `subject.identity`, error shape `details.failure_kind`/`retry`, và Node tối thiểu `22.23.4`.
+
+Skill `reverse-engineer-anything` v63 được mirror sang `.cursor`, `.agents`, `tools/rea` và `vibe-code-framework`; test tích hợp được cập nhật để khóa metadata `7.0.0`/`63`.
+
+---
+
 ## v4.10.0 — 2026-11-25
+
+### Prompting UI MCP Integration (`huybndc/prompting-ui-mcp` v0.2.0)
+
+Tích hợp bổ sung [huybndc/prompting-ui-mcp](https://github.com/huybndc/prompting-ui-mcp) (`v0.2.0`, commit `d6d37038`, Apache-2.0) vào framework:
+
+| Thành phần | Chi tiết | Vị trí |
+|------------|----------|--------|
+| **Vendor Core** | Catalog (37 layouts, 161 specimens, 29 App Kits, 15 templates/gu, 12 resources) + Studio standalone + CLI gate | `tools/prompting-ui-mcp/`, `SYNC.md`, `setup-prompting-ui.ps1` |
+| **MCP Servers** | `prompting-catalog` (4 tools) và `prompting-studio` (11 tools) qua stdio | `mcp/mcp_config.json`, `tools/mcp-config-template.json`, `tools/mcp_config_generator.py`, `.cursor/mcp.json`, `.codex/config.toml` |
+| **Skill & Discovery** | Bridge skill `ui_prompting-ui`, command `cmd_prompting-ui`, đăng ký `SkillRegistry` + `CrossAgentSkillDiscovery` + `cross_agent.py` | `vibe-code-framework/03-skills/ui_prompting-ui/`, `.cursor/skills/`, `.agents/skills/`, `.claude/skills/` |
+| **Setup GUI & ZIP** | Đăng ký trong `DefaultMcpServers`, `Installer.cs` (bỏ qua an toàn khi thiếu entrypoint), `ScriptGeneratorService.cs`, stage vào `build-zip.ps1` | `vibe-setup-gui-wpf/` |
+
+---
 
 ### Setup GUI & Packaging Refresh
 

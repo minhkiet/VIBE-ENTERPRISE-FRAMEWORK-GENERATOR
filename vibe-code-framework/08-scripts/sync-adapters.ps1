@@ -1,4 +1,4 @@
-# Sync Adapters Script - Full Version
+﻿# Sync Adapters Script - Full Version
 
 <#
 .SYNOPSIS
@@ -35,7 +35,7 @@
 
 param(
     [Parameter(Mandatory=$false)]
-    [ValidateSet('Cursor', 'ClaudeCode', 'Codex', 'Copilot', 'Windsurf', 'Antigravity', 'All')]
+    [ValidateSet('Cursor', 'ClaudeCode', 'Codex', 'Copilot', 'Windsurf', 'Antigravity', 'Trae', 'OpenCode', 'Continue', 'Zed', 'Kiro', 'OpenHands', 'Augment', 'Junie', 'All')]
     [string]$Tool = 'All',
     
     [Parameter(Mandatory=$false)]
@@ -186,9 +186,15 @@ $ToolConfigs = @{
         )
     }
     Codex = @{
+        Rules = @{
+            Source = "01-core-rules"
+            Target = ".codex\rules"
+            Extension = ".md"
+            Description = "Codex Rules"
+        }
         Skills = @{
             Source = "03-skills"
-            Target = ".agents\skills"
+            Target = ".codex\skills"
             Extension = ".md"
             Description = "Codex Skills"
         }
@@ -196,13 +202,19 @@ $ToolConfigs = @{
             Source = "04-agents"
             Target = ".agents\agents"
             Extension = ".md"
-            Description = "Codex Agents"
+            Description = "Codex / Universal Agents"
         }
         Files = @(
-            @{ Source = "AGENTS.md"; Target = ".agents\AGENTS.md" }
+            @{ Source = "AGENTS.md"; Target = "AGENTS.md" }
         )
     }
     Copilot = @{
+        Rules = @{
+            Source = "01-core-rules"
+            Target = ".github\rules"
+            Extension = ".md"
+            Description = "Copilot Rules"
+        }
         Files = @(
             @{ Source = "07-adapters\copilot\copilot-instructions.md"; Target = ".github\copilot-instructions.md" }
         )
@@ -214,11 +226,147 @@ $ToolConfigs = @{
             Extension = ".md"
             Description = "Windsurf Rules"
         }
+        Skills = @{
+            Source = "03-skills"
+            Target = ".windsurf\skills"
+            Extension = ".md"
+            Description = "Windsurf Skills"
+        }
     }
     Antigravity = @{
+        Rules = @{
+            Source = "01-core-rules"
+            Target = ".gemini\rules"
+            Extension = ".md"
+            Description = "Antigravity / Gemini Rules"
+        }
+        Skills = @{
+            Source = "03-skills"
+            Target = ".agents\skills"
+            Extension = ".md"
+            Description = "Antigravity Skills"
+        }
+        Agents = @{
+            Source = "04-agents"
+            Target = ".agents\agents"
+            Extension = ".md"
+            Description = "Antigravity Agents"
+        }
         Files = @(
-            @{ Source = "GEMINI.md"; Target = ".antigravity\GEMINI.md" }
+            @{ Source = "GEMINI.md"; Target = "GEMINI.md" }
         )
+    }
+    Trae = @{
+        Rules = @{
+            Source = "01-core-rules"
+            Target = ".trae\rules"
+            Extension = ".md"
+            Description = "Trae Rules"
+        }
+        Skills = @{
+            Source = "03-skills"
+            Target = ".trae\skills"
+            Extension = ".md"
+            Description = "Trae Skills"
+        }
+    }
+    OpenCode = @{
+        Rules = @{
+            Source = "01-core-rules"
+            Target = ".opencode\rules"
+            Extension = ".md"
+            Description = "OpenCode Rules"
+        }
+        Skills = @{
+            Source = "03-skills"
+            Target = ".opencode\skills"
+            Extension = ".md"
+            Description = "OpenCode Skills"
+        }
+        Agents = @{
+            Source = "04-agents"
+            Target = ".opencode\agents"
+            Extension = ".md"
+            Description = "OpenCode Agents"
+        }
+    }
+    Continue = @{
+        Rules = @{
+            Source = "01-core-rules"
+            Target = ".continue\rules"
+            Extension = ".md"
+            Description = "Continue Rules"
+        }
+        Skills = @{
+            Source = "03-skills"
+            Target = ".continue\skills"
+            Extension = ".md"
+            Description = "Continue Skills"
+        }
+    }
+    Zed = @{
+        Rules = @{
+            Source = "01-core-rules"
+            Target = ".zed\rules"
+            Extension = ".md"
+            Description = "Zed AI Rules"
+        }
+    }
+    Kiro = @{
+        Rules = @{
+            Source = "01-core-rules"
+            Target = ".kiro\steering"
+            Extension = ".md"
+            Description = "Kiro Steering Rules"
+        }
+        Skills = @{
+            Source = "03-skills"
+            Target = ".kiro\skills"
+            Extension = ".md"
+            Description = "Kiro Skills"
+        }
+    }
+    OpenHands = @{
+        Rules = @{
+            Source = "01-core-rules"
+            Target = ".openhands\microagents"
+            Extension = ".md"
+            Description = "OpenHands Microagents"
+        }
+        Skills = @{
+            Source = "03-skills"
+            Target = ".openhands\skills"
+            Extension = ".md"
+            Description = "OpenHands Skills"
+        }
+    }
+    Augment = @{
+        Rules = @{
+            Source = "01-core-rules"
+            Target = ".augment\rules"
+            Extension = ".md"
+            Description = "Augment Rules"
+        }
+        Skills = @{
+            Source = "03-skills"
+            Target = ".augment\skills"
+            Extension = ".md"
+            Description = "Augment Skills"
+        }
+    }
+    Junie = @{
+        Rules = @{
+            Source = "01-core-rules"
+            Target = ".junie\rules"
+            Extension = ".md"
+            Description = "JetBrains Junie Rules"
+        }
+        Skills = @{
+            Source = "03-skills"
+            Target = ".junie\skills"
+            Extension = ".md"
+            Description = "JetBrains Junie Skills"
+        }
     }
 }
 

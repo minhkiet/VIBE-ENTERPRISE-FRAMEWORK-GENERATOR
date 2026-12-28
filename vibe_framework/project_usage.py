@@ -62,7 +62,8 @@ def _session(path, project, mtime_ns, size):
         data = meta.get("payload")
         if not isinstance(data, dict) or not isinstance(data.get("cwd"), str):
             return None
-        if Path(os.path.normpath(data["cwd"])) != project:
+        cwd = Path(data["cwd"])
+        if not cwd.is_absolute() or Path(os.path.realpath(cwd)) != project:
             return None
         sid = data.get("id")
         if not isinstance(sid, str) or not sid:

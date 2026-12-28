@@ -6,9 +6,15 @@ import { promisify } from "node:util";
 import { Client } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { toolContract } from "../dist/contracts/toolContracts.js";
-import { PrivateRuntimeRoot } from "../dist/process/PrivateRuntimeRoot.js";
-import { hashStableFile } from "../dist/filesystem/StableFileHash.js";
-import { mcpTextValue } from "./lib/mcp-verifier-results.mjs";
+import { ArtifactResourceScope } from "../dist/resources/ArtifactResourceScope.js";
+import { requireMcpOutput } from "./lib/mcp-verifier-results.mjs";
+import { closeVerifierResources } from "./lib/verifier-cleanup.mjs";
+import { hashVerifierFile } from "./lib/verifier-file-resources.mjs";
+import {
+  VerifierFixture,
+  withVerifierFixture,
+} from "./lib/verifier-fixture.mjs";
+import { completeEvidenceClient } from "./lib/complete-evidence.mjs";
 
 const options = parseArguments(process.argv.slice(2));
 if (options.help) {
@@ -27,19 +33,25 @@ const expectations =
   options.expectations === null
     ? null
     : JSON.parse(await readFile(options.expectations, "utf8"));
-const root = await PrivateRuntimeRoot.create({
+// This is a shared test parent, not a leased provider-owned Windows runtime.
+const rootFixture = await VerifierFixture.open({
   prefix: "rea-flutter-verifier-",
+  private: false,
 });
+const root = rootFixture.path;
+const resources = new ArtifactResourceScope();
 const entrypoint = resolve("scripts/rea.mjs");
 const environment = Object.fromEntries(
   Object.entries(process.env).filter(([, value]) => typeof value === "string"),
 );
 Object.assign(environment, {
-  TMPDIR: root.path,
-  TMP: root.path,
-  TEMP: root.path,
+  TMPDIR: root,
+  TMP: root,
+  TEMP: root,
 });
-const client = new Client({ name: "flutter-verifier", version: "1" });
+const client = completeEvidenceClient(
+  new Client({ name: "flutter-verifier", version: "1" }),
+);
 const transport = new StdioClientTransport({
   command: process.execPath,
   args: [entrypoint, "mcp"],
@@ -47,10 +59,24 @@ const transport = new StdioClientTransport({
   stderr: "pipe",
 });
 const execute = promisify(execFile);
-try {
+// Server shutdown retries retained provider cleanup and settles before the
+// fixture removes the root; snapshots left under it fail the run and keep it.
+rootFixture.releaseAfter(async () => {
+  await closeVerifierResources([
+    () => client.close(),
+    () => transport.close(),
+    () => resources.close(),
+  ]);
+  assert.deepEqual(
+    await readdir(root),
+    [],
+    `Provider snapshots remain under ${root}`,
+  );
+});
+await withVerifierFixture(rootFixture, async () => {
   await client.connect(transport);
   const apk = resolve(options.apk);
-  const identity = await hashStableFile(apk);
+  const identity = await hashVerifierFile(apk, resources);
   const identified = await run("identify_flutter_build", { path: apk });
   assert.deepEqual(identified.target, { path: apk, ...identity });
   assert.equal(identified.flutter_detected, true);
@@ -98,6 +124,10 @@ try {
   }
   // The same checks apply to the default selection and each remaining ABI.
   const preferred = await run("inspect_dart_aot", { path: apk });
+  assert.ok(
+    abis.some((abi) => abi.abi === preferred.abi),
+    "Default AOT selection must be one of the identified ABIs",
+  );
   for (const abi of abis) {
     const aot =
       abi.abi === preferred.abi
@@ -177,30 +207,17 @@ try {
     const negative = await run("identify_flutter_build", { path: plain });
     assert.deepEqual(negative.target, {
       path: plain,
-      ...(await hashStableFile(plain)),
+      ...(await hashVerifierFile(plain, resources)),
     });
     assert.equal(negative.flutter_detected, false);
     assert.equal(negative.coverage, "complete");
   }
   assert.deepEqual(
-    await hashStableFile(apk),
+    await hashVerifierFile(apk, resources),
     identity,
     "Verification must preserve its input",
   );
-} finally {
-  // Server shutdown retries retained provider cleanup and must settle before success.
-  try {
-    await client.close();
-    await transport.close();
-    assert.deepEqual(
-      await readdir(root.path),
-      [],
-      "Provider snapshots must be released before verification succeeds",
-    );
-  } finally {
-    await root.close();
-  }
-}
+});
 process.stdout.write(
   "all asserted Flutter CLI/MCP checks passed; unverified facets are reported above\n",
 );
@@ -224,12 +241,14 @@ async function run(operation, input) {
     { name: operation, arguments: input },
     { timeout: 60_000 },
   );
-  assert.notEqual(response.isError, true, mcpTextValue(response));
-  const mcp = contract.outputSchema.parse(JSON.parse(mcpTextValue(response)));
+  const mcp = requireMcpOutput(response, operation, contract);
   assert.deepEqual(cli.normalized_result, mcp.normalized_result);
   assert.deepEqual(cli.subject, mcp.subject);
   assert.equal(cli.subject.local_path, input.path);
-  assert.equal(cli.subject.digest.sha256, cli.normalized_result.target.sha256);
+  assert.equal(
+    cli.subject.identity.sha256,
+    cli.normalized_result.target.sha256,
+  );
   assert.deepEqual(cli.limitations, mcp.limitations);
   process.stdout.write(
     `[ok] ${operation}${input.abi === undefined ? "" : ` ${input.abi}`}: CLI/MCP Evidence parity\n`,

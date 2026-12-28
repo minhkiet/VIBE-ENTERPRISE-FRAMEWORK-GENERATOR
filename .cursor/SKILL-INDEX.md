@@ -9,7 +9,7 @@
 > - **Omega Agent Framework v1.14.1 (NEW):** [future-agi/omega](https://github.com/future-agi/omega) (`ai_omega-core` + 7 integration/migration skills, `/omega`) — Framework TypeScript cho multi-agent teams dài hạn (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`), kèm `references/agent-rules.md` và migration guides từ LangChain, LangGraph, OpenAI Agents SDK, Vercel AI SDK, Mastra, Genkit.
 >
 > **Mới (2026-10-13):**
-> - **REA (Reverse Engineer Anything) (NEW):** [morluto/rea](https://github.com/morluto/rea) (v6.4.0) — One CLI & MCP server for reverse engineering native binaries (PE/ELF/Mach-O qua Ghidra/Hopper/IDA), managed .NET, Electron/JS ASAR, Android APKs (JADX), WASM, EVM bytecode, Go binaries, and runtime process observation (pwntools, Frida, LLDB, CDP).
+> - **REA (Reverse Engineer Anything) (NEW):** [morluto/rea](https://github.com/morluto/rea) (v7.0.0) — One CLI & MCP server for reverse engineering native binaries (PE/ELF/Mach-O qua Ghidra/Hopper/IDA), managed .NET, Electron/JS ASAR, Android APKs (JADX), WASM, EVM bytecode, Go binaries, firmware/packaged formats, and runtime process observation (pwntools, Frida, LLDB, CDP).
 > - **reverse-engineer-anything skill:** Evidence preservation, artifact inspection, and cleanroom reconstruction.
 > - **/rea & /reverse commands:** Reverse engineering workflows and automated CLI/MCP routing.
 >
@@ -378,7 +378,7 @@
 | `vbs-scan-security` | `skills/vbs-scan-security/` | **NEW (2026-10-03):** [vbsec](https://github.com/tanviet12/vbsec) — 21 rule cross-language vulnerability scanner, L1-L4 data flow analysis, optional `--sca` (OSV.dev live CVE) + `--auto-fix` (agentic patch loop). Reasoning-based, không pattern-match thuần. 5 language overlays: Go/PHP/TS-JS/Python/.NET. Slash command `/vbs-scan-security`. |
 | `vietnam-payment-review` | `skills/vietnam-payment-review/` | MoMo, SePay, PayOS, ZaloPay |
 | `hackingtool` | `skills/sec_hackingtool/` | **Pentest/OSINT bridge** — 183 tools (nmap, nuclei, sherlock, subfinder, maigret, sqlmap, impacket, …) via `tools/hackingtool-plugin/`. Use `/pentest` slash command. Active scan cần authorization. |
-| `reverse-engineer-anything` | `skills/sec_reverse-engineer-anything/` | **NEW (2026-10-13):** [morluto/rea](https://github.com/morluto/rea) (v6.4.0) — Reverse engineer anything with unified CLI & MCP server. Native binaries (Hopper/Ghidra/IDA), .NET, Electron/JS ASAR, Android APK (JADX), WASM, EVM bytecode, Go binaries, runtime observation with evidence preservation. Slash commands: `/rea`, `/reverse`. |
+| `reverse-engineer-anything` | `skills/sec_reverse-engineer-anything/` | **NEW (2026-10-13, updated 2026-11-30):** [morluto/rea](https://github.com/morluto/rea) (v7.0.0, skill v63) — Reverse engineer anything with unified CLI & MCP server. Native binaries (Hopper/Ghidra/IDA), .NET, Electron/JS ASAR, Android APK (JADX), WASM, EVM bytecode, Go binaries, firmware/packaged formats, runtime observation with evidence preservation. Slash commands: `/rea`, `/reverse`. |
 | `reverse-api-engineer` | `skills/sec_reverse-api-engineer/` | **NEW (2026-12-26):** [kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer) (v0.19.0) — Turn websites into typed API clients across 10 languages via browser capture & HAR (`chrome-mcp`, Playwright `auto`, `agent-browser`). Slash command: `/reverse-api-engineer`. |
 
 ### 6.2 Security Rules
@@ -841,7 +841,7 @@ web-cloner + site-crawler + route-discovery + full-site-clone + image-workflow
 ### Bundle A: Web & Dashboard
 ```markdown
 1. evondev-ui-ux (app UI - dashboard, danh sách, bảng, form)
-2. ui-ux-pro-max (design system generator - 117k stars)
+2. ui-ux-pro-max (design system generator v2.15.0 - 117k stars)
 3. frontend-taste (anti-slop frontend)
 4. hallmark v2.0.0 (floor/reflex/finish gates)
 5. dashboard-ui (components)

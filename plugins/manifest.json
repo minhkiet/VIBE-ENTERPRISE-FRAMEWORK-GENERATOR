@@ -1,6 +1,6 @@
 {
   "name": "vibe-enterprise-framework-plugins",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "Official plugin collection for Vibe Enterprise Framework",
   "author": "Vibe Enterprise Framework Team",
   "homepage": "https://github.com/minhkiet/VIBE-ENTERPRISE-FRAMEWORK-GENERATOR",
@@ -63,6 +63,70 @@
       "manifest": "hackingtool/manifest.json",
       "description": "183+ pentesting and OSINT tools integration for automated security recon and vulnerability audit.",
       "category": "Security",
+      "enabled": true
+    },
+    {
+      "id": "vibe-framework-superpowers",
+      "name": "Superpowers Methodology",
+      "path": "superpowers",
+      "entry": "superpowers/index.js",
+      "manifest": "superpowers/manifest.json",
+      "description": "Superpowers agentic methodology: brainstorming, planning, TDD, systematic debugging, and multi-agent collaboration.",
+      "category": "Methodology",
+      "enabled": true
+    },
+    {
+      "id": "vibe-framework-enterprise-spec-kit",
+      "name": "Enterprise Spec Kit",
+      "path": "enterprise-spec-kit",
+      "manifest": "enterprise-spec-kit/manifest.json",
+      "description": "7-phase SDD protocol (Constitution -> Specify -> Clarify -> Plan -> Checklist -> Tasks -> Implement).",
+      "category": "Development",
+      "enabled": true
+    },
+    {
+      "id": "vibe-framework-performance-guard",
+      "name": "Performance Guard",
+      "path": "performance-guard",
+      "manifest": "performance-guard/manifest.json",
+      "description": "Core Web Vitals, context token economy, and database query optimization gates.",
+      "category": "Performance",
+      "enabled": true
+    },
+    {
+      "id": "vibe-framework-quality-engineering",
+      "name": "Quality Engineering",
+      "path": "quality-engineering",
+      "manifest": "quality-engineering/manifest.json",
+      "description": "Prove-It TDD pattern enforcement (Red-Green-Refactor) and coverage requirements.",
+      "category": "Quality",
+      "enabled": true
+    },
+    {
+      "id": "vibe-framework-security-compliance",
+      "name": "Security & Compliance",
+      "path": "security-compliance",
+      "manifest": "security-compliance/manifest.json",
+      "description": "Zero hardcoded secrets, boundary validation, OWASP Top 10 guard, and payment webhook verification.",
+      "category": "Security",
+      "enabled": true
+    },
+    {
+      "id": "vibe-framework-vibe-sync",
+      "name": "Vibe Sync",
+      "path": "vibe-sync",
+      "manifest": "vibe-sync/manifest.json",
+      "description": "Universal multi-tool synchronization and environment diagnostics for Antigravity, Codex, Cursor, Windsurf, Trae, OpenCode, and more.",
+      "category": "Integration",
+      "enabled": true
+    },
+    {
+      "id": "vibe-framework-agent-orchestrator",
+      "name": "Agent Orchestrator",
+      "path": "agent-orchestrator",
+      "manifest": "agent-orchestrator/manifest.json",
+      "description": "Cross-agent persona and lifecycle orchestrator (/spec -> /plan -> /build -> /test -> /review -> /ship).",
+      "category": "Orchestration",
       "enabled": true
     }
   ]

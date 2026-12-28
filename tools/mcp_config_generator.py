@@ -12,6 +12,7 @@ Usage:
     python mcp_config_generator.py --add pinterest --output mcp.json
     python mcp_config_generator.py --add gflow --output mcp.json
     python mcp_config_generator.py --add gflow-readonly --output mcp.json
+    python mcp_config_generator.py --add prompting-ui --output mcp.json
     python mcp_config_generator.py --target codex --add gflow
 """
 
@@ -386,6 +387,55 @@ class McpConfigGenerator:
                 "args": ["-y", "rea-agents", "mcp"],
                 "description": "REA - Reverse Engineer Anything: native binaries, Electron/JS, APK, WASM via MCP",
             }
+
+    def add_prompting_catalog(self):
+        """Add Prompting UI Catalog MCP server (offline layouts/specimens/kits search)."""
+        prompting_dir = self.workspace_root / "tools" / "prompting-ui-mcp"
+        catalog_script = prompting_dir / "mcp" / "catalog.mjs"
+        if not catalog_script.exists():
+            return
+
+        self.config.mcpServers["prompting-catalog"] = McpServer(
+            command="node",
+            args=[self._to_target_path(catalog_script)],
+            cwd=self._to_target_path(prompting_dir),
+            description="Prompting UI Catalog MCP - offline search for 37 layouts, 161 specimens, 29 App Kits, 15 templates and 12 UI resources (EN/VI)",
+        ).to_dict()
+
+    def add_prompting_studio(self):
+        """Add Prompting UI Studio MCP server (3-device capture, density metrics, Impeccable + mobile checks)."""
+        prompting_dir = self.workspace_root / "tools" / "prompting-ui-mcp"
+        studio_script = prompting_dir / "mcp" / "studio.mjs"
+        if not studio_script.exists():
+            return
+
+        self.config.mcpServers["prompting-studio"] = McpServer(
+            command="node",
+            args=[self._to_target_path(studio_script)],
+            cwd=self._to_target_path(prompting_dir),
+            description="Prompting UI Studio MCP - 3-device visual capture, density metrics, flow runner, and Impeccable + mobile checks",
+        ).to_dict()
+
+    def add_prompting_ui(self):
+        """Add both Prompting UI MCP servers (prompting-catalog and prompting-studio)."""
+        self.add_prompting_catalog()
+        self.add_prompting_studio()
+
+    def add_fast_anything(self):
+        """Add fast-anything MCP server (EL4CTEO/fast-anything)."""
+        import shutil
+        if shutil.which("fast-anything"):
+            self.config.mcpServers["fast-anything"] = {
+                "command": "fast-anything",
+                "args": ["mcp"],
+                "description": "fast-anything - Profile apps and port hottest pure functions to Rust with parity verification",
+            }
+        else:
+            self.config.mcpServers["fast-anything"] = {
+                "command": "npx",
+                "args": ["-y", "@el4cteo/fast-anything", "mcp"],
+                "description": "fast-anything - Profile apps and port hottest pure functions to Rust with parity verification",
+            }
     
     def add_external(self, name: str, config: dict):
         """Add external MCP server."""
@@ -516,8 +566,8 @@ def main():
         dest="add_servers",
         choices=[
             "vercel", "browser", "zalo", "telegram", "facebook", "google",
-            "shopee", "rea", "pinterest", "file-ops", "codegraph", "second-brain",
-            "gflow", "gflow-readonly",
+            "shopee", "rea", "fast-anything", "pinterest", "file-ops", "codegraph", "second-brain",
+            "gflow", "gflow-readonly", "prompting-catalog", "prompting-studio", "prompting-ui",
         ],
         help="Add additional MCP servers"
     )
@@ -545,12 +595,16 @@ def main():
         print("  google   - Google APIs")
         print("  shopee   - Shopee Seller API")
         print("  rea      - REA Reverse Engineer Anything")
+        print("  fast-anything - Profile apps and port hottest pure functions to Rust")
         print("  pinterest - Pinterest image/video search and download")
         print("  file-ops - Local workspace file operations")
         print("  codegraph - Local code graph backed by vibe framework")
         print("  second-brain - Grounded RAG, token-saving briefs & anti-repetition advisor")
         print("  gflow    - gflow-cli MCP for Google Flow image/video generation")
         print("  gflow-readonly - gflow-cli MCP without spend/generate tools")
+        print("  prompting-catalog - Prompting UI Catalog MCP (offline layouts/specimens/kits)")
+        print("  prompting-studio  - Prompting UI Studio MCP (3-device capture & Impeccable/mobile checks)")
+        print("  prompting-ui      - Both prompting-catalog and prompting-studio MCP servers")
         return 0
     
     # Generate config
@@ -575,6 +629,8 @@ def main():
                 generator.add_shopee()
             elif server == "rea":
                 generator.add_rea()
+            elif server == "fast-anything":
+                generator.add_fast_anything()
             elif server == "pinterest":
                 generator.add_pinterest()
             elif server == "file-ops":
@@ -587,6 +643,12 @@ def main():
                 generator.add_gflow()
             elif server == "gflow-readonly":
                 generator.add_gflow_readonly()
+            elif server == "prompting-catalog":
+                generator.add_prompting_catalog()
+            elif server == "prompting-studio":
+                generator.add_prompting_studio()
+            elif server == "prompting-ui":
+                generator.add_prompting_ui()
     
     # Print summary
     generator.print_summary()

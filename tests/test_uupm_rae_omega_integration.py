@@ -83,7 +83,7 @@ class TestUupmRaeOmegaIntegration(unittest.TestCase):
                     raw_bytes.startswith(b"\xef\xbb\xbf"),
                     f"UTF-8 BOM found in {skill_md}",
                 )
-                text = raw_bytes.decode("utf-8")
+                text = raw_bytes.decode("utf-8").replace("\r\n", "\n")
                 self.assertTrue(text.startswith("---\n"), f"Missing YAML frontmatter in {skill_md}")
                 match = re.search(r"(?m)^name:\s*(.+?)\s*$", text.split("\n---", 1)[0])
                 self.assertIsNotNone(match, f"Missing name: field in {skill_md}")

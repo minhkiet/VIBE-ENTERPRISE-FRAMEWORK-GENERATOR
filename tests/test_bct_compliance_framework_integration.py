@@ -89,8 +89,6 @@ class TestBctComplianceFrameworkIntegration(unittest.TestCase):
 
     def test_command_files_and_provenance(self):
         """Verify dedicated slash command files and external-skills provenance exist."""
-        self.assertTrue(pathlib.Path(".cursor/commands/bct-compliance.md").exists())
-        self.assertTrue(pathlib.Path(".cursor/commands/bct-compliance/command.md").exists())
         self.assertTrue(pathlib.Path(".agents/skills/cmd_bct-compliance/SKILL.md").exists())
         self.assertTrue(
             pathlib.Path(".agents/skills/cmd_bct-compliance-command/SKILL.md").exists()

@@ -59,6 +59,7 @@ skill-name/
 | [payos](./payos/) | PayOS Open Banking Gateway API v2 (VietQR, Payment Links, Webhook Checksum HMAC-SHA256) |
 | [pay2s](./pay2s/) | Pay2S Vietnam Bank Webhook & Recipient Name Lookup (Bearer Token Auth, Tra cứu chủ tài khoản) |
 | [bct-compliance](./bct-compliance/) | BCT Auto-Compliance theo Luật TMĐT & Nghị định 248/2026/NĐ-CP (8 trang chính sách, footer pháp nhân, xuất PDF & nộp online.gov.vn) |
+| [ui_prompting-ui](./ui_prompting-ui/) | Prompting UI MCP (prompting-catalog + prompting-studio + studio-gate) — tra 37 layouts, 161 specimens, 29 App Kits, chụp 3 thiết bị và kiểm Impeccable + mobile |
 
 ### External bundle: Claude-BugHunter
 

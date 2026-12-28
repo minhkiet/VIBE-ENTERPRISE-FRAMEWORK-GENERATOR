@@ -109,13 +109,12 @@ class TestPay2SFrameworkIntegration(unittest.TestCase):
         self.assertIn("PAY2S_WEBHOOK_TOKEN", review_text)
         self.assertIn("api.pay2s.vn/userapi/get-recipient-name", review_text)
 
-        cmd_text = pathlib.Path(".cursor/commands/payment/command.md").read_text(encoding="utf-8")
+        cmd_text = pathlib.Path(".agents/skills/cmd_payment-command/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("Pay2S (Pay2S Banking Webhook & Recipient Name API)", cmd_text)
         self.assertIn("PAY2S_WEBHOOK_TOKEN", cmd_text)
 
         # Dedicated command files exist
-        self.assertTrue(pathlib.Path(".cursor/commands/pay2s/command.md").exists())
-        self.assertTrue(pathlib.Path(".cursor/commands/pay2s.md").exists())
+        self.assertTrue(pathlib.Path(".agents/skills/cmd_pay2s/SKILL.md").exists())
         self.assertTrue(pathlib.Path(".agents/skills/cmd_pay2s-command/SKILL.md").exists())
 
         # Dedicated skill files exist

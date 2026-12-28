@@ -45,6 +45,19 @@ Trang hiển thị token đầu vào, token đầu vào đã cache, token đầu
 Token được tính theo chênh lệch giữa các bản ghi tích lũy của mỗi phiên, theo múi giờ
 của máy chạy dashboard. Ngày thiếu bản ghi có dấu `—`.
 
+Mục **Phiên và yêu cầu tốn token nhất** xếp tối đa năm phiên Codex mỗi dự án
+trong khoảng 7/14/30 ngày đã chọn. Bảng hiển thị lượt tốn nhất của từng phiên
+và của toàn dự án. Token của một yêu cầu là phần tăng trong lượt Codex tương ứng,
+gồm cả đầu vào đã cache. Nếu lượt có thêm tin nhắn, tổng phản ánh cả lượt.
+Dashboard chỉ đọc đoạn trích yêu cầu từ log Codex để hiển thị. Nếu log thiếu
+nội dung yêu cầu hoặc thiếu ranh giới lượt, dashboard báo thiếu dữ liệu.
+Bấm **Chi tiết phiên** để xem tổng token, đầu vào, cache và đầu ra của từng lượt
+trong khoảng đã chọn. Có thể sắp xếp theo token giảm dần, tăng dần hoặc theo thứ
+tự yêu cầu. Dấu `—` cho biết lượt đó thiếu số liệu. Số token chưa gắn được với
+yêu cầu vẫn xuất hiện trong tổng phiên và được ghi rõ phía trên bảng.
+**Mở phiên gốc trong Codex** mở liên kết phiên bằng ứng dụng desktop đã đăng ký
+giao thức `codex://` và có quyền truy cập phiên đó.
+
 `projects watch` lưu thời điểm phát hiện thay đổi vào cơ sở dữ liệu danh sách.
 Lần quét đầu là mốc ban đầu. Lịch sử có từ lần chạy phiên bản watch hỗ trợ ghi thời điểm.
 Mỗi ngày hiển thị số lần phát hiện thay đổi và tối đa mười bản ghi gần nhất mỗi dự án,

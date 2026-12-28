@@ -6,7 +6,7 @@ import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from .project_usage import project_dir, projects_usage
+from .project_usage import project_dir, projects_usage, session_details
 from .projects import registry
 
 
@@ -33,12 +33,16 @@ def _observation(row):
             "at": datetime.fromtimestamp(row["observed_at"]).astimezone().isoformat()}
 
 
-def project_overview(days):
+def _project_dates(days):
     today = date.today()
-    start = today - timedelta(days=days - 1)
-    dates = [(start + timedelta(days=i)).isoformat() for i in range(days)]
-    lower = datetime.combine(start, datetime.min.time()).timestamp()
-    upper = datetime.combine(today + timedelta(days=1), datetime.min.time()).timestamp()
+    return [today - timedelta(days=i) for i in reversed(range(days))]
+
+
+def project_overview(days):
+    local_days = _project_dates(days)
+    dates = [day.isoformat() for day in local_days]
+    lower = datetime.combine(local_days[0], datetime.min.time()).timestamp()
+    upper = datetime.combine(local_days[-1] + timedelta(days=1), datetime.min.time()).timestamp()
     with registry() as db:
         db.execute("BEGIN")  # One consistent view of the registry and its observations.
         projects = {}
@@ -70,11 +74,26 @@ def project_overview(days):
             if len(bucket["events"]) < 10:
                 bucket["events"].append(_observation(row))
 
-    usage = projects_usage((item["path"] for item in projects.values()), include_daily=True)
+    usage = projects_usage((item["path"] for item in projects.values()), include_daily=True,
+                           ranking_days=set(dates))
     for item in projects.values():
         counters = usage[project_dir(item["path"])]
+        item["top_sessions"] = counters["top_sessions"]
+        item["top_request"] = counters["top_request"]
         for day in dates:
             if day in counters["daily"]:
                 item["daily"].setdefault(day, {})["tokens"] = counters["daily"][day]
     return {"dates": dates, "projects": list(projects.values()),
             "updated_at": datetime.now().astimezone().isoformat()}
+
+
+def project_session_detail(project, session, days):
+    with registry() as db:
+        row = db.execute("SELECT path FROM projects WHERE path = ?", (project,)).fetchone()
+    if row is None:
+        return None
+    dates = [day.isoformat() for day in _project_dates(days)]
+    detail = session_details(row["path"], session, set(dates))
+    if detail is None:
+        return None
+    return {**detail, "project": Path(row["path"]).name, "dates": dates}

@@ -11,6 +11,7 @@ Endpoints:
     GET /api/memory    → MemoryManager entries (sample, capped)
     GET /projects      → daily overview across registered projects
     GET /api/projects  → project observations and daily Codex token deltas
+    GET /api/projects/session → Codex requests and per-request token deltas
 
 Usage:
     >>> from vibe_framework import Dashboard
@@ -185,7 +186,7 @@ class Dashboard:
                         self._send(404, b"Dashboard HTML not found", "text/plain")
                     return
 
-                if path == "/api/projects":
+                if path in {"/api/projects", "/api/projects/session"}:
                     # Cross-project data is local by default, including when the
                     # existing dashboard is bound to a network interface.
                     host = self.headers.get("Host", "").split(":", 1)[0].lower()
@@ -203,12 +204,23 @@ class Dashboard:
 
                     import sqlite3
 
-                    from .projects_dashboard import project_overview
+                    from .projects_dashboard import project_overview, project_session_detail
 
                     try:
-                        data = project_overview(days)
+                        if path == "/api/projects":
+                            data = project_overview(days)
+                        else:
+                            project = query.get("project", [None])[0]
+                            session = query.get("session", [None])[0]
+                            if not project or not session:
+                                self._send(400, b'{"error":"project and session are required"}', "application/json")
+                                return
+                            data = project_session_detail(project, session, days)
                     except (OSError, sqlite3.Error):
                         self._send(503, b'{"error":"project data unavailable"}', "application/json")
+                        return
+                    if data is None:
+                        self._send(404, b'{"error":"session not found"}', "application/json")
                         return
                     self._send(200, json.dumps(data).encode("utf-8"), "application/json")
                     return

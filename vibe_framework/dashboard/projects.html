@@ -39,6 +39,49 @@
       <p class="project-hint">Ngày theo múi giờ của máy chạy dashboard. Token cache đã nằm trong đầu vào.</p>
     </section>
 
+    <section class="project-rankings" aria-labelledby="project-ranking-heading">
+      <div class="project-section-heading">
+        <div>
+          <h2 id="project-ranking-heading">Phiên và yêu cầu tốn token nhất</h2>
+          <p id="project-ranking-range" class="project-hint">Đang đọc số liệu phiên Codex…</p>
+        </div>
+      </div>
+      <div id="project-rankings"></div>
+    </section>
+
+    <dialog id="codex-session-dialog" class="project-card project-session-dialog" aria-labelledby="codex-session-title">
+      <header class="project-session-header">
+        <div>
+          <h2 id="codex-session-title">Chi tiết phiên Codex</h2>
+          <p id="codex-session-meta" class="project-hint"></p>
+        </div>
+        <div class="project-dialog-actions">
+          <a id="codex-session-original" class="project-button" rel="noreferrer" hidden>Mở phiên gốc trong Codex</a>
+          <form method="dialog"><button class="project-button" autofocus>Đóng</button></form>
+        </div>
+      </header>
+      <p id="codex-session-status" role="status" class="project-hint"></p>
+      <div id="codex-session-toolbar" class="project-session-toolbar" hidden>
+        <label>Sắp xếp yêu cầu
+          <select id="codex-session-sort">
+            <option value="desc">Token cao nhất trước</option>
+            <option value="asc">Token thấp nhất trước</option>
+            <option value="order">Thứ tự yêu cầu</option>
+          </select>
+        </label>
+      </div>
+      <div id="codex-session-table" class="project-table-wrap" role="region" tabindex="0"
+           aria-label="Token của từng yêu cầu" hidden>
+        <table class="table project-requests-table">
+          <thead><tr>
+            <th scope="col">Yêu cầu</th><th scope="col">Tổng token</th><th scope="col">Đầu vào</th>
+            <th scope="col">Cache</th><th scope="col">Đầu ra</th>
+          </tr></thead>
+          <tbody id="codex-session-requests"></tbody>
+        </table>
+      </div>
+    </dialog>
+
     <div class="project-section-heading">
       <h2 id="project-detail-heading">Chi tiết theo ngày</h2>
       <label class="project-date">Ngày<select id="project-date" aria-label="Ngày xem thống kê"></select></label>

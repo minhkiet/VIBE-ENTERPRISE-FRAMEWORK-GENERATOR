@@ -42,6 +42,50 @@
   font-variant-numeric: tabular-nums; font-weight: 650; overflow-wrap: anywhere;
 }
 .project-table-wrap { overflow-x: auto; }
+#project-rankings { display: grid; gap: var(--sp-3); }
+.project-ranking { padding: clamp(1rem, 3vw, 1.5rem); min-width: 0; }
+.project-ranking h3, .project-ranking h4 { margin: 0; font-size: var(--fs-body); }
+.project-ranking h4 { color: var(--accent); font-size: var(--fs-sm); }
+.project-top-request {
+  margin-top: var(--sp-3); padding: var(--sp-3);
+  border-left: 2px solid var(--accent-line); background: var(--bg-2); border-radius: var(--r-sm);
+}
+.project-ranking .project-request { overflow-wrap: anywhere; color: var(--fg-0); }
+.project-ranked-sessions { margin: var(--sp-3) 0 0; padding-left: 1.6rem; }
+.project-ranked-session { padding: var(--sp-3) 0; border-top: 1px solid var(--border-soft); }
+.project-ranked-session::marker { color: var(--fg-1); font-variant-numeric: tabular-nums; }
+.project-session-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--sp-3); }
+.project-session-action { display: grid; justify-items: end; gap: var(--sp-1); }
+.project-session-tokens {
+  white-space: nowrap;
+  color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.project-button {
+  min-height: 38px; padding: var(--sp-1) var(--sp-3); border: 1px solid var(--accent-line);
+  border-radius: var(--r-sm); background: var(--bg-2); color: var(--fg-0);
+  font: inherit; font-size: var(--fs-sm); cursor: pointer;
+}
+.project-button:hover { background: var(--accent-dim); }
+a.project-button:not([hidden]) { display: inline-flex; align-items: center; text-decoration: none; }
+.project-session-dialog {
+  color: var(--fg-0); width: min(56rem, calc(100vw - 2rem)); max-height: 85dvh;
+  padding: clamp(1rem, 3vw, 1.5rem); overflow: auto;
+}
+.project-session-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.project-session-header { display: flex; align-items: start; justify-content: space-between; gap: var(--sp-3); }
+.project-session-header > div { min-width: 0; overflow-wrap: anywhere; }
+.project-dialog-actions { display: flex; flex: 0 0 auto; align-items: start; gap: var(--sp-2); }
+.project-session-toolbar { margin-top: var(--sp-3); }
+.project-session-toolbar label { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); }
+.project-session-dialog .project-table-wrap { margin-top: var(--sp-3); }
+.project-requests-table { min-width: 580px; }
+.project-requests-table th[scope="row"] {
+  text-align: left; padding: var(--sp-3) var(--sp-4); color: var(--fg-0); overflow-wrap: anywhere;
+  font-size: var(--fs-sm); text-transform: none; letter-spacing: normal;
+}
+.project-requests-table th:nth-child(n+2), .project-requests-table td {
+  text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
 .project-table { min-width: 760px; }
 .project-table th { color: var(--fg-1); }
 .project-table th[scope="row"] {
@@ -61,4 +105,9 @@
   .project-main { padding-inline: var(--sp-4); }
   .project-metrics { grid-template-columns: 1fr; }
   .project-event details { margin-left: 0; }
+  .project-session-layout { grid-template-columns: minmax(0, 1fr); }
+  .project-session-action { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .project-session-header { flex-wrap: wrap; }
+  .project-dialog-actions { flex-wrap: wrap; }
+  .project-requests-table th[scope="row"] { max-width: 12rem; }
 }

@@ -260,13 +260,18 @@ def build_portable_bundle(
 
     # 4. Copy essential Second Brain skill & rule templates
     templates_copied: List[str] = []
+    rule_candidates = [
+        repo_root / "vibe-code-framework" / "07-adapters" / "cursor" / "rules" / "second-brain-recall.mdc",
+        repo_root / ".cursor" / "rules" / "second-brain-recall.mdc",
+    ]
+    rule_src = next((p for p in rule_candidates if p.is_file()), rule_candidates[0])
     template_pairs = [
         (
             repo_root / "vibe-code-framework" / "03-skills" / "ai_second-brain" / "SKILL.md",
             output_dir / "templates" / "skills" / "ai_second-brain" / "SKILL.md",
         ),
         (
-            repo_root / ".cursor" / "rules" / "second-brain-recall.mdc",
+            rule_src,
             output_dir / "templates" / "rules" / "second-brain-recall.mdc",
         ),
     ]

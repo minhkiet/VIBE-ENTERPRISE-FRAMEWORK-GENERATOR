@@ -152,9 +152,7 @@ class TestUupmRaeOmegaIntegration(unittest.TestCase):
 
     def test_commands_and_normalizer(self):
         """Verify slash commands and normalize_skill_names classification."""
-        self.assertTrue((REPO_ROOT / ".cursor" / "commands" / "reverse-api-engineer.md").is_file())
         self.assertTrue((REPO_ROOT / ".agents" / "skills" / "cmd_reverse-api-engineer" / "SKILL.md").is_file())
-        self.assertTrue((REPO_ROOT / ".cursor" / "commands" / "omega.md").is_file())
         self.assertTrue((REPO_ROOT / ".agents" / "skills" / "cmd_omega" / "SKILL.md").is_file())
 
         self.assertEqual(classify_skill("ui-ux-pro-max"), "ui_ui-ux-pro-max")

@@ -6,13 +6,27 @@ from pathlib import Path
 from typing import Optional
 
 try:
-    from dotenv import load_dotenv
+    from dotenv import find_dotenv, load_dotenv
 except ImportError:  # pragma: no cover - optional when running without python-dotenv
+    find_dotenv = None
+
     def load_dotenv(*_args, **_kwargs) -> bool:
         return False
 
 
-load_dotenv()
+def _safe_load_dotenv() -> None:
+    try:
+        if find_dotenv is not None:
+            dotenv_path = find_dotenv(usecwd=True)
+            if dotenv_path:
+                load_dotenv(dotenv_path=dotenv_path)
+            return
+        load_dotenv()
+    except (AssertionError, OSError, RuntimeError):
+        return
+
+
+_safe_load_dotenv()
 
 
 @dataclass(frozen=True)

@@ -293,6 +293,7 @@ def init_project(
             p_root,
             [
                 "templates/rules/second-brain-recall.mdc",
+                "vibe-code-framework/07-adapters/cursor/rules/second-brain-recall.mdc",
                 ".cursor/rules/second-brain-recall.mdc",
             ],
         )

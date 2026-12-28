@@ -443,9 +443,8 @@ class TestFrameworkMcpCliAndSkillIntegration(unittest.TestCase):
             ".cursor/skills/ai_second-brain/SKILL.md",
             ".agents/skills/ai_second-brain/SKILL.md",
             ".claude/skills/ai_second-brain/SKILL.md",
-            ".cursor/commands/second-brain.md",
             ".agents/skills/cmd_second-brain/SKILL.md",
-            ".cursor/rules/second-brain-recall.mdc",
+            "vibe-code-framework/07-adapters/cursor/rules/second-brain-recall.mdc",
             "mcp/second_brain_server.py",
         ):
             self.assertTrue((repo_root / rel).exists(), f"Missing {rel}")

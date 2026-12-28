@@ -36,6 +36,7 @@ from .skill_discovery import SkillDiscovery, get_shared_registry
 from .token_optimizer import BLOCK_SEPARATOR, CompressionStrategy, TokenOptimizer
 
 if TYPE_CHECKING:
+    from .second_brain.config import SecondBrainConfig
     from .tdam_integration import TDAMIntegration, MemoryLayer, MemoryItem
 
 logger = logging.getLogger(__name__)
@@ -55,6 +56,11 @@ class ContextResult:
     memories: list[dict] = field(default_factory=list)
     persona: Optional[str] = None
     canvas: Optional[str] = None
+    # Second Brain integration fields (token saving, grounding & anti-repetition)
+    second_brain_brief: Optional[str] = None
+    second_brain_tokens_saved: int = 0
+    stale_warnings: list[str] = field(default_factory=list)
+    anti_repetition_hints: list[str] = field(default_factory=list)
 
 
 class ContextBuilder:
@@ -316,3 +322,75 @@ class ContextBuilder:
             }
             for item in items
         ]
+
+    # === Second Brain Integration (Token Saving, Grounding & Anti-Repetition) ===
+
+    def set_second_brain(self, config: "SecondBrainConfig") -> None:
+        """Attach a SecondBrainConfig for grounded, token-budgeted recall."""
+        self._second_brain_config = config
+
+    def build_with_second_brain(
+        self,
+        request: str,
+        session_id: Optional[str] = None,
+        max_skills: int = 5,
+        max_brain_tokens: int = 600,
+        skip_seen: bool = True,
+    ) -> ContextResult:
+        """
+        Build context combining detected skills with a compact, citation-grounded
+        Second Brain brief. Avoids repeating chunks already delivered in `session_id`.
+        """
+        from .second_brain import load_config, suggest_for_ai
+
+        base = self.build(request, max_skills=max_skills)
+        cfg = getattr(self, "_second_brain_config", None) or load_config(base_dir=self.root.parent)
+
+        if not cfg.sqlite_db_path.exists() and cfg.vector_backend == "sqlite":
+            return base
+
+        suggestion = suggest_for_ai(
+            query=request,
+            max_tokens=max_brain_tokens,
+            session_id=session_id,
+            skip_seen=skip_seen,
+            config=cfg,
+        )
+        if not suggestion.grounded or not suggestion.brief:
+            return base
+
+        combined = (
+            f"{suggestion.brief}{BLOCK_SEPARATOR}{base.text}"
+            if base.text
+            else suggestion.brief
+        )
+        available = self.optimizer.budget.available_for_context
+        budget = (
+            int(self.optimizer.max_tokens * self.optimizer.compression_threshold)
+            if available <= 0
+            else int(available * self.optimizer.compression_threshold)
+        )
+        raw_tokens = self.optimizer.estimate_tokens(combined)
+        truncated = raw_tokens > budget
+        text = (
+            self.optimizer.compress(
+                combined,
+                target_tokens=budget,
+                strategy=CompressionStrategy.BLOCK_AWARE,
+            )
+            if truncated
+            else combined
+        )
+
+        return ContextResult(
+            text=text,
+            tokens=self.optimizer.estimate_tokens(text),
+            skill_count=base.skill_count,
+            truncated=truncated or base.truncated,
+            skills_used=list(base.skills_used),
+            skipped=list(base.skipped),
+            second_brain_brief=suggestion.brief,
+            second_brain_tokens_saved=suggestion.tokens_saved,
+            stale_warnings=list(suggestion.stale_warnings),
+            anti_repetition_hints=list(suggestion.anti_repetition_hints),
+        )

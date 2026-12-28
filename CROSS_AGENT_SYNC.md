@@ -64,6 +64,9 @@ These skills require no modification across agents:
 | perf-optimization | ✅ | ✅ | ✅ | ✅ |
 | stability | ✅ | ✅ | ✅ | ✅ |
 | data-quality | ✅ | ✅ | ✅ | ✅ |
+| ui-ux-pro-max (v2.15.0 + 6 sibling design skills) | ✅ | ✅ | ✅ | ✅ |
+| reverse-api-engineer (v0.19.0) | ✅ | ✅ | ✅ | ✅ |
+| omega-core (v1.14.1 + 7 integration/migration skills) | ✅ | ✅ | ✅ | ✅ |
 | **Superpowers v7.0.2 (obra/superpowers)** | | | | |
 | using-superpowers | ✅ | ✅ | ✅ | ✅ |
 | brainstorming | ✅ | ✅ | ✅ | ✅ |

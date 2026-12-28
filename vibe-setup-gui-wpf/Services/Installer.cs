@@ -320,6 +320,21 @@ namespace CursorSetupWpf.Services
                     "build_context", "dump_context"
                 }
             ),
+            // second-brain - vendored 4-stage grounded RAG & anti-repetition advisor MCP
+            (
+                "second-brain",
+                null,
+                null,
+                "Second Brain MCP",
+                "Token-saving grounded RAG, freshness verification, and anti-repetition AI suggestions.",
+                new[]
+                {
+                    "second_brain_suggest", "second_brain_get_chunk", "second_brain_verify",
+                    "second_brain_remember", "second_brain_supersede", "second_brain_search",
+                    "second_brain_ask", "second_brain_capture_note", "second_brain_capture_url",
+                    "second_brain_capture_file", "second_brain_ingest", "second_brain_stats"
+                }
+            ),
             // prompting-catalog - vendored Prompting UI Catalog MCP (Node.js stdio)
             (
                 "prompting-catalog",
@@ -1329,6 +1344,27 @@ namespace CursorSetupWpf.Services
                             ["env"] = new Dictionary<string, string>
                             {
                                 ["PYTHONPATH"] = installPath
+                            },
+                            ["description"] = entry.Description,
+                        };
+                    }
+                    // second-brain MCP - standalone vendored grounded RAG & anti-repetition advisor
+                    else if (entry.ServerKey == "second-brain")
+                    {
+                        string secondBrainScript = Path.Combine(installPath, "mcp", "second_brain_server.py");
+                        if (!File.Exists(secondBrainScript))
+                        {
+                            continue;
+                        }
+                        servers[entry.ServerKey] = new Dictionary<string, object>
+                        {
+                            ["command"] = "python",
+                            ["args"] = new[] { secondBrainScript },
+                            ["cwd"] = installPath,
+                            ["env"] = new Dictionary<string, string>
+                            {
+                                ["PYTHONPATH"] = installPath,
+                                ["SECOND_BRAIN_ROOT"] = installPath
                             },
                             ["description"] = entry.Description,
                         };

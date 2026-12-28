@@ -156,14 +156,18 @@ class CrossAgentSkillRegistry:
         "karpathy-coding",
         "frontend-taste",
         "frontend-review",
+        "ui-ux-pro-max",
         "full-output",
         "security-review",
+        "reverse-api-engineer",
+        "omega-core",
         "test-analysis",
         "perf-optimization",
         "fast-anything",
         "stability",
         "data-quality",
         "code-graph-analysis",
+        "second-brain",
         "karpathy",
         # Superpowers v7.0.2 Methodology Skills
         "using-superpowers",
@@ -203,6 +207,7 @@ class CrossAgentSkillRegistry:
             # Security
             "security-review",
             "vietnam-payment-review",
+            "reverse-api-engineer",
             "ho-so-tmdt",
             # Domain
             "vietnam-address",
@@ -210,6 +215,8 @@ class CrossAgentSkillRegistry:
             "bazi",
             "document-ocr",
             # AI & RAG
+            "second-brain",
+            "omega-core",
             "weknora-kb",
             "weknora-agent",
             "video-generation",
@@ -220,6 +227,7 @@ class CrossAgentSkillRegistry:
             # Performance
             "code-graph-analysis",
             # Quality
+            "second-brain",
             "test-analysis",
             "perf-optimization",
             "fast-anything",
@@ -253,11 +261,15 @@ class CrossAgentSkillRegistry:
             "frontend-taste",
             "frontend-review",
             "frontend-redesign",
+            "ui-ux-pro-max",
             # Security
             "security-review",
             "vietnam-payment-review",
+            "reverse-api-engineer",
             "ho-so-tmdt",
             # Quality
+            "second-brain",
+            "omega-core",
             "test-analysis",
             "perf-optimization",
             "fast-anything",
@@ -290,11 +302,15 @@ class CrossAgentSkillRegistry:
             "frontend-taste",
             "frontend-review",
             "frontend-redesign",
+            "ui-ux-pro-max",
             # Security
             "security-review",
             "vietnam-payment-review",
+            "reverse-api-engineer",
             "ho-so-tmdt",
             # Quality
+            "second-brain",
+            "omega-core",
             "test-analysis",
             "perf-optimization",
             "fast-anything",
@@ -329,6 +345,7 @@ class CrossAgentSkillRegistry:
             # Security
             "security-review",
             # Quality
+            "second-brain",
             "test-analysis",
             "perf-optimization",
             # Meta
@@ -537,6 +554,38 @@ class CrossAgentSkillRegistry:
                 "post_gates": ["U.5", "U.6", "U.7", "§X"],
             },
             # ── AI & RAG ───────────────────────────────────────────────────
+            "second-brain": {
+                "version": "2.1.0",
+                "description": "4-Stage Personal RAG, Token-Saving Advisor, Citation Verification & Anti-Repetition",
+                "tags": ["second-brain", "rag", "memory", "token-optimization", "anti-hallucination", "anti-repetition"],
+                "triggers": ["second-brain", "second brain", "verify claim", "remember", "tiết kiệm token", "tránh lặp lại"],
+                "pre_gates": ["U.1", "U.2", "U.3", "U.4"],
+                "post_gates": ["U.5", "U.6", "U.7", "§X"],
+            },
+            "ui-ux-pro-max": {
+                "version": "2.15.0",
+                "description": "UI/UX Pro Max v2.15.0 design intelligence (80 styles, 194 palettes, 141 UX guidelines, 23 stacks)",
+                "tags": ["ui", "ux", "design-system", "color-palette", "typography", "accessibility", "pyside6"],
+                "triggers": ["ui-ux-pro-max", "uipro", "design system", "color palette", "font pairing"],
+                "pre_gates": ["U.1", "U.2", "U.3", "U.4"],
+                "post_gates": ["U.5", "U.6", "U.7", "§X"],
+            },
+            "reverse-api-engineer": {
+                "version": "0.19.0",
+                "description": "Reverse API Engineer (rae) - Capture website network traffic and generate typed API clients across 10 languages",
+                "tags": ["reverse-engineering", "api", "har", "playwright", "chrome-mcp", "codegen"],
+                "triggers": ["reverse-api-engineer", "rae", "reverse api", "har to client", "private api"],
+                "pre_gates": ["U.1", "U.2", "U.3", "U.4"],
+                "post_gates": ["U.5", "U.6", "U.7", "§X"],
+            },
+            "omega-core": {
+                "version": "1.14.1",
+                "description": "Omega TypeScript framework for long-running proactive multi-agent teams (@future-agi/omega)",
+                "tags": ["omega", "future-agi", "multi-agent", "typescript", "workflow", "memory", "harness"],
+                "triggers": ["omega", "omega-core", "@future-agi/omega", "runAgent", "createOmega", "defineHarness"],
+                "pre_gates": ["U.1", "U.2", "U.3", "U.4"],
+                "post_gates": ["U.5", "U.6", "U.7", "§X"],
+            },
             "weknora-kb": {
                 "version": "1.0.0",
                 "description": "Knowledge base scaffold - RAG implementation, hybrid search",

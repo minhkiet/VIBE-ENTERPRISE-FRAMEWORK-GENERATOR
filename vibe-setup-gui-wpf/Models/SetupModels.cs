@@ -313,6 +313,17 @@ namespace CursorSetupWpf.Models
             },
             new McpServerStatus
             {
+                Name = "second-brain",
+                DisplayName = "Second Brain MCP",
+                Description = "Token-saving grounded RAG, source freshness verification, and anti-repetition AI advisor",
+                ServerKey = "second-brain",
+                Command = "python",
+                Args = "mcp/second_brain_server.py",
+                Cwd = "${CURSOR_PROJECT}",
+                ToolCount = 12
+            },
+            new McpServerStatus
+            {
                 Name = "prompting-catalog",
                 DisplayName = "Prompting UI Catalog",
                 Description = "Offline UI pattern catalog — 37 layouts, 161 specimens, 29 App Kits, 15 templates (EN/VI)",

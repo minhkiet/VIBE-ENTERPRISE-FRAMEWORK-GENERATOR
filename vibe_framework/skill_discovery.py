@@ -333,6 +333,96 @@ class SkillRegistry:
                 ],
             ),
             SkillMetadata(
+                name="second-brain",
+                version="2.1.0",
+                description=(
+                    "4-Stage Personal RAG, Token-Saving Advisor & Anti-Repetition Engine "
+                    "(Capture -> Organize & Embed -> Retrieve -> Synthesize + suggest/verify/remember). "
+                    "Saves tokens, grounds AI facts with citations and freshness checks, and avoids repeating work."
+                ),
+                tags=[
+                    "second-brain", "rag", "memory", "knowledge", "token-optimization",
+                    "anti-hallucination", "anti-repetition", "obsidian", "logseq", "notion", "mcp"
+                ],
+                path=".cursor/skills/ai_second-brain/SKILL.md",
+                pre_review_sections=["second-brain-pre-recall"],
+                post_review_sections=["second-brain-post-remember"],
+                trigger_keywords=[
+                    "second-brain", "second brain", "/second-brain", "bộ não thứ 2",
+                    "bo nao thu 2", "tiết kiệm token", "tiet kiem token", "xác thực thông tin",
+                    "xac thuc thong tin", "tránh lặp lại", "tranh lap lai", "vault",
+                    "obsidian", "logseq", "notion", "remember fact", "verify claim",
+                    "second_brain_suggest", "second_brain_verify", "second_brain_remember"
+                ],
+            ),
+            SkillMetadata(
+                name="ui-ux-pro-max",
+                version="2.15.0",
+                description=(
+                    "UI/UX Pro Max design intelligence (nextlevelbuilder/ui-ux-pro-max-skill v2.15.0): "
+                    "80 searchable styles (51 active), 194 product palettes & reasoning profiles, "
+                    "74 font pairings, 141 UX guidelines, 105 curated icons, 20 GSAP presets, "
+                    "25 chart types, and 23 stacks including PySide6/QSS, plus 6 sibling design skills."
+                ),
+                tags=[
+                    "ui", "ux", "design-system", "color-palette", "typography",
+                    "accessibility", "charts", "stacks", "pyside6", "tailwind", "shadcn"
+                ],
+                path=".cursor/skills/ui_ui-ux-pro-max/SKILL.md",
+                pre_review_sections=["design-system-query"],
+                post_review_sections=["pre-delivery-checklist"],
+                trigger_keywords=[
+                    "ui-ux-pro-max", "ui ux pro max", "uipro", "design system generator",
+                    "color palette", "font pairing", "ux guidelines", "ui styles",
+                    "pyside6", "qss", "banner-design", "ui-styling", "uupm"
+                ],
+            ),
+            SkillMetadata(
+                name="reverse-api-engineer",
+                version="0.19.0",
+                description=(
+                    "Reverse engineer a website's private HTTP API into a typed, runnable client "
+                    "(Python, TypeScript, JavaScript, Go, Java, C#, PHP, Ruby, C, PowerShell) "
+                    "using reverse-api-engineer (rae) CLI browser capture and HAR analysis."
+                ),
+                tags=[
+                    "reverse-engineering", "api", "har", "playwright", "chrome-mcp",
+                    "web-scraping", "api-client", "codegen", "rae"
+                ],
+                path=".cursor/skills/sec_reverse-api-engineer/SKILL.md",
+                pre_review_sections=["rae-preflight"],
+                post_review_sections=["rae-verify-client"],
+                trigger_keywords=[
+                    "reverse-api-engineer", "/reverse-api-engineer", "/rae", "rae",
+                    "reverse api", "private api", "capture api", "website to api",
+                    "har to client", "capture network traffic", "generate api client",
+                    "reverse engineer api", "turn website into api"
+                ],
+            ),
+            SkillMetadata(
+                name="omega-core",
+                version="1.14.1",
+                description=(
+                    "Omega TypeScript multi-agent framework (future-agi/omega v1.14.1): "
+                    "build, run, govern, and test long-running autonomous agent teams with "
+                    "@future-agi/omega-sdk, @future-agi/omega-core, @future-agi/omega-memory, and omega CLI."
+                ),
+                tags=[
+                    "omega", "future-agi", "multi-agent", "typescript", "agent-framework",
+                    "workflow", "memory", "harness", "society", "mcp"
+                ],
+                path=".cursor/skills/ai_omega-core/SKILL.md",
+                pre_review_sections=["omega-rules-check"],
+                post_review_sections=["omega-keyless-test"],
+                trigger_keywords=[
+                    "omega", "/omega", "omega-core", "@future-agi/omega",
+                    "@future-agi/omega-sdk", "@future-agi/omega-core", "@future-agi/omega-memory",
+                    "future-agi", "runAgent", "createOmega", "defineHarness",
+                    "omega workflow", "omega memory", "migrate to omega",
+                    "omega-integration-author", "omega-migrate"
+                ],
+            ),
+            SkillMetadata(
                 name="ho-so-tmdt",
                 version="1.0.0",
                 description="Vietnam e-commerce dossier & policy drafting (Thông báo/Đăng ký TMĐT, Mẫu số 01/02, Nghị định 248/2026/NĐ-CP, Online.gov.vn)",
@@ -1057,6 +1147,26 @@ class SkillDiscovery:
             "secondary": [],
             "gates": ["compliance-pre", "compliance-post"],
         },
+        "second_brain_task": {
+            "primary": "second-brain",
+            "secondary": ["perf-optimization"],
+            "gates": ["second-brain-pre-recall", "second-brain-post-remember"],
+        },
+        "ui_ux_pro_max_task": {
+            "primary": "ui-ux-pro-max",
+            "secondary": ["frontend-taste", "frontend-review"],
+            "gates": ["design-system-query", "pre-delivery-checklist"],
+        },
+        "reverse_api_engineer_task": {
+            "primary": "reverse-api-engineer",
+            "secondary": ["security-review"],
+            "gates": ["rae-preflight", "rae-verify-client"],
+        },
+        "omega_task": {
+            "primary": "omega-core",
+            "secondary": ["test-analysis"],
+            "gates": ["omega-rules-check", "omega-keyless-test"],
+        },
         "security_task": {
             "primary": "security-review",
             "secondary": [],
@@ -1201,6 +1311,14 @@ class SkillDiscovery:
             return "pay2s_task"
         elif any(kw in request_lower for kw in ["bct-compliance", "/bct-compliance", "online.gov.vn", "bộ công thương", "bo cong thuong", "248/2026"]):
             return "bct_compliance_task"
+        elif any(kw in request_lower for kw in ["second-brain", "second brain", "/second-brain", "bộ não thứ 2", "bo nao thu 2", "second_brain_suggest", "second_brain_verify", "second_brain_remember"]):
+            return "second_brain_task"
+        elif any(kw in request_lower for kw in ["ui-ux-pro-max", "ui ux pro max", "uipro", "design system generator"]):
+            return "ui_ux_pro_max_task"
+        elif any(kw in request_lower for kw in ["reverse-api-engineer", "/reverse-api-engineer", "/rae", "reverse api", "har to client", "website to api"]):
+            return "reverse_api_engineer_task"
+        elif any(kw in request_lower for kw in ["omega", "/omega", "@future-agi/omega", "omega-core", "migrate to omega"]):
+            return "omega_task"
         elif any(kw in request_lower for kw in ["momo", "payment", "vietqr"]):
             return "payment_task"
         elif any(kw in request_lower for kw in ["security", "vulnerability"]):
@@ -1329,10 +1447,13 @@ class CrossAgentSkillDiscovery:
         "karpathy-coding",
         "frontend-taste",
         "frontend-review",
+        "ui-ux-pro-max",
         "prompting-ui",
         "full-output",
         "security-review",
         "reverse-engineer-anything",
+        "reverse-api-engineer",
+        "omega-core",
         "test-analysis",
         "perf-optimization",
         "fast-anything",
@@ -1345,17 +1466,20 @@ class CrossAgentSkillDiscovery:
         "cursor": [
             "ponytail",
             "frontend-redesign",
+            "ui-ux-pro-max",
             "vietnam-payment-review",
             "sepay",
             "payos",
             "pay2s",
             "bct-compliance",
+            "second-brain",
             "vietnam-address",
             "ho-so-tmdt",
             "bazi",
             "document-ocr",
             "weknora-kb",
             "weknora-agent",
+            "omega-core",
             "video-generation",
             "pixelrag",
             "visual-explainer",
@@ -1363,26 +1487,35 @@ class CrossAgentSkillDiscovery:
             "prompting-ui",
             "skill-installer",
             "reverse-engineer-anything",
+            "reverse-api-engineer",
             "fast-anything",
         ],
         "codex": [
             "ponytail",
             "frontend-redesign",
+            "ui-ux-pro-max",
             "vietnam-payment-review",
             "sepay",
             "payos",
             "pay2s",
             "bct-compliance",
+            "second-brain",
+            "omega-core",
             "prompting-ui",
             "ho-so-tmdt",
             "reverse-engineer-anything",
+            "reverse-api-engineer",
             "fast-anything",
         ],
         "claude-code": [
             "claude-specific",
+            "ui-ux-pro-max",
             "bct-compliance",
+            "second-brain",
+            "omega-core",
             "prompting-ui",
             "ho-so-tmdt",
+            "reverse-api-engineer",
             "fast-anything",
         ],
         "grok": [

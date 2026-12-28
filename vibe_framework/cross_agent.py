@@ -181,10 +181,15 @@ UNIVERSAL_SKILLS = [
     "hallmark",
     "dashboard-ui",
     "landing-page-pro",
+    "ui-ux-pro-max",
     
     # Security
     "security-review",
     "reverse-engineer-anything",
+    "reverse-api-engineer",
+    
+    # AI & Multi-Agent
+    "omega-core",
     
     # Quality
     "test-analysis",
@@ -346,6 +351,16 @@ ALL_SKILLS: dict[str, SkillDefinition] = {
         post_gates=["U.5", "U.6", "U.7", "§X"],
         role="secondary",
     ),
+    "ui-ux-pro-max": SkillDefinition(
+        name="ui-ux-pro-max",
+        category="Frontend",
+        description="UI/UX Pro Max v2.15.0 - 80 styles, 194 palettes & reasoning profiles, 74 font pairings, 141 UX guidelines, 23 stacks",
+        tags=["ui", "ux", "design-system", "color-palette", "typography", "accessibility", "pyside6"],
+        triggers=["ui-ux-pro-max", "uipro", "design system generator", "color palette", "font pairing"],
+        pre_gates=["U.1", "U.2", "U.3", "U.4"],
+        post_gates=["U.5", "U.6", "U.7", "§X"],
+        role="primary",
+    ),
     "prompting-ui": SkillDefinition(
         name="prompting-ui",
         category="Frontend",
@@ -395,6 +410,17 @@ ALL_SKILLS: dict[str, SkillDefinition] = {
         description="REA - Reverse engineer native binaries, .NET, Electron/JS, APK, WASM, EVM, Go",
         tags=["reverse-engineering", "binary-analysis", "decompiler", "disassembler", "ghidra", "hopper", "ida", "asar", "apk", "wasm"],
         triggers=["reverse-engineer", "reverse engineering", "decompile", "disasm", "binary analysis", "ghidra", "hopper", "ida", "asar", "apk analysis", "jadx", "wasm analysis"],
+        pre_gates=["U.1", "U.2", "U.3", "U.4"],
+        post_gates=["U.5", "U.6", "U.7", "§X"],
+        role="primary",
+        dependencies=[],
+    ),
+    "reverse-api-engineer": SkillDefinition(
+        name="reverse-api-engineer",
+        category="Security",
+        description="Reverse API Engineer (rae) - Capture website traffic via browser/HAR and generate typed API clients across 10 languages",
+        tags=["reverse-engineering", "api", "har", "playwright", "chrome-mcp", "api-client", "codegen"],
+        triggers=["reverse-api-engineer", "rae", "reverse api", "private api", "har to client", "website to api"],
         pre_gates=["U.1", "U.2", "U.3", "U.4"],
         post_gates=["U.5", "U.6", "U.7", "§X"],
         role="primary",
@@ -521,6 +547,16 @@ ALL_SKILLS: dict[str, SkillDefinition] = {
     ),
     
     # ── AI & RAG ───────────────────────────────────────────────────────────
+    "omega-core": SkillDefinition(
+        name="omega-core",
+        category="AI",
+        description="Omega TypeScript framework for long-running proactive multi-agent teams, workflows, memory, and migrations (@future-agi/omega)",
+        tags=["omega", "future-agi", "multi-agent", "typescript", "workflow", "memory", "harness"],
+        triggers=["omega", "omega-core", "@future-agi/omega", "future-agi", "runAgent", "createOmega", "defineHarness", "migrate to omega"],
+        pre_gates=["U.1", "U.2", "U.3", "U.4"],
+        post_gates=["U.5", "U.6", "U.7", "§X"],
+        role="primary",
+    ),
     "weknora-kb": SkillDefinition(
         name="weknora-kb",
         category="AI",

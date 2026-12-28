@@ -1,0 +1,22 @@
+---
+description: Second Brain Recall, Verification & Anti-Repetition Protocol (Token Optimization)
+globs: ["**/*"]
+alwaysApply: false
+---
+
+# Second Brain Protocol — Save Tokens, Verify Facts, Avoid Repetition
+
+When the `second-brain` MCP server or `vibe-framework brain` CLI is available:
+
+1. **Recall First (Token Optimization)**:
+   - Before reading large documentation files or re-investigating a previously solved topic, call `second_brain_suggest(query, session_id, max_tokens=600)`.
+   - Reuse returned `[FRESH]` cited excerpts directly and respect `[already_in_context]` pointers instead of re-fetching identical content.
+
+2. **Verify Before Asserting (Information Veracity)**:
+   - Call `second_brain_verify(claim)` before citing internal org, architecture, or incident facts.
+   - If `stale_warnings` are reported, re-read the updated local file and run `second_brain_ingest` before relying on the old chunk.
+   - Never fabricate details when `verified: false` or `grounded: false`.
+
+3. **Remember Only Novel Findings (Anti-Repetition)**:
+   - After resolving a non-trivial bug, recording an ADR, or confirming an external spec, call `second_brain_remember(title, content, tags)`.
+   - Let built-in exact + semantic deduplication skip already-known entries so memory stays concise.

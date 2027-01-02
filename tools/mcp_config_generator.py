@@ -13,6 +13,7 @@ Usage:
     python mcp_config_generator.py --add gflow --output mcp.json
     python mcp_config_generator.py --add gflow-readonly --output mcp.json
     python mcp_config_generator.py --add prompting-ui --output mcp.json
+    python mcp_config_generator.py --add raea --output mcp.json
     python mcp_config_generator.py --target codex --add gflow
 """
 
@@ -436,6 +437,27 @@ class McpConfigGenerator:
                 "args": ["-y", "@el4cteo/fast-anything", "mcp"],
                 "description": "fast-anything - Profile apps and port hottest pure functions to Rust with parity verification",
             }
+
+    def add_raea(self, workspace_folder: Optional[str] = None):
+        """Add RAEA (Render Anything Engine) MCP server (shinyobjectz/raea).
+
+        ``raea`` must be installed natively on the host:
+            Windows: irm https://raea.io/install.ps1 | iex  (or .\\tools\\raea\\setup-raea.ps1)
+            macOS/Linux: curl -fsSL https://raea.io/install | sh
+        """
+        args = ["mcp"]
+        if workspace_folder:
+            args.append(workspace_folder)
+        workspace = self._to_target_path(self.workspace_root)
+        self.config.mcpServers["raea"] = McpServer(
+            command="raea",
+            args=args,
+            cwd=workspace,
+            description=(
+                "RAEA - Render Anything Engine: GPU videos, ads, motion graphics, "
+                "3D films, audio/foley & games in Solid + Three.js via MCP (where, run, look, show)"
+            ),
+        ).to_dict()
     
     def add_external(self, name: str, config: dict):
         """Add external MCP server."""
@@ -566,7 +588,7 @@ def main():
         dest="add_servers",
         choices=[
             "vercel", "browser", "zalo", "telegram", "facebook", "google",
-            "shopee", "rea", "fast-anything", "pinterest", "file-ops", "codegraph", "second-brain",
+            "shopee", "rea", "raea", "fast-anything", "pinterest", "file-ops", "codegraph", "second-brain",
             "gflow", "gflow-readonly", "prompting-catalog", "prompting-studio", "prompting-ui",
         ],
         help="Add additional MCP servers"
@@ -595,6 +617,7 @@ def main():
         print("  google   - Google APIs")
         print("  shopee   - Shopee Seller API")
         print("  rea      - REA Reverse Engineer Anything")
+        print("  raea     - RAEA Render Anything Engine (GPU video, motion graphics, 3D, audio, games)")
         print("  fast-anything - Profile apps and port hottest pure functions to Rust")
         print("  pinterest - Pinterest image/video search and download")
         print("  file-ops - Local workspace file operations")
@@ -629,6 +652,8 @@ def main():
                 generator.add_shopee()
             elif server == "rea":
                 generator.add_rea()
+            elif server == "raea":
+                generator.add_raea()
             elif server == "fast-anything":
                 generator.add_fast_anything()
             elif server == "pinterest":

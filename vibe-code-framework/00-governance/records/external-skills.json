@@ -2464,6 +2464,28 @@
       "approvalStatus": "APPROVED",
       "verificationStatus": "VERIFIED",
       "notes": "Synced from future-agi/omega@a243e0b6 into all 4 canonical skill roots as ai_omega-migrate-from-vercel-ai-sdk."
+    },
+    {
+      "resourceId": "external-skill-raea",
+      "resourceType": "skill",
+      "canonicalSource": "https://github.com/shinyobjectz/raea/tree/a2244b32a5b74e86e64c28160b0e544f65f09539/skills/raea",
+      "sourceType": "SOT-EXTERNAL",
+      "owner": "shinyobjectz",
+      "maintainer": "PENDING_ASSIGNMENT",
+      "consumers": [
+        "vibe-code-framework Resource Hub",
+        ".cursor/skills",
+        ".agents/skills",
+        ".claude/skills"
+      ],
+      "version": "a2244b32a5b74e86e64c28160b0e544f65f09539",
+      "sourceRepository": "shinyobjectz/raea",
+      "sourcePath": "skills/raea",
+      "contentSha256": "63d25fc16b45630ae5778d591d02373ea28e6c36e5f0e7ddff2aff5e0039a049",
+      "importedAt": "2027-01-02T07:52:01.427936+00:00",
+      "approvalStatus": "APPROVED",
+      "verificationStatus": "VERIFIED",
+      "notes": "Synced 16 official skill markdown guides from shinyobjectz/raea v0.3.3 (FSL-1.1-ALv2) into all 4 canonical skill roots as ai_raea; native CLI/MCP installed via https://raea.io/install(.ps1)."
     }
   ],
   "notes": "Append-only provenance for additive external skill imports. External ownership and approval are never inferred."

@@ -423,6 +423,29 @@ class SkillRegistry:
                 ],
             ),
             SkillMetadata(
+                name="raea",
+                version="0.3.3",
+                description=(
+                    "Render Anything Engine (shinyobjectz/raea v0.3.3): make GPU-rendered videos, "
+                    "ads, motion graphics, 3D films, audio/foley (Tone.js), and games in TypeScript "
+                    "(Solid + Three.js), and edit footage by its words via raea CLI & MCP."
+                ),
+                tags=[
+                    "raea", "render-anything", "video", "motion-graphics", "3d",
+                    "threejs", "solidjs", "audio", "foley", "tonejs", "game-engine", "gpu", "mcp"
+                ],
+                path=".cursor/skills/ai_raea/SKILL.md",
+                pre_review_sections=["raea-brief"],
+                post_review_sections=["raea-check", "raea-look"],
+                trigger_keywords=[
+                    "raea", "/raea", "$raea", "render anything", "render-anything",
+                    "raea render", "raea serve", "raea check", "raea audio", "raea foley",
+                    "raea sample", "raea cues", "raea page", "raea play", "raea mcp",
+                    "solid three.js video", "motion graphics code", "3d film code",
+                    "tạo video bằng code", "dựng video raea", "render video gpu"
+                ],
+            ),
+            SkillMetadata(
                 name="ho-so-tmdt",
                 version="1.0.0",
                 description="Vietnam e-commerce dossier & policy drafting (Thông báo/Đăng ký TMĐT, Mẫu số 01/02, Nghị định 248/2026/NĐ-CP, Online.gov.vn)",
@@ -1454,6 +1477,7 @@ class CrossAgentSkillDiscovery:
         "reverse-engineer-anything",
         "reverse-api-engineer",
         "omega-core",
+        "raea",
         "test-analysis",
         "perf-optimization",
         "fast-anything",
@@ -1480,6 +1504,7 @@ class CrossAgentSkillDiscovery:
             "weknora-kb",
             "weknora-agent",
             "omega-core",
+            "raea",
             "video-generation",
             "pixelrag",
             "visual-explainer",
@@ -1501,6 +1526,7 @@ class CrossAgentSkillDiscovery:
             "bct-compliance",
             "second-brain",
             "omega-core",
+            "raea",
             "prompting-ui",
             "ho-so-tmdt",
             "reverse-engineer-anything",
@@ -1513,6 +1539,7 @@ class CrossAgentSkillDiscovery:
             "bct-compliance",
             "second-brain",
             "omega-core",
+            "raea",
             "prompting-ui",
             "ho-so-tmdt",
             "reverse-api-engineer",

@@ -951,6 +951,14 @@ namespace CursorSetupWpf.Services
                     }
                 },
                 new() {
+                    Id = "mcp-raea", Title = "Install RAEA MCP (Render Anything Engine, optional)", IsSelected = false,
+                    Lines = new List<ScriptLine> {
+                        new() { Command = "powershell", Args = "-NoProfile -ExecutionPolicy Bypass -Command \"irm https://raea.io/install.ps1 | iex\"", Comment = "Install Render Anything Engine (raea) native binary" },
+                        new() { Command = "raea", Args = "help", Comment = "Verify raea CLI installation" },
+                        new() { Command = "python", Args = "tools/mcp_config_generator.py --add raea", Comment = "Register raea MCP server in configuration" }
+                    }
+                },
+                new() {
                     Id = "mcp-restart", Title = "Restart Cursor", IsSelected = true,
                     Lines = new List<ScriptLine> {
                         new() { Command = "echo", Args = "Restart your Vibe tool to activate MCP servers", Comment = "Reminder" }

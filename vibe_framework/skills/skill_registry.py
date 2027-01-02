@@ -161,6 +161,7 @@ class CrossAgentSkillRegistry:
         "security-review",
         "reverse-api-engineer",
         "omega-core",
+        "raea",
         "test-analysis",
         "perf-optimization",
         "fast-anything",
@@ -217,6 +218,7 @@ class CrossAgentSkillRegistry:
             # AI & RAG
             "second-brain",
             "omega-core",
+            "raea",
             "weknora-kb",
             "weknora-agent",
             "video-generation",
@@ -270,6 +272,7 @@ class CrossAgentSkillRegistry:
             # Quality
             "second-brain",
             "omega-core",
+            "raea",
             "test-analysis",
             "perf-optimization",
             "fast-anything",
@@ -311,6 +314,7 @@ class CrossAgentSkillRegistry:
             # Quality
             "second-brain",
             "omega-core",
+            "raea",
             "test-analysis",
             "perf-optimization",
             "fast-anything",
@@ -607,6 +611,14 @@ class CrossAgentSkillRegistry:
                 "description": "AI short video generation (9:16)",
                 "tags": ["video", "short-form", "ai"],
                 "triggers": ["video", "short video", "ai video"],
+                "pre_gates": ["U.1", "U.2", "U.3", "U.4"],
+                "post_gates": ["U.5", "U.6", "U.7", "§X"],
+            },
+            "raea": {
+                "version": "0.3.3",
+                "description": "Render Anything Engine (shinyobjectz/raea) - GPU videos, ads, motion graphics, 3D films, audio/foley & games in Solid + Three.js",
+                "tags": ["raea", "video", "motion-graphics", "3d", "threejs", "solidjs", "audio", "foley", "game-engine", "gpu", "mcp"],
+                "triggers": ["raea", "/raea", "render anything", "render-anything", "raea render", "raea serve", "raea foley", "raea audio", "raea mcp"],
                 "pre_gates": ["U.1", "U.2", "U.3", "U.4"],
                 "post_gates": ["U.5", "U.6", "U.7", "§X"],
             },

@@ -108,3 +108,8 @@ cwd = 'D:\PROJECTS\CURSORS\CURSOR ENTERPRISE FRAMEWORK GENERATOR\tools\prompting
 command = "node"
 args = ['D:\PROJECTS\CURSORS\CURSOR ENTERPRISE FRAMEWORK GENERATOR\tools\prompting-ui-mcp\mcp\studio.mjs']
 cwd = 'D:\PROJECTS\CURSORS\CURSOR ENTERPRISE FRAMEWORK GENERATOR\tools\prompting-ui-mcp'
+
+[mcp_servers.raea]
+command = "raea"
+args = ["mcp"]
+cwd = 'D:\PROJECTS\CURSORS\CURSOR ENTERPRISE FRAMEWORK GENERATOR'

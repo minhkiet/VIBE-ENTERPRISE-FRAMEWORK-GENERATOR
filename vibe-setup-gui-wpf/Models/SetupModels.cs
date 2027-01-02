@@ -343,6 +343,17 @@ namespace CursorSetupWpf.Models
                 Args = "tools/prompting-ui-mcp/mcp/studio.mjs",
                 Cwd = "${CURSOR_PROJECT}/tools/prompting-ui-mcp",
                 ToolCount = 11
+            },
+            new McpServerStatus
+            {
+                Name = "raea",
+                DisplayName = "RAEA (Render Anything)",
+                Description = "GPU videos, ads, motion graphics, 3D films, audio/foley & games in Solid + Three.js",
+                ServerKey = "raea",
+                Command = "raea",
+                Args = "mcp",
+                Cwd = "${CURSOR_PROJECT}",
+                ToolCount = 4
             }
         };
     }

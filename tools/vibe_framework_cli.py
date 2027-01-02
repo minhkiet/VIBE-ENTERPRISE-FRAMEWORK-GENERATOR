@@ -125,6 +125,7 @@ class FrameworkInfo:
         
         # MCP servers
         gflow_status = "installed" if shutil.which("gflow") else "config"
+        raea_status = "installed" if shutil.which("raea") else "config"
         prompting_catalog_ready = (
             self.root / "tools" / "prompting-ui-mcp" / "mcp" / "catalog.mjs"
         ).is_file()
@@ -138,6 +139,7 @@ class FrameworkInfo:
             {"name": "vercel", "status": "config"},
             {"name": "browser", "status": "config"},
             {"name": "gflow-cli", "status": gflow_status},
+            {"name": "raea", "status": raea_status},
             {"name": "prompting-catalog", "status": "available" if prompting_catalog_ready else "config"},
             {"name": "prompting-studio", "status": "available" if prompting_studio_ready else "config"},
         ]
@@ -284,6 +286,7 @@ def status():
     click.echo(color("=" * 50, Colors.CYAN))
     
     gflow_available = shutil.which("gflow") is not None
+    raea_available = shutil.which("raea") is not None
     prompting_catalog_available = bool(
         root and (root / "tools" / "prompting-ui-mcp" / "mcp" / "catalog.mjs").is_file()
     )
@@ -297,6 +300,7 @@ def status():
         ("vercel", "Vercel Deployment Integration", False),
         ("browser", "Browser Automation (CDP)", False),
         ("gflow-cli", "Google Flow Image/Video MCP (Nano Banana 2.1)", gflow_available),
+        ("raea", "Render Anything Engine MCP (GPU video, motion graphics, 3D, audio, games)", raea_available),
         ("prompting-catalog", "Prompting UI Catalog MCP (37 layouts, 161 specimens, 29 App Kits)", prompting_catalog_available),
         ("prompting-studio", "Prompting UI Studio MCP (3-device capture, density, Impeccable + mobile checks)", prompting_studio_available),
     ]
@@ -307,6 +311,9 @@ def status():
         click.echo(f"     {desc}")
         if name == "gflow-cli":
             hint = "registered via --add gflow / --add gflow-readonly"
+            click.echo(f"     {hint} · binary {'found' if available else 'missing'}")
+        elif name == "raea":
+            hint = "registered via --add raea (install: tools/raea/setup-raea.ps1)"
             click.echo(f"     {hint} · binary {'found' if available else 'missing'}")
         elif name in ("prompting-catalog", "prompting-studio"):
             hint = "registered via --add prompting-ui (or --add prompting-catalog / --add prompting-studio)"

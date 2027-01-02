@@ -137,6 +137,14 @@
       ],
       "cwd": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR\\tools\\prompting-ui-mcp",
       "description": "Prompting UI Studio MCP - 3-device visual capture, density metrics, flow runner, and Impeccable + mobile checks"
+    },
+    "raea": {
+      "command": "raea",
+      "args": [
+        "mcp"
+      ],
+      "cwd": "D:\\PROJECTS\\CURSORS\\CURSOR ENTERPRISE FRAMEWORK GENERATOR",
+      "description": "RAEA - Render Anything Engine: GPU videos, ads, motion graphics, 3D films, audio/foley & games in Solid + Three.js via MCP (where, run, look, show)"
     }
   },
   "version": "1.0",

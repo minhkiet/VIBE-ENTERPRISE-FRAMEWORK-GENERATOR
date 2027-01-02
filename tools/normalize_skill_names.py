@@ -89,6 +89,7 @@ EXPLICIT_CANONICAL = {
     "weknora-agent": "ai_weknora-agent",
     "pixelrag": "ai_pixelrag",
     "video-generation": "ai_video-generation",
+    "raea": "ai_raea",
     "bazi": "special_bazi",
     "vietnam-address": "special_vietnam-address",
     "skill-installer": "util_skill-installer",
@@ -189,7 +190,7 @@ CLASSIFICATION_RULES: list[tuple[str, re.Pattern[str]]] = [
         re.compile(
             r"(^ai-|^agent|^mcp|^llm|^rag|^weknora|^pixelrag|^pytorch|^omega|"
             r"^tensorflow|^mle-|^ml-|^gemini|^openai|^claude|^codex|^deepseek|"
-            r"^openclaw|^nanoclaw|^hyperframes|^remotion|^manim|^sora|"
+            r"^openclaw|^nanoclaw|^hyperframes|^remotion|^manim|^sora|^raea|"
             r"^video-|^image|^imagine|^speech|^fal-ai|^gpt-image|^genie-|"
             r"prompt|context-engineering|curate-context|cursor-context|"
             r"continuous-learning|unified-memory|autonomous|gan-style|"

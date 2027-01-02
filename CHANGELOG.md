@@ -4,6 +4,21 @@
 
 ---
 
+## Unreleased — 2027-01-02
+
+### Render Anything Engine (`shinyobjectz/raea` v0.3.3) Integration
+
+Tích hợp bổ sung [shinyobjectz/raea](https://github.com/shinyobjectz/raea) (`v0.3.3`, commit `a2244b32`, `FSL-1.1-ALv2`) vào framework theo mô hình native CLI + stdio MCP + đồng bộ đầy đủ bộ skill gốc:
+
+| Thành phần | Chi tiết | Vị trí |
+|------------|----------|--------|
+| **Skill & Guides** | Đồng bộ đầy đủ 16 file từ `skills/raea/` (`SKILL.md`, `audio.md`, `mcp.md`, `workflow.md`, `ideate.md`, `research.md`, `report.md`, `identity.md`, ...) theo prefix `ai_raea` (tránh xung đột với `raea skill`) + ghi provenance `external-skill-raea` | `vibe-code-framework/03-skills/ai_raea/`, `.cursor/skills/ai_raea/`, `.agents/skills/ai_raea/`, `.claude/skills/ai_raea/`, `external-skills.json` |
+| **Slash Command** | Lệnh `/raea` (`cmd_raea`) cho tạo video/quảng cáo/motion graphics/3D/game & audio/foley | `.agents/skills/cmd_raea/SKILL.md`, `.cursor/commands/raea.md` |
+| **CLI & MCP Setup** | Tài liệu hướng dẫn, metadata sync, script cài đặt Windows và đăng ký `raea mcp` (`where`, `run`, `look`, `show`) | `tools/raea/README.md`, `SYNC.md`, `setup-raea.ps1`, `tools/mcp_config_generator.py`, `tools/vibe_framework_cli.py`, `mcp/mcp_config.json`, `.cursor/mcp.json`, `.codex/config.toml` |
+| **Discovery & GUI** | Đăng ký `SkillRegistry`, `CrossAgentSkillDiscovery`, `CrossAgentSkillRegistry`, `cross_agent.py`, `normalize_skill_names.py` và WPF Installer (`SetupModels.cs`, `Installer.cs`, `ScriptGeneratorService.cs`) | `vibe_framework/`, `vibe-setup-gui-wpf/`, `tests/test_raea_integration.py` |
+
+---
+
 ## Unreleased — 2026-11-30
 
 ### REA Upstream Sync (v7.0.0)

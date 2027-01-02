@@ -67,6 +67,7 @@ These skills require no modification across agents:
 | ui-ux-pro-max (v2.15.0 + 6 sibling design skills) | ✅ | ✅ | ✅ | ✅ |
 | reverse-api-engineer (v0.19.0) | ✅ | ✅ | ✅ | ✅ |
 | omega-core (v1.14.1 + 7 integration/migration skills) | ✅ | ✅ | ✅ | ✅ |
+| raea (shinyobjectz/raea v0.3.3 — 16 guides + `raea mcp`) | ✅ | ✅ | ✅ | ✅ |
 | **Superpowers v7.0.2 (obra/superpowers)** | | | | |
 | using-superpowers | ✅ | ✅ | ✅ | ✅ |
 | brainstorming | ✅ | ✅ | ✅ | ✅ |

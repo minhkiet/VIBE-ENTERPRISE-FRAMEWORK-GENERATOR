@@ -362,6 +362,18 @@ namespace CursorSetupWpf.Services
                     "studio_review_queue", "studio_check"
                 }
             ),
+            // raea - Render Anything Engine MCP (installed natively via https://raea.io/install.ps1)
+            (
+                "raea",
+                null,
+                null,
+                "RAEA (Render Anything)",
+                "GPU videos, ads, motion graphics, 3D films, audio/foley & games in Solid + Three.js.",
+                new[]
+                {
+                    "where", "run", "look", "show"
+                }
+            ),
         };
 
         static readonly string[] LegacyMcpKeys = { "framework", "autopilot", "memory" };
@@ -1381,6 +1393,17 @@ namespace CursorSetupWpf.Services
                             {
                                 ["WORKSPACE_ROOT"] = installPath
                             },
+                            ["description"] = entry.Description,
+                        };
+                    }
+                    // raea MCP - natively installed Render Anything Engine CLI over stdio
+                    else if (entry.ServerKey == "raea")
+                    {
+                        servers[entry.ServerKey] = new Dictionary<string, object>
+                        {
+                            ["command"] = "raea",
+                            ["args"] = new[] { "mcp" },
+                            ["cwd"] = installPath,
                             ["description"] = entry.Description,
                         };
                     }

@@ -39,6 +39,7 @@ Instead of starting every coding session from zero and falling into generic "AI 
 | **ECC Integration** | 68 agents, 292 skills, 94 commands | [ECC v2.2.2](https://github.com/affaan-m/ECC) |
 | **REA Integration** | Universal reverse engineering & decompilation | [morluto/rea v7.0.0](https://github.com/morluto/rea) |
 | **Prompting UI MCP** | Offline UI catalog (37 layouts, 161 specimens, 29 App Kits) + 3-device visual capture & Impeccable/mobile gate | [huybndc/prompting-ui-mcp v0.2.0](https://github.com/huybndc/prompting-ui-mcp) (`tools/prompting-ui-mcp/`) |
+| **RAEA Integration** | GPU videos, ads, motion graphics, 3D films, audio/foley & games in Solid + Three.js (`ai_raea` + `/raea` + `raea mcp`) | [shinyobjectz/raea v0.3.3](https://github.com/shinyobjectz/raea) (`tools/raea/`) |
 | **gflow-cli MCP** | Optional Google Flow image/video tools (Nano Banana 2.1, Imagen 4, Veo 3.1) | `python tools/mcp_config_generator.py --add gflow` |
 | **VBS Security Scanner** | 21 cross-language vulnerability rules + SCA | `.cursor/skills/sec_reverse-engineer-anything/` |
 | **Python Library** | 14 modules + 6 utility suites | `vibe_framework/` |
@@ -248,6 +249,28 @@ Framework tích hợp [huybndc/prompting-ui-mcp](https://github.com/huybndc/prom
 python tools/mcp_config_generator.py --add prompting-ui
 python tools/mcp_config_generator.py --target codex --add prompting-ui
 ```
+
+### 1.3 Render Anything Engine (`raea`)
+
+Framework tích hợp [shinyobjectz/raea](https://github.com/shinyobjectz/raea) (`v0.3.3`, `FSL-1.1-ALv2`) — công cụ dựng video, quảng cáo, motion graphics, phim 3D (kèm Slang ray tracing & Intel OIDN denoiser), âm thanh/foley (Tone.js) và game bằng TypeScript (`Solid` + `Three.js`) chạy trực tiếp trên GPU cục bộ:
+
+- **Skill `ai_raea` (16 tài liệu hướng dẫn đầy đủ)** đồng bộ trên cả 4 root (`.cursor/skills/ai_raea/`, `.agents/skills/ai_raea/`, `.claude/skills/ai_raea/`, `vibe-code-framework/03-skills/ai_raea/`) và lệnh `/raea` (`cmd_raea`).
+- **MCP Server `raea mcp`** hỗ trợ 4 tool qua stdio: `where`, `run`, `look`, `show` (công tác duyệt/chia sẻ/đăng bài vẫn do người dùng quyết định).
+- **Cài đặt binary gốc & đăng ký MCP**:
+
+```powershell
+# Windows (PowerShell): cài raea qua script hỗ trợ hoặc one-liner chính thức
+.\tools\raea\setup-raea.ps1 -RegisterMcp -Target all
+
+# Hoặc cài trực tiếp:
+irm https://raea.io/install.ps1 | iex
+
+# Đăng ký MCP server qua generator:
+python tools/mcp_config_generator.py --add raea
+python tools/mcp_config_generator.py --target codex --add raea
+```
+
+Xem chi tiết tại [tools/raea/README.md](tools/raea/README.md) và [tools/raea/SYNC.md](tools/raea/SYNC.md).
 
 ### 2. Danh Sách Slash Commands Thông Dụng Trong IDE
 

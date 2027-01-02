@@ -87,6 +87,14 @@
       ],
       "cwd": "${workspaceFolder}/tools/prompting-ui-mcp",
       "description": "Prompting UI Studio MCP - 3-device visual capture, density metrics, flow runner, and Impeccable + mobile checks (Node >= 22.15 standalone or PROMPTING_URL)"
+    },
+    "raea": {
+      "command": "raea",
+      "args": [
+        "mcp"
+      ],
+      "cwd": "${workspaceFolder}",
+      "description": "RAEA - Render Anything Engine MCP (GPU videos, ads, motion graphics, 3D films, audio/foley & games in Solid + Three.js: where, run, look, show)"
     }
   }
 }

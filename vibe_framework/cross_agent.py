@@ -190,6 +190,7 @@ UNIVERSAL_SKILLS = [
     
     # AI & Multi-Agent
     "omega-core",
+    "raea",
     
     # Quality
     "test-analysis",
@@ -583,6 +584,16 @@ ALL_SKILLS: dict[str, SkillDefinition] = {
         description="AI short video generation (9:16)",
         tags=["video", "short-form", "ai"],
         triggers=["video", "short video", "ai video"],
+        pre_gates=["U.1", "U.2", "U.3", "U.4"],
+        post_gates=["U.5", "U.6", "U.7", "§X"],
+        role="primary",
+    ),
+    "raea": SkillDefinition(
+        name="raea",
+        category="AI",
+        description="Render Anything Engine (shinyobjectz/raea v0.3.3) - GPU videos, ads, motion graphics, 3D films, audio/foley & games in Solid + Three.js",
+        tags=["raea", "video", "motion-graphics", "3d", "threejs", "solidjs", "audio", "foley", "game-engine", "gpu", "mcp"],
+        triggers=["raea", "/raea", "render anything", "render-anything", "raea render", "raea serve", "raea foley", "raea audio", "raea mcp"],
         pre_gates=["U.1", "U.2", "U.3", "U.4"],
         post_gates=["U.5", "U.6", "U.7", "§X"],
         role="primary",
